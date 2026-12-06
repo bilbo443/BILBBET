@@ -4,29 +4,34 @@ futures, specials, and an admin panel.
 See `COMPETITION_RULES.md` for the current fixture calendar, conference finals,
 and promotion decisions still awaiting confirmation. Review the current
 schedule and simulation code before changing the published data.
-Current handoff (2026-09-23)
-`files (1).zip` takes precedence over same-named files in `files (4).zip`.
-The priority archive contains the latest supplied `app.js`, `styles.css`,
-`index.html`, `sw.js`, `manifest.json`, icons, logos and six JSON files; it is
-not a complete deployable repository. The older archive supplies the
-pipeline, documentation and remaining data files. For the repository layout,
-`index.html` points to `css/styles.css`, `js/app.js`,
-`assets/icons/`, `assets/logos/`, and `app.js` loads JSON from `data/`.
-Place the priority copies at those paths when assembling a repository; do
-not assume the flat archive paths can be served unchanged. Confirm the rest
-of the repository's files are present before deploying.
-The current app loads 16 named JSON inputs: `futures`, `h2h_history`,
-`h2h_divisions`, `h2h_shift`, `h2h_cup_shift`, `h2h_variance_widen`,
-`h2h_schedule`, `leading_at`, `special_markets`, `h2h_record`,
-`cup_calendar`, `carry_balances`, `round_dates`,
-`div23_schedule_exceptions`, `real_results`, and
-`aleague_round_projection`. A missing `real_results.json` is allowed before
-live results exist; other missing or badly shaped inputs are reported.
-The latest frontend also contains committee election markets, Round 1
-Mr Median tipping for Div 2/3, weekly median and unknown-opponent betting
-markets, an install prompt and service worker, fixture import, and a round
-countdown. See `BETTING_FORMULAS.md` and the new handoff section in
-`PRESEASON_TESTING.md` for mechanics and checks.
+Repository layout
+`index.html` (also `featured.html` and `fixtures.html`) loads `css/styles.css`
+and `js/app.js` plus the helper modules in `js/`. Static assets live in
+`assets/icons/` and `assets/logos/`; `manifest.json` and `sw.js` make the site
+installable. Data files are in `data/`, the refresh and validation scripts in
+`pipeline/`, database SQL in `supabase/`, and tests in `tests/`. The site is
+served from the `main` branch by GitHub Pages, so make changes on a branch
+and open a pull request rather than pushing straight to `main`.
+
+The app loads these 20 JSON inputs from `data/` at start-up (see
+`loadAllData` in `js/app.js`): `futures`, `h2h_history`, `h2h_divisions`,
+`h2h_shift`, `h2h_cup_shift`, `h2h_variance_widen`, `h2h_schedule`,
+`leading_at`, `special_markets`, `h2h_record`, `cup_calendar`,
+`carry_balances`, `round_dates`, `div23_schedule_exceptions`, `real_results`,
+`aleague_round_projection`, `roster_rules`, `team_strength_tiers`,
+`official_fa_cup_draw` and `roddy_results`. `admin_teams.json` is fetched
+separately. A missing `real_results.json` is allowed before live results
+exist; other missing or badly shaped inputs are reported on screen.
+
+Other features worth knowing about: committee election markets (now closed),
+Mr Median tipping and weekly beat-the-median / unknown-opponent markets, an
+install prompt and service worker, fixture import, a round-lock countdown,
+and a "remember me" login. See `BETTING_FORMULAS.md` for mechanics,
+`COMPETITION_RULES.md` for league structure, and `PRESEASON_TESTING.md` for
+the running change and test log.
+Division membership comes from `data/h2h_divisions.json`; when a roster
+changes, follow `new_division_readiness_checklist.md` so every
+roster-dependent file is regenerated.
 Setting up real persistence with Supabase (recommended)
 By default, if nothing else is configured, the app stores accounts and bets
 in memory for the current browser tab only -- everything resets on reload.
@@ -47,8 +52,11 @@ Open `js/app.js` and find these two lines near the top:
    const SUPABASE_URL = '<your project URL>';
    const SUPABASE_ANON_KEY = '<your publishable key>';
    ```
-The supplied priority `app.js` already has a project URL and a publishable
-key configured. Only change these when moving to a different project.
+`js/app.js` already has a project URL and a publishable key configured.
+Only change these when moving to a different project. Later SQL migrations
+(settlement, atomic bet placement, simple access, cash-out and so on) are
+in `supabase/`; the dated entries in `PRESEASON_TESTING.md` say which one to
+install before deploying each matching frontend change.
 That's it -- reload the page and accounts/bets now persist for real,
 for everyone who visits, whether that's via GitHub Pages, your own
 domain, or Claude's artifact panel.
@@ -63,9 +71,8 @@ If the project settings are absent or the client library does not load, the app 
 Claude's artifact panel) or in-memory (everywhere else) -- nothing
 breaks, you just don't get persistence until you fill them in.
 Running and persistence
-Serve the project over HTTP because `app.js` fetches JSON. The supplied
-priority frontend includes a configured Supabase project and a publishable
-key; accounts and bets can persist when that service and its schema are
+Serve the project over HTTP because `app.js` fetches JSON. The frontend
+includes a configured Supabase project and a publishable key; accounts and bets can persist when that service and its schema are
 available. Without the client or configuration, the app falls back to
 `window.storage` where available or memory for the current tab. The
 browser's remembered username is a convenience feature, not account
@@ -82,9 +89,8 @@ Drag in `index.html`, then create the folder structure by typing the
 path directly into the file name when uploading -- GitHub will create
 `css/`, `js/`, and `data/` automatically if you name files like
 `css/styles.css`, `js/app.js`, `data/futures.json`, etc. Do this for
-every referenced file, including all 16 JSON inputs, icons, logos,
-manifest and service worker. The two archives do not by themselves
-prove the assembled repository is complete.
+every referenced file, including all 20 JSON inputs, icons, logos,
+manifest and service worker.
 Scroll down, add a commit message like "Initial upload", and click
 Commit changes.
 Option B -- using git on the command line
@@ -117,7 +123,9 @@ Under "Build and deployment", set Source to `Deploy from a branch`,
 branch `main`, folder `/ (root)`, then Save.
 GitHub gives you a URL like `https://<username>.github.io/bilbbet/`
 within a minute or two -- that's a shareable link anyone can open.
-Remember: this is the "no persistent storage" mode described above.
+Note: GitHub Pages only serves the static files. Accounts and bets persist
+through Supabase (see above); without it the app falls back to in-memory
+storage for the current tab.
 Updating a market later
 Each data file is independent, so if you re-run the simulation and just
 want to refresh, say, the futures odds, you only need to replace
