@@ -3,6 +3,8 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
 const app=fs.readFileSync('js/app.js','utf8'),part=(a,b)=>app.slice(app.indexOf(a),app.indexOf(b,app.indexOf(a))),read=n=>JSON.parse(fs.readFileSync('data/'+n+'.json','utf8'));
 const roster=read('h2h_divisions'),schedule=read('h2h_schedule'),league=read('real_results'),roddy=read('roddy_results');
 Object.keys(league).sort().forEach((team,i)=>league[team][4]=roddy[team][4]=45+(i*17)%70);
+// Rehearsal scenario is 'GW5 complete, GW6 not started': ignore any real GW6+ scores in the published data.
+Object.keys(league).forEach(team=>{for(let i=5;i<26;i++){league[team][i]=null;roddy[team][i]=null;}});
 const events=[];let rewardPayload=null;
 const ctx={Number,Set,JSON,Object,DATA:{admin_teams:read('admin_teams'),real_results:league,roddy_results:roddy},H2H_DIVISIONS:roster,
  FUTURES:{futures_refresh:{coverage:[...Object.keys(roster),'RODDY','FA CUP','ECL'],source_scores:Object.keys(league).sort().map(t=>[t,league[t],roddy[t]])}},
