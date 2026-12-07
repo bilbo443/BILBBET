@@ -54,11 +54,21 @@ def refresh_whole_league(csv_path, data_dir, registry, roster, coeffs, history, 
         raise ValueError('Roddy table contains scores beyond validated league rounds')
     if any(values[i] is None for values in roddy_scores.values() for i in range(latest+1)):
         raise ValueError('Roddy scores incomplete through the latest league round')
+    # Chips (e.g. Triple Captain) count toward the overall/Roddy score only,
+    # never the H2H league score, so Roddy may legitimately EXCEED the league
+    # score. A Roddy score BELOW the league score is still a data error.
+    chip_differences = []
     for team, values in league_results.items():
         if team in roddy_scores:
             for i, score in enumerate(values):
-                if score is not None and roddy_scores[team][i] != score:
+                if score is None:
+                    continue
+                if roddy_scores[team][i] < score:
                     raise ValueError('League/Roddy score conflict: '+team+' GW'+str(i+1))
+                if roddy_scores[team][i] > score:
+                    chip_differences.append((team, i+1, score, roddy_scores[team][i]))
+    for team, gw, league_score, roddy_score in chip_differences:
+        print('Chip difference (Roddy > league): %s GW%d league %s roddy %s' % (team, gw, league_score, roddy_score))
     centres = load_tier_centres(data_dir, registry)
     official = read('official_fa_cup_draw')
     # Roddy and league scores have different GW1 coverage. Never substitute one table for the other.

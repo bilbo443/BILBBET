@@ -1,0 +1,96 @@
+## Weekly odds refresh -- draft ready for review
+
+Fetched from the live sheet, passed all Layer 2 validation checks, and ran through the real simulation.
+
+**2 team(s) flagged** with a swing of 15+ percentage points -- worth a specific look before merging.
+
+# Odds diff report -- Division win %
+
+66 team/market entries compared. 2 flagged as a swing of 15+ percentage points.
+
+## Flagged for review (large swing -- check before publishing)
+
+- **FOR VUCK'S SAKE FC** (DIVISION 3B): 25.33% -> 5.9953355401745405% (-19.33 pts, odds 3.76 -> 15.89, drifted)
+- **THE BEAU-CHAMPS** (DIVISION 3B): 11.83% -> 28.871501655130906% (+17.04 pts, odds 8.05 -> 3.3, shortened)
+
+## Full diff (sorted by size of change)
+
+| Division | Team | Live odds | Draft odds | Live % | Draft % | Delta (pts) |
+|---|---|---|---|---|---|---|
+| DIVISION 3B | FOR VUCK'S SAKE FC | 3.76 | 15.89 | 25.33 | 5.9953355401745405 | -19.33 |
+| DIVISION 3B | THE BEAU-CHAMPS | 8.05 | 3.3 | 11.83 | 28.871501655130906 | +17.04 |
+| DIVISION 3A | SK STURM MELBOURNE | 6.64 | 3.42 | 14.34 | 27.878885424001606 | +13.54 |
+| DIVISION 3A | BORATVERYNICE | 8.6 | 4.05 | 11.07 | 23.54129363243134 | +12.47 |
+| DIVISION 2A | ALBANIAN BOARS | 4.6 | 9.02 | 20.7 | 10.556270096463026 | -10.14 |
+| DIVISION 3A | SABITEURS | 8.06 | 36.18 | 11.82 | 2.6321295644301372 | -9.19 |
+| ELIZA CUP (D1) | BC UNITED ZEBRAS | 3.23 | 4.51 | 29.49 | 21.11694235588972 | -8.37 |
+| ELIZA CUP (D1) | STAIRWAY TO EVANS | 14.54 | 6.54 | 6.55 | 14.563408521303257 | +8.01 |
+| DIVISION 2A | AFC BIG RED PORT | 6.61 | 14.72 | 14.41 | 6.469654340836014 | -7.94 |
+| DIVISION 2A | LALAS LEVEN | 7.74 | 4.75 | 12.3 | 20.06872990353698 | +7.77 |
+| DIVISION 2B | SPOONERS FC | 5.63 | 3.88 | 16.92 | 24.542992347966173 | +7.62 |
+| DIVISION 3A | LOAVES & FISHES | 11.27 | 72.64 | 8.45 | 1.311135700633739 | -7.14 |
+| ELIZA CUP (D1) | GIVE US WANG | 3.71 | 5.08 | 25.67 | 18.732932330827065 | -6.94 |
+| DIVISION 2B | JUAN EL MAGICO FC | 5.95 | 10.18 | 16.01 | 9.356222311719694 | -6.65 |
+| DIVISION 2B | FULLY SCICLUNA | 9.21 | 25.33 | 10.34 | 3.760068465565848 | -6.58 |
+| DIVISION 2A | THE WAINE TRAIN | 3.3 | 2.7 | 28.86 | 35.28275723472669 | +6.42 |
+| DIVISION 3A | GARRY WALLAH UNITED | 9.99 | 29.91 | 9.53 | 3.1841867015390806 | -6.35 |
+| ELIZA CUP (D1) | ALASKAN BULL WORMS | 23.06 | 11.13 | 4.13 | 8.558496240601503 | +4.43 |
+| DIVISION 2B | THE GARUCCI-SHOW | 3.24 | 2.82 | 29.39 | 33.74295207410391 | +4.35 |
+| DIVISION 3B | GARNCELONA | 10.18 | 16.99 | 9.36 | 5.604122780619923 | -3.76 |
+| DIVISION 3B | RUBY FC | 15.94 | 9.82 | 5.97 | 9.70207643695456 | +3.73 |
+| DIVISION 3A | PAIN IN DIAS | 15.34 | 35.13 | 6.21 | 2.7109948697314152 | -3.50 |
+| DIVISION 3B | CONCEICAO | 3.69 | 4.22 | 25.81 | 22.592536864279268 | -3.22 |
+| DIVISION 3B | AARONGURDWOODREICH | 7.73 | 6.28 | 12.32 | 15.159494432741498 | +2.84 |
+| ELIZA CUP (D1) | FROGBERT FOOTBALL | 20.35 | 12.99 | 4.68 | 7.33157894736842 | +2.65 |
+| DIVISION 3B | DRUMMOYNE TERRIERS | 31.58 | 16.99 | 3.02 | 5.604122780619923 | +2.58 |
+| DIVISION 2A | THE DRONE POLICE | 22.34 | 14.48 | 4.26 | 6.577974276527332 | +2.32 |
+| ELIZA CUP (D1) | KALLO FC | 13.47 | 19.77 | 7.07 | 4.817894736842105 | -2.25 |
+| ELIZA CUP (D1) | SAUCE FC | 39.68 | 22.73 | 2.4 | 4.189473684210526 | +1.79 |
+| DIVISION 2B | SILVERMAN'S XI | 4.32 | 4.0 | 22.05 | 23.81051147805075 | +1.76 |
+| ELIZA CUP (D1) | NANISTATE | 33.77 | 20.89 | 2.82 | 4.558546365914786 | +1.74 |
+| ELIZA CUP (D1) | DW ABOUT IT FC | 40.18 | 23.46 | 2.37 | 4.059799498746867 | +1.69 |
+| ELIZA CUP (D1) | VICTORYRULES | 13.64 | 17.42 | 6.98 | 5.4662656641604 | -1.51 |
+| DIVISION 2A | MANCHESTHAIR UTD | 7.42 | 6.8 | 12.84 | 14.002813504823155 | +1.16 |
+| ELIZA CUP (D1) | HARVEY FREKES | 21.99 | 28.5 | 4.33 | 3.341604010025062 | -0.99 |
+| DIVISION 3A | QUINTASENTIAL FC | 131.73 | 57.85 | 0.72 | 1.6463132481641685 | +0.93 |
+| ELIZA CUP (D1) | BIG MAC FC | 52.9 | 106.09 | 1.8 | 0.8977443609022555 | -0.90 |
+| DIVISION 2A | VICTORY | 70.13 | 190.48 | 1.36 | 0.5 | -0.86 |
+| DIVISION 3A | PAW PATROL UNITED | 25.78 | 33.09 | 3.69 | 2.8785836434966297 | -0.81 |
+| DIVISION 3A | GOT WOUD? | 75.13 | 190.48 | 1.27 | 0.5 | -0.77 |
+| ELIZA CUP (D1) | TOP KUOLITY | 80.7 | 51.06 | 1.18 | 1.8653132832080197 | +0.69 |
+| DIVISION 2A | ROTORUA UNITED | 40.54 | 31.5 | 2.35 | 3.0231109324758845 | +0.67 |
+| DIVISION 3A | E/MELB SUCCULENT CHINESE MEAL | 3.18 | 3.11 | 29.95 | 30.60959662005834 | +0.66 |
+| DIVISION 2A | 3DOGS | 68.63 | 47.18 | 1.39 | 2.0186897106109325 | +0.63 |
+| DIVISION 3B | SILVO'S SQUAD | 51.73 | 38.49 | 1.84 | 2.474420704182967 | +0.63 |
+| DIVISION 3B | KRANSKY FC | 47.91 | 63.65 | 1.99 | 1.4963888052964192 | -0.49 |
+| DIVISION 3A | PAYNE IN THE NECK FC | 75.13 | 59.27 | 1.27 | 1.6068805955135295 | +0.34 |
+| DIVISION 2B | RICKY DIACO FC | 44.78 | 53.29 | 2.13 | 1.7872533225936371 | -0.34 |
+| DIVISION 3A | GALUCTASARY | 147.94 | 190.48 | 0.64 | 0.5 | -0.14 |
+| DIVISION 2B | DINKIN CRFC | 165.98 | 190.48 | 0.57 | 0.5 | -0.07 |
+| DIVISION 2B | CASUAL APPROACH | 168.89 | 190.48 | 0.56 | 0.5 | -0.06 |
+| DIVISION 2A | CARNEGIE DACHSHUNDS | 181.27 | 190.48 | 0.53 | 0.5 | -0.03 |
+| DIVISION 3B | SHAQNADO 2: RETURN OF THE SHAQ | 190.48 | 190.48 | 0.5 | 0.5 | +0.00 |
+| DIVISION 2A | INTER MILANOVIC | 190.48 | 190.48 | 0.5 | 0.5 | +0.00 |
+| DIVISION 2A | X2 STRANGE | 190.48 | 190.48 | 0.5 | 0.5 | +0.00 |
+| DIVISION 3B | MACCA'S STARS | 190.48 | 190.48 | 0.5 | 0.5 | +0.00 |
+| DIVISION 2B | RIO'S RHINOS | 190.48 | 190.48 | 0.5 | 0.5 | +0.00 |
+| ELIZA CUP (D1) | JARVIS ZEBRAS | 190.46 | 190.48 | 0.5 | 0.5 | +0.00 |
+| DIVISION 2B | DEER PARK UNITED | 190.48 | 190.48 | 0.5 | 0.5 | +0.00 |
+| DIVISION 3A | BREXIT LADS | 190.48 | 190.48 | 0.5 | 0.5 | +0.00 |
+| DIVISION 3A | TBCFC | 190.48 | 190.48 | 0.5 | 0.5 | +0.00 |
+| DIVISION 3B | SYDNEY OLEEE | 190.48 | 190.48 | 0.5 | 0.5 | +0.00 |
+| DIVISION 2B | JUSTICEFORMOON FC | 190.48 | 190.48 | 0.5 | 0.5 | +0.00 |
+| DIVISION 2B | BALLERS | 190.48 | 190.48 | 0.5 | 0.5 | +0.00 |
+| DIVISION 3B | MONGREL GARDEN | 190.48 | 190.48 | 0.5 | 0.5 | +0.00 |
+| DIVISION 3B | DADDY VALKANIS & SONS | 190.48 | 190.48 | 0.5 | 0.5 | +0.00 |
+
+## Publish the reviewed snapshot together
+
+Merging this PR saves review drafts only. After review, publish these four files in one commit:
+
+- `draft/real_results.json` -> `data/real_results.json`
+- `draft/roddy-results-20261207-145216.json` -> `data/roddy_results.json`
+- `draft/futures-publishable.json` -> `data/futures.json`
+- `draft/leading-at-publishable.json` -> `data/leading_at.json`
+
+Then reload Bilbbet as admin to sync results and refresh prices. The freshness guard will reject a mixed snapshot.
