@@ -3402,6 +3402,7 @@
     if(official.r64_draw_confirmed)addStage(official.r64_matches,official.round_of_64_round,'Round Of 64',official.r64_winners,official.r64_results_final);
     if(official.r32_draw_confirmed)addStage(official.r32_matches,official.round_of_32_round,'Round Of 32',official.r32_winners,Array.isArray(official.r32_winners));
     for(const replay of official.r32_replays||[])fa.push({...replay,stage:'Round Of 32 replay'});
+    if(official.r16_draw_confirmed&&official.round_of_16_round)addStage(official.r16_matches,official.round_of_16_round,'Round Of 16',official.r16_winners,Array.isArray(official.r16_winners));
     const initialNames=[...(official.preliminary||[]).flat(),...(official.r64_draw_confirmed?official.r64_matches||[]:[]).flat()].map(canonical);
     const deduplicate=list=>{
       const result=new Map();for(const f of list){const key=f.round+'|'+[...f.teams].sort().join('|'),old=result.get(key);result.set(key,{...f,winner:old?.winner||f.winner});}return [...result.values()];

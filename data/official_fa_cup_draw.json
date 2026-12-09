@@ -299,7 +299,7 @@
   "r32_results_note": "GW4: 15 ties decided; JusticeForMoon FC and Nanistate drew 77-77 and replay in GW8.",
   "r16_draw_confirmed": true,
   "r16_confirmed_on": "2026-12-09",
-  "round_of_16_round": null,
+  "round_of_16_round": 9,
   "r16_matches": [
     [
       "SAUCE FC",
@@ -340,5 +340,5 @@
       "NANISTATE"
     ]
   },
-  "r16_note": "Round of 16 draw confirmed 9 December 2026. REPLAY WINNER is the winner of the JusticeForMoon FC v Nanistate Round of 32 replay. Round number to be confirmed."
+  "r16_note": "Round of 16 draw confirmed 9 December 2026 for Round 9. REPLAY WINNER is the winner of the JusticeForMoon FC v Nanistate Round of 32 replay (Round 8)."
 }
