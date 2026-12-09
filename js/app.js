@@ -724,17 +724,31 @@
       .filter(t => ![null,undefined,'','INACTIVE'].includes(t.status))
       .map(t => t.name));
     if(!active.has(a) || !active.has(b)) return false;
-    if(!getCupRoundInfo('FA CUP',round)) return false;
+    const faRound = !!getCupRoundInfo('FA CUP',round), eclRound = !!getCupRoundInfo('ECL',round);
+    if(!faRound && !eclRound) return false;
     const samePair = pair => Array.isArray(pair) && pair.length === 2 &&
       ((pair[0] === a && pair[1] === b) || (pair[0] === b && pair[1] === a));
     const official = DATA.official_fa_cup_draw;
-    if(round === 1){
+    if(round === 1 && faRound){
       if(!official || official.season !== '2026-27' ||
          Number(official.preliminary_round) !== 1 ||
          !(official.preliminary || []).some(samePair)) return false;
     }
-    return (state.cupFixtures['FA CUP'] || []).some(f =>
-      Number(f.round) === round && samePair([f.teamA,f.teamB]));
+    if(faRound && (state.cupFixtures['FA CUP'] || []).some(f =>
+      Number(f.round) === round && samePair([f.teamA,f.teamB]))) return true;
+    return eclRound && eclFixtureConfirmed(a, b, round, samePair);
+  }
+  // An ECL tie is bettable once the admin has entered it for that round and both
+  // teams are ECL entrants; in the group stage they must also share a group.
+  function eclFixtureConfirmed(a, b, round, samePair){
+    if(!(state.cupFixtures.ECL || []).some(f => Number(f.round) === round && samePair([f.teamA,f.teamB]))) return false;
+    try{
+      const rules = ROSTER_RULES.ecl_rules || {};
+      const field = (rules.field_team_ids || []).map(id => (DATA.admin_teams || []).find(t => String(t.id).padStart(3,'0') === String(id).padStart(3,'0'))?.name).filter(Boolean);
+      if(!field.includes(a) || !field.includes(b)) return false;
+      if(!(rules.group_matchdays || []).includes(round)) return true;
+      return Object.values(state.eclGroups || {}).some(teams => (teams || []).includes(a) && (teams || []).includes(b));
+    }catch(error){ return false; }
   }
 
   function divisionFixtureConfirmed(div, round){
