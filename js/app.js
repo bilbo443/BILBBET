@@ -1561,8 +1561,32 @@
     const aSorted = [...a].sort((x,y)=>x-y), bSorted = [...b].sort((x,y)=>x-y);
     const aRange = [Math.round(percentile(aSorted,0.25)), Math.round(percentile(aSorted,0.75))];
     const bRange = [Math.round(percentile(bSorted,0.25)), Math.round(percentile(bSorted,0.75))];
-    return { teamA, teamB, round, aWinPct:aWin/nSims*100, bWinPct:bWin/nSims*100, drawPct:draw/nSims*100,
+    let aWinPct=aWin/nSims*100, bWinPct=bWin/nSims*100;
+    const drawPct=draw/nSims*100;
+    // FA Cup ties: the futures ("reach next round") come from the pipeline's cup model, so the
+    // match price must agree with them. Keep the draw chance, but split the rest in the same
+    // ratio the futures imply, so A's win : B's win equals A's reach : B's reach.
+    const cupShare=faCupTieShare(teamA, teamB, round);
+    if(cupShare!==null){ aWinPct=(100-drawPct)*cupShare; bWinPct=(100-drawPct)*(1-cupShare); }
+    return { teamA, teamB, round, aWinPct, bWinPct, drawPct,
       aRange, bRange, line, aCoversPct:aCovers/nSims*100, bCoversPct:bCovers/nSims*100, edge };
+  }
+  // Share of a drawn FA Cup tie that teamA wins, per the published futures; null if not applicable.
+  function faCupTieShare(teamA, teamB, round){
+    try{
+      const o = DATA.official_fa_cup_draw || {};
+      const stages = [[o.round_of_64_round,'r64_matches','reach_r32_pct'],[o.round_of_32_round,'r32_matches','reach_r16_pct'],[o.round_of_16_round,'r16_matches','reach_qf_pct']];
+      for(const [r, key, market] of stages){
+        if(!r || Number(r) !== Number(round)) continue;
+        if(!(o[key]||[]).some(([x,y]) => (x===teamA && y===teamB) || (x===teamB && y===teamA))) return null;
+        const rows = (DATA.futures.fa_cup_markets || {})[market] || [];
+        const pa = (rows.find(row => row.team === teamA) || {}).probability_pct;
+        const pb = (rows.find(row => row.team === teamB) || {}).probability_pct;
+        if(!(pa > 0) || !(pb > 0)) return null;
+        return pa / (pa + pb);
+      }
+    }catch(error){}
+    return null;
   }
   const ODDS_FLOOR = 1.005, ODDS_CAP = 1001, SUSPEND_BELOW = 1.0025;
   // "Beat the league median" -- a standing, permanent weekly market (not
