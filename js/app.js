@@ -5780,15 +5780,21 @@
             </div>
             ${(state.cupFixtures[comp]||[]).length ? (state.cupFixtures[comp]||[]).map((f,i) => `
               <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #2a2a2a;font-size:clamp(18px, calc(18px + 0.4vw), 21px);">
-                <span>${esc(f.teamA)} vs ${esc(f.teamB)}</span>
+                <span>${f.round?'<span style="color:#9a9a9a;">R'+esc(f.round)+'</span> ':''}${esc(f.teamA)} vs ${esc(f.teamB)}</span>
                 <span data-remove-cupfixture="${esc(comp)}|${i}" style="cursor:pointer;color:#9a9a9a;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">remove</span>
               </div>`).join('') : `<p style="color:#9a9a9a;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">No fixtures set for this competition.</p>`}
             <div style="display:flex;gap:6px;align-items:flex-end;margin-top:8px;flex-wrap:wrap;">
               <div style="flex:1;min-width:140px;">${teamSearchInput('cup-team-a-'+idSafe(comp), '', 'Team A\u2026')}</div>
               <div style="flex:1;min-width:140px;">${teamSearchInput('cup-team-b-'+idSafe(comp), '', 'Team B\u2026')}</div>
               <button class="bb-btn" data-add-cupfixture="${esc(comp)}" style="padding:8px 14px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">Add</button>
+              <div style="min-width:90px;"><label style="display:block;font-size:clamp(16px, calc(16px + 0.4vw), 19px);color:#9a9a9a;">Round</label><input class="bb-input" type="number" min="1" max="26" step="1" id="cup-round-${idSafe(comp)}" value="${esc(state.currentRound)}" style="width:90px;"/></div>
               ${(state.cupFixtures[comp]||[]).length ? `<button class="bb-btn ghost" data-clear-cupfixtures="${esc(comp)}" style="padding:8px 14px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">Clear all</button>` : ''}
             </div>
+            <details style="margin-top:10px;"><summary style="cursor:pointer;color:#9a9a9a;">Bulk add fixtures for one round</summary>
+              <p style="font-size:clamp(16px, calc(16px + 0.4vw), 19px);color:#9a9a9a;margin:6px 0;">Uses the Round box above. One fixture per line, written <em>Team A v Team B</em>. Every team name must match a real team, or nothing is added.</p>
+              <textarea class="bb-input" id="cup-bulk-${idSafe(comp)}" rows="6" placeholder="VICTORYRULES v FULLY SCICLUNA&#10;ALASKAN BULL WORMS v BIG MAC FC" style="resize:vertical;"></textarea>
+              <button class="bb-btn" data-bulk-cupfixtures="${esc(comp)}" style="margin-top:6px;padding:8px 14px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">Add these fixtures</button>
+            </details>
           </div>`;
         }).join('')}
         <p style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#9a9a9a;margin-top:4px;">Set fixtures when there's an actual cup weekend; clear them once it's passed so the tab correctly shows "No fixtures scheduled yet" the rest of the time.</p>
@@ -9765,10 +9771,36 @@
       const entry = state.cupAdminEntry[comp];
       if(!ALL_TEAMS.includes(entry.teamA) || !ALL_TEAMS.includes(entry.teamB)){ alert('Pick two real teams from the suggestions first.'); return; }
       if(entry.teamA === entry.teamB){ alert('Pick two different teams.'); return; }
-      const roundInfo = getCupRoundInfo(comp, state.currentRound);
-      const stage = roundInfo ? roundInfo.stage : ('Round ' + state.currentRound);
-      state.cupFixtures[comp].push({ teamA: entry.teamA, teamB: entry.teamB, stage, round: state.currentRound });
+      const round = Number(($('#cup-round-'+idSafe(comp))||{}).value || state.currentRound);
+      if(!Number.isInteger(round) || round < 1 || round > 26){ alert('Enter a round between 1 and 26.'); return; }
+      const roundInfo = getCupRoundInfo(comp, round);
+      const stage = roundInfo ? roundInfo.stage : ('Round ' + round);
+      state.cupFixtures[comp].push({ teamA: entry.teamA, teamB: entry.teamB, stage, round });
       state.cupAdminEntry[comp] = { teamA:'', teamB:'' };
+      saveCupFixtures();
+    });
+    document.querySelectorAll('[data-bulk-cupfixtures]').forEach(el => el.onclick = () => {
+      const comp = el.dataset.bulkCupfixtures;
+      const round = Number(($('#cup-round-'+idSafe(comp))||{}).value || state.currentRound);
+      if(!Number.isInteger(round) || round < 1 || round > 26){ alert('Enter a round between 1 and 26.'); return; }
+      const lines = String((($('#cup-bulk-'+idSafe(comp))||{}).value) || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if(!lines.length){ alert('Paste at least one fixture.'); return; }
+      const roundInfo = getCupRoundInfo(comp, round);
+      const stage = roundInfo ? roundInfo.stage : ('Round ' + round);
+      const parsed = [], bad = [];
+      for(const line of lines){
+        const parts = line.split(/\s+(?:v|vs\.?|versus)\s+/i);
+        const a = parts.length === 2 ? matchTeamName(parts[0]) : '', b = parts.length === 2 ? matchTeamName(parts[1]) : '';
+        if(!ALL_TEAMS.includes(a) || !ALL_TEAMS.includes(b) || a === b) bad.push(line); else parsed.push([a, b]);
+      }
+      if(bad.length){ alert('Nothing was added. These lines are not two different real teams:\n\n' + bad.join('\n')); return; }
+      const have = (state.cupFixtures[comp] || []).filter(f => Number(f.round) === round);
+      let added = 0;
+      for(const [a, b] of parsed){
+        if(have.some(f => (f.teamA === a && f.teamB === b) || (f.teamA === b && f.teamB === a))) continue;
+        state.cupFixtures[comp].push({ teamA: a, teamB: b, stage, round }); added++;
+      }
+      alert(added + ' fixture(s) added for round ' + round + (added < parsed.length ? ' (' + (parsed.length - added) + ' already existed).' : '.'));
       saveCupFixtures();
     });
     document.querySelectorAll('[data-remove-cupfixture]').forEach(el => el.onclick = () => {
