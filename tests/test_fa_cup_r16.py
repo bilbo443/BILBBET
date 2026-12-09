@@ -37,7 +37,7 @@ class ConfirmedRoundOf16Tests(unittest.TestCase):
             if a in qf and b in qf:
                 self.assertAlmostEqual(qf[a] + qf[b], 100.0, places=6)
         # The replay tie feeds exactly one Round of 16 slot.
-        self.assertAlmostEqual(qf['VICTORYRULES'] + qf['JUSTICEFORMOON FC'] + qf['NANISTATE'], 100.0, places=6)
+        self.assertAlmostEqual(qf['GARNCELONA'] + qf['JUSTICEFORMOON FC'] + qf['NANISTATE'], 100.0, places=6)
         self.assertAlmostEqual(sum(cup['reach_qf_pct'].values()), 800.0, places=6)
 
     def test_bad_draw_is_rejected(self):
