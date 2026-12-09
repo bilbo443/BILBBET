@@ -16,6 +16,7 @@ class ConfirmedDrawTests(unittest.TestCase):
         self.roster = json.loads((data / 'h2h_divisions.json').read_text())
         self.official = json.loads((data / 'official_fa_cup_draw.json').read_text())
         self.official.pop('r32_winners',None)
+        for key in [k for k in self.official if k.startswith('r16') or k=='round_of_16_round']: self.official.pop(key)  # these tests cover Round of 32 only
         self.full_draw = copy.deepcopy(self.official)
         self.official.pop('r32_draw_confirmed', None)
         self.official.pop('r64_results_final', None)

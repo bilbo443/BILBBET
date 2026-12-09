@@ -296,5 +296,49 @@
     "LOAVES & FISHES"
   ],
   "r32_results_final": false,
-  "r32_results_note": "GW4: 15 ties decided; JusticeForMoon FC and Nanistate drew 77-77 and replay in GW8."
+  "r32_results_note": "GW4: 15 ties decided; JusticeForMoon FC and Nanistate drew 77-77 and replay in GW8.",
+  "r16_draw_confirmed": true,
+  "r16_confirmed_on": "2026-12-09",
+  "round_of_16_round": 9,
+  "r16_matches": [
+    [
+      "SAUCE FC",
+      "KALLO FC"
+    ],
+    [
+      "CONCEICAO",
+      "QUINTASENTIAL FC"
+    ],
+    [
+      "VICTORYRULES",
+      "GARRY WALLAH UNITED"
+    ],
+    [
+      "REPLAY WINNER",
+      "GARNCELONA"
+    ],
+    [
+      "FROGBERT FOOTBALL",
+      "THE BEAU-CHAMPS"
+    ],
+    [
+      "ALBANIAN BOARS",
+      "AARONGURDWOODREICH"
+    ],
+    [
+      "PAYNE IN THE NECK FC",
+      "HARVEY FREKES"
+    ],
+    [
+      "LOAVES & FISHES",
+      "GIVE US WANG"
+    ]
+  ],
+  "r16_placeholders": {
+    "REPLAY WINNER": [
+      "JUSTICEFORMOON FC",
+      "NANISTATE"
+    ]
+  },
+  "r16_note": "Round of 16 draw confirmed 9 December 2026 for Round 9. REPLAY WINNER is the winner of the JusticeForMoon FC v Nanistate Round of 32 replay (Round 8)."
 }
