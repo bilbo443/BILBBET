@@ -1,0 +1,183 @@
+{
+  "season": "2026-27",
+  "team": "JARVIS ZEBRAS",
+  "through_round": 6,
+  "as_of": "2026-12-09",
+  "model": "normal-score-comparison-independent-rounds-v1",
+  "assumptions": {
+    "jarvis_scores": [
+      72,
+      70,
+      86,
+      82,
+      97,
+      80
+    ],
+    "opponent_scores_used": "Each opponent's published Rounds 1-6 scores",
+    "score_distribution": "Normal approximation using each team's six-score mean and sample standard deviation; independent team scores",
+    "fair_odds": "1 / probability that the first win occurs in that round; no bookmaker margin",
+    "caveat": "Indicative model only. Six rounds is a small sample; it does not account for form changes, fixture-specific effects, draws as separate outcomes, or correlated scores."
+  },
+  "rounds": [
+    {
+      "round": 7,
+      "date": "2026-12-11",
+      "opponent": "BC UNITED ZEBRAS",
+      "win_probability": 0.45965877046449155,
+      "first_win_probability": 0.45965877046449155,
+      "fair_decimal_odds": 2.1755268565625023
+    },
+    {
+      "round": 8,
+      "date": "2026-12-18",
+      "opponent": "TOP KUOLITY",
+      "win_probability": 0.4458247236565459,
+      "first_win_probability": 0.24089747933790628,
+      "fair_decimal_odds": 4.151143477085962
+    },
+    {
+      "round": 9,
+      "date": "2026-12-26",
+      "opponent": "ALASKAN BULL WORMS",
+      "win_probability": 0.44260025493115585,
+      "first_win_probability": 0.13253388017500006,
+      "fair_decimal_odds": 7.5452404975964065
+    },
+    {
+      "round": 10,
+      "date": "2026-12-31",
+      "opponent": "KALLO FC",
+      "win_probability": 0.25372145406274604,
+      "first_win_probability": 0.042348614919558554,
+      "fair_decimal_odds": 23.613523178963607
+    },
+    {
+      "round": 11,
+      "date": "2027-01-08",
+      "opponent": "STAIRWAY TO EVANS",
+      "win_probability": 0.4168426448285075,
+      "first_win_probability": 0.051922443020311106,
+      "fair_decimal_odds": 19.25949438875244
+    },
+    {
+      "round": 12,
+      "date": "2027-01-14",
+      "opponent": "GIVE US WANG",
+      "win_probability": 0.4255552326476221,
+      "first_win_probability": 0.030911826575114112,
+      "fair_decimal_odds": 32.35007797323308
+    },
+    {
+      "round": 13,
+      "date": "2027-01-22",
+      "opponent": "NANISTATE",
+      "win_probability": 0.4949943889580479,
+      "first_win_probability": 0.020654623694404864,
+      "fair_decimal_odds": 48.415309559519606
+    },
+    {
+      "round": 14,
+      "date": "2027-01-29",
+      "opponent": "FROGBERT FOOTBALL",
+      "win_probability": 0.45808638992994466,
+      "first_win_probability": 0.009652962150312586,
+      "fair_decimal_odds": 103.5951435868437
+    },
+    {
+      "round": 15,
+      "date": "2027-02-05",
+      "opponent": "VICTORYRULES",
+      "win_probability": 0.36701505103921267,
+      "first_win_probability": 0.00419109155011674,
+      "fair_decimal_odds": 238.6013257028818
+    },
+    {
+      "round": 16,
+      "date": "2027-02-13",
+      "opponent": "SAUCE FC",
+      "win_probability": 0.47752462607710133,
+      "first_win_probability": 0.003451695128727331,
+      "fair_decimal_odds": 289.71272453274526
+    },
+    {
+      "round": 17,
+      "date": "2027-02-26",
+      "opponent": "HARVEY FREKES",
+      "win_probability": 0.42205415855852824,
+      "first_win_probability": 0.0015939352151873147,
+      "fair_decimal_odds": 627.3780706215734
+    },
+    {
+      "round": 18,
+      "date": "2027-03-05",
+      "opponent": "BIG MAC FC",
+      "win_probability": 0.44933668856249404,
+      "first_win_probability": 0.0009807572008627974,
+      "fair_decimal_odds": 1019.6203495832345
+    },
+    {
+      "round": 19,
+      "date": "2027-03-12",
+      "opponent": "DW ABOUT IT FC",
+      "win_probability": 0.5805903649340675,
+      "first_win_probability": 0.0006978235012007777,
+      "fair_decimal_odds": 1433.0271168558425
+    },
+    {
+      "round": 20,
+      "date": "2027-03-19",
+      "opponent": "BC UNITED ZEBRAS",
+      "win_probability": 0.45965877046449155,
+      "first_win_probability": 0.0002317126379227717,
+      "fair_decimal_odds": 4315.690369608987
+    },
+    {
+      "round": 21,
+      "date": "2027-04-02",
+      "opponent": "TOP KUOLITY",
+      "win_probability": 0.4458247236565459,
+      "first_win_probability": 0.00012143571273518136,
+      "fair_decimal_odds": 8234.809822220348
+    },
+    {
+      "round": 22,
+      "date": "2027-04-09",
+      "opponent": "ALASKAN BULL WORMS",
+      "win_probability": 0.44260025493115585,
+      "first_win_probability": 0.000066809942486265,
+      "fair_decimal_odds": 14967.832575191656
+    },
+    {
+      "round": 23,
+      "date": "2027-04-16",
+      "opponent": "KALLO FC",
+      "win_probability": 0.25372145406274604,
+      "first_win_probability": 0.000021347812564243427,
+      "fair_decimal_odds": 46843.20686209099
+    },
+    {
+      "round": 24,
+      "date": "2027-04-23",
+      "opponent": "STAIRWAY TO EVANS",
+      "win_probability": 0.4168426448285075,
+      "first_win_probability": 0.000026173951227939964,
+      "fair_decimal_odds": 38205.92432878995
+    },
+    {
+      "round": 25,
+      "date": "2027-04-30",
+      "opponent": "GIVE US WANG",
+      "win_probability": 0.4255552326476221,
+      "first_win_probability": 0.00001558256110612405,
+      "fair_decimal_odds": 64174.30313215295
+    },
+    {
+      "round": 26,
+      "date": "2027-05-07",
+      "opponent": "NANISTATE",
+      "win_probability": 0.4949943889580479,
+      "first_win_probability": 0.000010411935220329,
+      "fair_decimal_odds": 96043.6248246581
+    }
+  ]
+}
