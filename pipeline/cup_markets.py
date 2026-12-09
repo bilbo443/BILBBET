@@ -194,6 +194,30 @@ def regenerate_roddy_and_cup(roster, coeffs, scale, history, n_sim=6000, seed=11
                 if scores[0]==scores[1]: raise ValueError('Replay drawn; advancement requires organiser confirmation')
             r32_winners[i]=a if scores[0]>scores[1] else b
             eliminated.add(b if r32_winners[i]==a else a)
+    r16_pairs = []
+    r16_placeholders = {}
+    # Only meaningful once the Round of 32 advancement is applied to the field.
+    if (official_cup_draw and official_cup_draw.get('r16_draw_confirmed')
+            and r32_pairs and apply_cup_results and any(r32_winners)):
+        r16_pairs = official_cup_draw.get('r16_matches', [])
+        r16_placeholders = official_cup_draw.get('r16_placeholders', {})
+        r32_survivors = set(r64_winners) - eliminated
+        slots = [t for pair in r16_pairs for t in pair]
+        if (len(r16_pairs) != 8 or any(len(pair) != 2 for pair in r16_pairs)
+                or len(set(slots)) != 16 or not r32_survivors):
+            raise ValueError('Confirmed Round of 16 must contain 8 pairs of 16 distinct entrants')
+        for slot in slots:
+            if slot in r16_placeholders:
+                tie = r16_placeholders[slot]
+                if len(tie) != 2 or not set(tie).issubset(r32_survivors):
+                    raise ValueError('Round of 16 placeholder must resolve to a Round of 32 tie still in the cup')
+            elif slot not in r32_survivors:
+                raise ValueError('Confirmed Round of 16 entrant is not a Round of 32 survivor')
+        covered = {t for t in slots if t not in r16_placeholders}
+        for tie in r16_placeholders.values():
+            covered.update(tie)
+        if covered != r32_survivors:
+            raise ValueError('Round of 16 draw does not match the Round of 32 survivors')
     for _ in range(n_sim):
         prelim = {('PRELIM', i): (
                     confirmed_winners[i] if confirmed_winners else play(a, b))
@@ -213,8 +237,16 @@ def regenerate_roddy_and_cup(roster, coeffs, scale, history, n_sim=6000, seed=11
         for stage in ('r32', 'r16', 'qf', 'sf', 'final'):
             for t in field:
                 reached[t][stage] += 1
-            field = ([r32_winners[i] or play(a, b) for i,(a, b) in enumerate(r32_pairs)]
-                     if stage == 'r32' and r32_pairs else round_matches(field))
+            if stage == 'r32' and r32_pairs:
+                field = [r32_winners[i] or play(a, b) for i,(a, b) in enumerate(r32_pairs)]
+            elif stage == 'r16' and r16_pairs:
+                # Confirmed pairings are played as drawn; a placeholder slot is
+                # whichever team of its replay tie is still in the field.
+                resolved = {slot: next(t for t in tie if t in field)
+                            for slot, tie in r16_placeholders.items()}
+                field = [play(resolved.get(a, a), resolved.get(b, b)) for a, b in r16_pairs]
+            else:
+                field = round_matches(field)
         reached[field[0]]['win'] += 1
     cup = {market: market_rows({t: 100 * reached[t][stage]/n_sim for t in teams if t not in eliminated})
            for market, stage in FA_MARKETS.items()}
