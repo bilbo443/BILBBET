@@ -6417,16 +6417,24 @@
     render();
   }
 
-  async function saveCupFixtures(){
+  async function saveCupFixtures(comp){
     await sset('bilbbet2_cup_fixtures', state.cupFixtures);
     // Same safeguard as the ECL group draw -- a cup fixture change (a real
-    // draw becoming known) makes the stage-progression markets stale.
-    // Pausing both competitions here rather than trying to detect which one
-    // changed -- better to over-pause and let the admin review than leave a
-    // gap where a fresh draw sits behind still-live, now-wrong odds.
-    await autoPauseCupStageMarkets('FACUP', 'fa_cup_markets');
-    await autoPauseCupStageMarkets('ECL', 'ecl_markets');
+    // draw becoming known) makes that competition's stage-progression
+    // markets stale, so they are paused until reviewed. Only the competition
+    // that changed is paused; with no competition given, both are (the
+    // conservative original behaviour).
+    if(!comp || comp === 'FA CUP') await autoPauseCupStageMarkets('FACUP', 'fa_cup_markets');
+    if(!comp || comp === 'ECL') await autoPauseCupStageMarkets('ECL', 'ecl_markets');
     render();
+    // ECL group prices depend on the matchday fixtures, so republish them from
+    // the new fixtures straight away instead of waiting for a manual retry.
+    if(comp === 'ECL' && state.user?.isAdmin){
+      try{
+        const {field,pot1}=eclDrawField();
+        if(!BilbbetEcl.nextSlot(state.eclGroups,pot1)) await saveEclDraw(state.eclGroups);
+      }catch(error){ state.error='Fixtures saved, but group prices were not republished: '+error.message+' Use "Retry / refresh group prices".'; render(); }
+    }
   }
 
   async function savePlayoffFixtures(){
@@ -9777,7 +9785,7 @@
       const stage = roundInfo ? roundInfo.stage : ('Round ' + round);
       state.cupFixtures[comp].push({ teamA: entry.teamA, teamB: entry.teamB, stage, round });
       state.cupAdminEntry[comp] = { teamA:'', teamB:'' };
-      saveCupFixtures();
+      saveCupFixtures(comp);
     });
     document.querySelectorAll('[data-bulk-cupfixtures]').forEach(el => el.onclick = () => {
       const comp = el.dataset.bulkCupfixtures;
@@ -9801,18 +9809,18 @@
         state.cupFixtures[comp].push({ teamA: a, teamB: b, stage, round }); added++;
       }
       alert(added + ' fixture(s) added for round ' + round + (added < parsed.length ? ' (' + (parsed.length - added) + ' already existed).' : '.'));
-      saveCupFixtures();
+      saveCupFixtures(comp);
     });
     document.querySelectorAll('[data-remove-cupfixture]').forEach(el => el.onclick = () => {
       const [comp, idx] = el.dataset.removeCupfixture.split('|');
       state.cupFixtures[comp].splice(parseInt(idx,10), 1);
-      saveCupFixtures();
+      saveCupFixtures(comp);
     });
     document.querySelectorAll('[data-clear-cupfixtures]').forEach(el => el.onclick = () => {
       const comp = el.dataset.clearCupfixtures;
       if(!confirm('Clear all current '+comp+' fixtures?')) return;
       state.cupFixtures[comp] = [];
-      saveCupFixtures();
+      saveCupFixtures(comp);
     });
     for(const div of PLAYOFF_DIVS){
       const aEl = $('#playoff-team-a-'+idSafe(div));
