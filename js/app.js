@@ -5788,6 +5788,7 @@
               <div style="flex:1;min-width:140px;">${teamSearchInput('cup-team-b-'+idSafe(comp), '', 'Team B\u2026')}</div>
               <button class="bb-btn" data-add-cupfixture="${esc(comp)}" style="padding:8px 14px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">Add</button>
               <div style="min-width:90px;"><label style="display:block;font-size:clamp(16px, calc(16px + 0.4vw), 19px);color:#9a9a9a;">Round</label><input class="bb-input" type="number" min="1" max="26" step="1" id="cup-round-${idSafe(comp)}" value="${esc(state.currentRound)}" style="width:90px;"/></div>
+              ${(state.cupFixtures[comp]||[]).length ? `<button class="bb-btn ghost" data-clear-cupround="${esc(comp)}" style="padding:8px 14px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">Remove all for this round</button>` : ''}
               ${(state.cupFixtures[comp]||[]).length ? `<button class="bb-btn ghost" data-clear-cupfixtures="${esc(comp)}" style="padding:8px 14px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">Clear all</button>` : ''}
             </div>
             <details style="margin-top:10px;"><summary style="cursor:pointer;color:#9a9a9a;">Bulk add fixtures for one round</summary>
@@ -9774,11 +9775,32 @@
         bEl.onchange = e => { state.cupAdminEntry[comp].teamB = matchTeamName(e.target.value); };
       }
     }
+    // ECL fixtures must be between two of the 12 ECL entrants (stops FA Cup ties
+    // being entered under ECL by mistake).
+    const eclEntrantProblem = (comp, a, b) => {
+      if(comp !== 'ECL') return '';
+      try{
+        const names = eclDrawField().field.map(t => t.name);
+        const out = [a, b].filter(t => !names.some(n => sameTeam(n, t)));
+        return out.length ? out.join(' and ') + (out.length > 1 ? ' are' : ' is') + ' not in the ECL field.' : '';
+      }catch(error){ return ''; }
+    };
+    document.querySelectorAll('[data-clear-cupround]').forEach(el => el.onclick = () => {
+      const comp = el.dataset.clearCupround;
+      const round = Number(($('#cup-round-'+idSafe(comp))||{}).value || state.currentRound);
+      if(!Number.isInteger(round) || round < 1 || round > 26){ alert('Enter a round between 1 and 26.'); return; }
+      const n = (state.cupFixtures[comp] || []).filter(f => Number(f.round) === round).length;
+      if(!n){ alert('There are no ' + comp + ' fixtures for round ' + round + '.'); return; }
+      if(!confirm('Remove all ' + n + ' ' + comp + ' fixture(s) for round ' + round + '?')) return;
+      state.cupFixtures[comp] = (state.cupFixtures[comp] || []).filter(f => Number(f.round) !== round);
+      saveCupFixtures(comp);
+    });
     document.querySelectorAll('[data-add-cupfixture]').forEach(el => el.onclick = () => {
       const comp = el.dataset.addCupfixture;
       const entry = state.cupAdminEntry[comp];
       if(!ALL_TEAMS.includes(entry.teamA) || !ALL_TEAMS.includes(entry.teamB)){ alert('Pick two real teams from the suggestions first.'); return; }
       if(entry.teamA === entry.teamB){ alert('Pick two different teams.'); return; }
+      { const problem = eclEntrantProblem(comp, entry.teamA, entry.teamB); if(problem){ alert(problem); return; } }
       const round = Number(($('#cup-round-'+idSafe(comp))||{}).value || state.currentRound);
       if(!Number.isInteger(round) || round < 1 || round > 26){ alert('Enter a round between 1 and 26.'); return; }
       const roundInfo = getCupRoundInfo(comp, round);
@@ -9799,9 +9821,9 @@
       for(const line of lines){
         const parts = line.split(/\s+(?:v|vs\.?|versus)\s+/i);
         const a = parts.length === 2 ? matchTeamName(parts[0]) : '', b = parts.length === 2 ? matchTeamName(parts[1]) : '';
-        if(!ALL_TEAMS.includes(a) || !ALL_TEAMS.includes(b) || a === b) bad.push(line); else parsed.push([a, b]);
+        if(!ALL_TEAMS.includes(a) || !ALL_TEAMS.includes(b) || a === b || eclEntrantProblem(comp, a, b)) bad.push(line); else parsed.push([a, b]);
       }
-      if(bad.length){ alert('Nothing was added. These lines are not two different real teams:\n\n' + bad.join('\n')); return; }
+      if(bad.length){ alert('Nothing was added. These lines are not two different real teams' + (comp === 'ECL' ? ' from the 12 ECL entrants' : '') + ':\n\n' + bad.join('\n')); return; }
       const have = (state.cupFixtures[comp] || []).filter(f => Number(f.round) === round);
       let added = 0;
       for(const [a, b] of parsed){
