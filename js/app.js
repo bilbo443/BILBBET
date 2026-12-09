@@ -1533,8 +1533,16 @@
       : { aBonus: 0, bBonus: magnitude, applied: true, favored: teamB, winMargin, played: r.played, decay };
   }
 
+  // The simulation is seeded, so the same inputs always give the same price.
+  // Memoised because render() runs on every tab click / state change and was
+  // re-running 20,000-draw simulations for every visible match each time.
+  const h2hMarketCache = {};
   function computeH2HMarket(teamA, teamB, round, nSims){
     nSims = nSims || 20000;
+    const cacheKey = teamA+'|'+teamB+'|'+round+'|'+nSims;
+    return h2hMarketCache[cacheKey] || (h2hMarketCache[cacheKey] = computeH2HMarketUncached(teamA, teamB, round, nSims));
+  }
+  function computeH2HMarketUncached(teamA, teamB, round, nSims){
     const averageSamples = realTeam => {
       const teams = H2H_DIVISIONS[findTeamDivision(realTeam)] || [];
       const draws = teams.map(t => sampleTeam(t, nSims, seededH2HRng('h2h-v2|'+h2hTeamIdentity(t)), round));
@@ -9763,7 +9771,7 @@
       if(!confirm('Import these ' + parsed.fixtures.length + ' Round 1 fixture(s)?\n\n' + summary + warn)) return;
       state.r1FixtureOverride = parsed.fixtures;
       await sset('bilbbet2_r1_fixture_override', parsed.fixtures);
-      for(const k of Object.keys(fixtureMarketCache)) delete fixtureMarketCache[k]; // recompute with the new pairs
+      for(const k of Object.keys(fixtureMarketCache)) delete fixtureMarketCache[k]; for(const k of Object.keys(h2hMarketCache)) delete h2hMarketCache[k]; // recompute with the new pairs
       state.r1FixtureImportText = '';
       render();
     };
@@ -9772,7 +9780,7 @@
       if(!confirm('Clear the imported Round 1 fixtures and fall back to the projected schedule?')) return;
       state.r1FixtureOverride = null;
       await sset('bilbbet2_r1_fixture_override', null);
-      for(const k of Object.keys(fixtureMarketCache)) delete fixtureMarketCache[k]; // fall back to the projected schedule
+      for(const k of Object.keys(fixtureMarketCache)) delete fixtureMarketCache[k]; for(const k of Object.keys(h2hMarketCache)) delete h2hMarketCache[k]; // fall back to the projected schedule
       render();
     };
     const requestRefreshBtn = $('#request-odds-refresh-btn'); if(requestRefreshBtn) requestRefreshBtn.onclick = requestOddsRefresh;
