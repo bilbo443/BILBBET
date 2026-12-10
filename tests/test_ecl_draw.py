@@ -29,12 +29,12 @@ class EclDrawTests(unittest.TestCase):
  def test_registry_id_draw_export_and_unknown_ids(self):
   registry=json.loads((ROOT/'data/admin_teams.json').read_text());field=json.loads((ROOT/'data/futures.json').read_text())['ecl_field']
   draw=load_ecl_draw(ROOT/'data',registry,field)
-  self.assertEqual(len(draw['pot1']),3);self.assertEqual(sum(map(len,draw['groups'].values())),0)
+  self.assertEqual(len(draw['pot1']),3);self.assertEqual(sum(map(len,draw['groups'].values())),12)  # the real draw is now committed: 3 groups of 4
   settings=json.loads((ROOT/'data/official_ecl_draw.json').read_text())
   with tempfile.TemporaryDirectory() as folder:
-   settings['groups']['A']=['075',None,'022'];p=Path(folder)/'official_ecl_draw.json';p.write_text(json.dumps(settings))
+   settings['groups']={'A':['075',None,'022']};p=Path(folder)/'official_ecl_draw.json';p.write_text(json.dumps(settings))
    out=load_ecl_draw(folder,registry,field);self.assertEqual(out['groups']['A'],['AFC BIG RED PORT','BC UNITED ZEBRAS'])
-   settings['groups']['A']=['999'];p.write_text(json.dumps(settings))
+   settings['groups']={'A':['999']};p.write_text(json.dumps(settings))
    with self.assertRaises(ValueError):load_ecl_draw(folder,registry,field)
  def test_complete_draw_changes_group_conditioned_prices(self):
   field=[str(i) for i in range(12)];roster={'D1':field};hist={t:[40+int(t),55+int(t),65+int(t)] for t in field};coeff={t:{'ecl':0} for t in field}
