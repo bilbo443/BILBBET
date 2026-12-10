@@ -296,7 +296,7 @@
     "LOAVES & FISHES"
   ],
   "r32_results_final": false,
-  "r32_results_note": "GW4: 15 ties decided; JusticeForMoon FC and Nanistate drew 77-77 and replay in GW8.",
+  "r32_results_note": "15 ties decided; JusticeForMoon FC and Nanistate drew 77-77 and require the scheduled Round 8 replay.",
   "r16_draw_confirmed": true,
   "r16_confirmed_on": "2026-12-09",
   "round_of_16_round": 9,
@@ -340,5 +340,132 @@
       "NANISTATE"
     ]
   },
-  "r16_note": "Round of 16 draw confirmed 9 December 2026 for Round 9. REPLAY WINNER is the winner of the JusticeForMoon FC v Nanistate Round of 32 replay (Round 8)."
+  "r16_note": "Round of 16 draw confirmed 9 December 2026 for Round 9. REPLAY WINNER is the winner of the JusticeForMoon FC v Nanistate Round of 32 replay (Round 8).",
+  "r32_results": [
+    {
+      "teamA": "BC UNITED ZEBRAS",
+      "teamB": "FROGBERT FOOTBALL",
+      "scoreA": 78,
+      "scoreB": 83,
+      "winner": "FROGBERT FOOTBALL"
+    },
+    {
+      "teamA": "JUSTICEFORMOON FC",
+      "teamB": "NANISTATE",
+      "scoreA": 77,
+      "scoreB": 77,
+      "winner": null,
+      "status": "AWAITING_REPLAY"
+    },
+    {
+      "teamA": "THE DRONE POLICE",
+      "teamB": "KALLO FC",
+      "scoreA": 93,
+      "scoreB": 98,
+      "winner": "KALLO FC"
+    },
+    {
+      "teamA": "PAYNE IN THE NECK FC",
+      "teamB": "MANCHESTHAIR UTD",
+      "scoreA": 85,
+      "scoreB": 82,
+      "winner": "PAYNE IN THE NECK FC"
+    },
+    {
+      "teamA": "DEER PARK UNITED",
+      "teamB": "SAUCE FC",
+      "scoreA": 68,
+      "scoreB": 83,
+      "winner": "SAUCE FC"
+    },
+    {
+      "teamA": "RIO'S RHINOS",
+      "teamB": "QUINTASENTIAL FC",
+      "scoreA": 75,
+      "scoreB": 76,
+      "winner": "QUINTASENTIAL FC"
+    },
+    {
+      "teamA": "AARONGURDWOODREICH",
+      "teamB": "SILVERMAN'S XI",
+      "scoreA": 85,
+      "scoreB": 76,
+      "winner": "AARONGURDWOODREICH"
+    },
+    {
+      "teamA": "DINKIN CRFC",
+      "teamB": "THE BEAU-CHAMPS",
+      "scoreA": 78,
+      "scoreB": 91,
+      "winner": "THE BEAU-CHAMPS"
+    },
+    {
+      "teamA": "CASUAL APPROACH",
+      "teamB": "HARVEY FREKES",
+      "scoreA": 77,
+      "scoreB": 82,
+      "winner": "HARVEY FREKES"
+    },
+    {
+      "teamA": "AFC BIG RED PORT",
+      "teamB": "ALBANIAN BOARS",
+      "scoreA": 71,
+      "scoreB": 81,
+      "winner": "ALBANIAN BOARS"
+    },
+    {
+      "teamA": "GIVE US WANG",
+      "teamB": "DW ABOUT IT FC",
+      "scoreA": 83,
+      "scoreB": 81,
+      "winner": "GIVE US WANG"
+    },
+    {
+      "teamA": "LALAS LEVEN",
+      "teamB": "CONCEICAO",
+      "scoreA": 83,
+      "scoreB": 92,
+      "winner": "CONCEICAO"
+    },
+    {
+      "teamA": "ROTORUA UNITED",
+      "teamB": "GARRY WALLAH UNITED",
+      "scoreA": 63,
+      "scoreB": 72,
+      "winner": "GARRY WALLAH UNITED"
+    },
+    {
+      "teamA": "ALASKAN BULL WORMS",
+      "teamB": "VICTORYRULES",
+      "scoreA": 77,
+      "scoreB": 89,
+      "winner": "VICTORYRULES"
+    },
+    {
+      "teamA": "DRUMMOYNE TERRIERS",
+      "teamB": "GARNCELONA",
+      "scoreA": 69,
+      "scoreB": 83,
+      "winner": "GARNCELONA"
+    },
+    {
+      "teamA": "GOT WOUD?",
+      "teamB": "LOAVES & FISHES",
+      "scoreA": 63,
+      "scoreB": 83,
+      "winner": "LOAVES & FISHES"
+    }
+  ],
+  "r32_results_source": "Eliza Cup 26_27 - Fa Cup.csv",
+  "r32_results_imported_on": "2026-12-09",
+  "source_import": {
+    "file": "Eliza Cup 26_27 - Fa Cup.csv",
+    "imported_on": "2026-12-09",
+    "rounds": [
+      "Playoff Round",
+      "Round of 64",
+      "Round of 32",
+      "Round of 16"
+    ]
+  }
 }
