@@ -179,6 +179,25 @@ def shrink_values_toward_pool(values, pool, shrink):
     return values - own_mean + target_mean
 
 
+# One "recent form" rule shared by every market (futures, FA Cup, ECL, specials)
+# and mirrored by the browser's H2H model (js/app.js h2hFormAdjustment):
+# weight = rounds played / (rounds played + 8); the adjustment is capped at +/-12.
+FORM_PRIOR_ROUNDS = 8
+FORM_SHIFT_CAP = 12.0
+
+
+def form_weight(rounds_played):
+    return rounds_played / (rounds_played + FORM_PRIOR_ROUNDS)
+
+
+def form_adjustment(rounds_played, observed_mean, prior_mean):
+    """Points to add to a team's expected score after `rounds_played` real rounds."""
+    if not rounds_played:
+        return 0.0
+    return max(-FORM_SHIFT_CAP, min(FORM_SHIFT_CAP, form_weight(rounds_played) * (observed_mean - prior_mean)))
+
+
+
 def make_sampler(values, shift, rng=None):
     values = np.round(np.array(values) + shift)
     n = len(values)
@@ -238,8 +257,7 @@ def simulate_division_futures(new_divs, team_coeffs, scale, history, extracted_r
                 records = [r for r in extracted_results if r['team'] == t]
                 played = [s for r in records for s in r['scores_by_round'] if s is not None]
                 if played:
-                    weight = min(len(played) / 10.0, 1.0)
-                    target = (1-weight)*target + weight*float(np.mean(played))
+                    target += form_adjustment(len(played), float(np.mean(played)), target)
                 own_values = original_values - np.mean(original_values) + target
                 shift = 0.0
             random_seed = int.from_bytes(hashlib.sha256(

@@ -37,6 +37,7 @@ reporting.
 """
 import json
 import numpy as np
+from simulation_adapter import form_adjustment
 
 N_SIM = 25000
 SEEDS = [7, 17, 27]
@@ -89,8 +90,7 @@ def build_samplers(rng, market, new_divs, history, team_coeffs, scale, live_resu
             values=history.get(t, div_pool[div])
             played=[v for v in (live_results or {}).get(t,[]) if v is not None]
             if played:
-                weight=min(len(played)/26.0,0.5)
-                shift+=weight*(float(np.mean(played))-float(np.mean(values))-shift)
+                shift+=form_adjustment(len(played),float(np.mean(played)),float(np.mean(values))+shift)
             samplers[t] = make_sampler(rng, values, shift)
     return samplers
 

@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from simulation_adapter import (
     compute_adjusted_shifts, early_season_shrinkage, shrink_values_toward_pool,
     make_sampler, season_schedule, TOTAL_ROUNDS, rounds_completed_from,
+    form_adjustment,
 )
 
 MARGIN = 1.05
@@ -72,8 +73,7 @@ def simulate_charity_philanthropy(divs, team_coeffs, scale, history, rounds_comp
                 played = [x for r in extracted_results if r['team'] == t
                           for x in r['scores_by_round'] if x is not None]
                 if played:
-                    weight = min(len(played) / 10.0, 1.0)
-                    target = (1 - weight) * target + weight * float(np.mean(played))
+                    target += form_adjustment(len(played), float(np.mean(played)), target)
                 own_values = original - np.mean(original) + target
                 shift = 0.0
             samplers[t] = make_sampler(own_values, shift)

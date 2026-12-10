@@ -26,5 +26,7 @@ assert.equal(jarvis.rounds.length,20);
 assert.equal(jarvis.rounds[0].opponent,'BC UNITED ZEBRAS');
 assert.equal(jarvis.rounds[0].round,7);
 assert(jarvis.rounds.every((r,i)=>r.round===i+7&&r.first_win_probability>=0&&r.fair_decimal_odds>=1));
-const firstWinMass=jarvis.rounds.reduce((s,r)=>s+r.first_win_probability,0);\nconst noWinTail=jarvis.rounds.reduce((s,r)=>s*(1-r.win_probability),1);\nassert(Math.abs(firstWinMass+noWinTail-1)<1e-9,'First-win outcomes plus no-win tail must sum to 100%');
+const firstWinMass=jarvis.rounds.reduce((s,r)=>s+r.first_win_probability,0);
+const noWinTail=jarvis.rounds.reduce((s,r)=>s*(1-r.win_probability),1);
+assert(Math.abs(firstWinMass+noWinTail-1)<1e-9,'First-win outcomes plus no-win tail must sum to 100%');
 console.log('PASS: ECL CSV groups/fixtures, FA Cup R32 score import and Jarvis forecast data shape.');
