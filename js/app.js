@@ -1536,20 +1536,45 @@
   // The simulation is seeded, so the same inputs always give the same price.
   // Memoised because render() runs on every tab click / state change and was
   // re-running 20,000-draw simulations for every visible match each time.
+  // One simulation size for every match price, so the same fixture shows the same odds everywhere.
+  const H2H_MATCH_SIMS = 20000;
   const h2hMarketCache = {};
   function computeH2HMarket(teamA, teamB, round, nSims){
-    nSims = nSims || 20000;
-    const cacheKey = teamA+'|'+teamB+'|'+round+'|'+nSims;
-    return h2hMarketCache[cacheKey] || (h2hMarketCache[cacheKey] = computeH2HMarketUncached(teamA, teamB, round, nSims));
+    nSims = nSims || H2H_MATCH_SIMS;
+    const ecl = isEclGroupTie(teamA, teamB, round);
+    const cacheKey = teamA+'|'+teamB+'|'+round+'|'+nSims+(ecl?'|ecl':'');
+    return h2hMarketCache[cacheKey] || (h2hMarketCache[cacheKey] = computeH2HMarketUncached(teamA, teamB, round, nSims, ecl));
   }
-  function computeH2HMarketUncached(teamA, teamB, round, nSims){
+  // An ECL fixture entered in Admin for this round between two ECL entrants.
+  function isEclGroupTie(teamA, teamB, round){
+    try{
+      if(!getCupRoundInfo('ECL', round)) return false;
+      return (state.cupFixtures.ECL || []).some(f => Number(f.round) === Number(round) &&
+        ((f.teamA===teamA && f.teamB===teamB) || (f.teamA===teamB && f.teamB===teamA)));
+    }catch(error){ return false; }
+  }
+  // ECL ties use the same cup-strength model as the ECL group projection and ECL futures,
+  // instead of the division model, with the shared form rule.
+  function sampleTeamEcl(team, n, random, round){
+    const info = teamInfoCup[team];
+    if(!info && !tierH2HSamplers[team]) return sampleTeam(team, n, random, round);
+    const values = tierH2HSamplers[team]
+      ? tierH2HSamplers[team](n, random)
+      : Array.from({length:n}, () => info.own && random()<info.w ? info.own(1,random)[0] : info.baseline(1,random)[0]);
+    const form = h2hFormAdjustment(team, round);
+    const prior = tierH2HSamplers[team]?.mean ?? (info?.own ? info.w*info.own.mean+(1-info.w)*info.baseline.mean : info?.baseline.mean);
+    const shift = form.played && Number.isFinite(prior) ? Math.max(-12, Math.min(12, form.played/(form.played+8)*(form.mean-prior))) : 0;
+    return values.map(v => Math.max(0, Math.round(v+shift)));
+  }
+  function computeH2HMarketUncached(teamA, teamB, round, nSims, ecl){
     const averageSamples = realTeam => {
       const teams = H2H_DIVISIONS[findTeamDivision(realTeam)] || [];
       const draws = teams.map(t => sampleTeam(t, nSims, seededH2HRng('h2h-v2|'+h2hTeamIdentity(t)), round));
       return Array.from({length:nSims}, (_,i) => draws.reduce((sum,row) => sum+row[i],0)/draws.length);
     };
-    let a = teamA === AVERAGE_TEAM ? averageSamples(teamB) : sampleTeam(teamA,nSims,seededH2HRng('h2h-v2|'+h2hTeamIdentity(teamA)),round);
-    let b = teamB === AVERAGE_TEAM ? averageSamples(teamA) : sampleTeam(teamB,nSims,seededH2HRng('h2h-v2|'+h2hTeamIdentity(teamB)),round);
+    const drawSamples = ecl ? sampleTeamEcl : sampleTeam;
+    let a = teamA === AVERAGE_TEAM ? averageSamples(teamB) : drawSamples(teamA,nSims,seededH2HRng('h2h-v2|'+h2hTeamIdentity(teamA)),round);
+    let b = teamB === AVERAGE_TEAM ? averageSamples(teamA) : drawSamples(teamB,nSims,seededH2HRng('h2h-v2|'+h2hTeamIdentity(teamB)),round);
     const edge = teamA === AVERAGE_TEAM || teamB === AVERAGE_TEAM
       ? {applied:false} : h2hEdgeBonus(teamA, teamB);
     if(edge.applied){
@@ -1637,7 +1662,7 @@
   function computeWinAnyOpponentMarket(team, round, nSimsPerOpponent){
     const cacheKey = team + '|' + round;
     if(winAnyOpponentCache[cacheKey]) return winAnyOpponentCache[cacheKey];
-    nSimsPerOpponent = nSimsPerOpponent || 4000;
+    nSimsPerOpponent = nSimsPerOpponent || H2H_MATCH_SIMS;
     const div = findTeamDivision(team);
     const opponents = (H2H_DIVISIONS[div] || []).filter(t => t !== team);
     let winPctSum = 0;
@@ -1852,7 +1877,7 @@
       const parts=p.id?.split('|');
       if(parts?.length!==5||parts[0]!=='H2H'||!['res-a','res-b'].includes(parts[1])||parts[2]!=='R'+round)return [];
       const [a,b]=parts.slice(3);
-      const m=p.isCup?computeH2HMarket(a,b,round,4000):
+      const m=p.isCup?computeH2HMarket(a,b,round):
         getFixtureMarkets(p.division,round).find(m=>m.teamA===a&&m.teamB===b);
       if(!m)return [];
       const pct=parts[1]==='res-a'?m.aWinPct:m.bWinPct,base=toOdds(pct);
@@ -1872,7 +1897,7 @@
       if(EARLY_DIV12_RELEASE || !getCupRoundInfo(comp, round)) continue;
       for(const f of (state.cupFixtures[comp] || [])){
         if(selected.length >= MAX_TOTAL) break;
-        const m = computeH2HMarket(f.teamA, f.teamB, round, 4000);
+        const m = computeH2HMarket(f.teamA, f.teamB, round);
         const pick = pickValueSide(m, roundTag, comp, { stage: f.stage, isCup: true });
         if(pick) selected.push(pick);
       }
@@ -1883,7 +1908,7 @@
       for(const f of (state.playoffFixtures[div] || [])){
         if(f.round !== round) continue;
         if(selected.length >= MAX_TOTAL) break;
-        const m = computeH2HMarket(f.teamA, f.teamB, round, 4000);
+        const m = computeH2HMarket(f.teamA, f.teamB, round);
         const pick = pickValueSide(m, roundTag, div, { stage: f.stage, isCup: true });
         if(pick) selected.push(pick);
       }
@@ -1975,7 +2000,7 @@
         const teamAWon = scoreA > scoreB;
         const winner = teamAWon ? teamA : teamB, loser = teamAWon ? teamB : teamA;
         if(winner === AVERAGE_TEAM) continue;
-        const m = computeH2HMarket(teamA, teamB, round, 4000);
+        const m = computeH2HMarket(teamA, teamB, round);
         const winnerPct = teamAWon ? m.aWinPct : m.bWinPct;
         const oddsInfo = toOdds(winnerPct);
         if(oddsInfo.suspended) continue;

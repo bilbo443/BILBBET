@@ -2,7 +2,7 @@
 import numpy as np
 import hashlib
 from roster_format import fa_cup_draw
-from simulation_adapter import make_sampler
+from simulation_adapter import make_sampler, form_adjustment
 from diff_report import pct_to_odds
 
 RODDY_MARKETS = {'roddy_win_pct': 1, 'roddy_top3_pct': 3,
@@ -40,8 +40,7 @@ def regenerate_roddy_and_cup(roster, coeffs, scale, history, n_sim=6000, seed=11
             played = [v for v in live_results.get(t, []) if v is not None]
             if played:
                 # Gentle form update; actual season totals are retained separately.
-                weight = min(len(played) / 26.0, 0.5)
-                shift += weight * (float(np.mean(played)) - float(np.mean(values)) - shift)
+                shift += form_adjustment(len(played), float(np.mean(played)), float(np.mean(values)) + shift)
             result[t] = make_sampler(values, shift)
         return result
 
