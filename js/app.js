@@ -1422,11 +1422,21 @@
     }
   }
   const h2hFormCache = {};
+  // Form for every H2H market ignores chips: league score where one exists, Roddy score only
+  // where there is no league score (e.g. GW1 for Division 2/3, which has no league fixtures).
+  function formScoreTable(league, roddy){
+    const out = {};
+    for(const t of new Set([...Object.keys(league || {}), ...Object.keys(roddy || {})])){
+      const l = league?.[t] || [], r = roddy?.[t] || [];
+      out[t] = Array.from({length:Math.max(l.length, r.length)}, (_, i) => Number.isFinite(l[i]) ? l[i] : r[i]);
+    }
+    return out;
+  }
   function h2hFormAdjustment(team, round){
     round = Number(round || state.currentRound);
     const key = h2hTeamIdentity(team)+'|'+round;
     if(h2hFormCache[key]) return h2hFormCache[key];
-    const source = Object.keys(DATA.roddy_results || {}).length ? DATA.roddy_results : REAL_RESULTS;
+    const source = formScoreTable(REAL_RESULTS, DATA.roddy_results); // H2H form ignores chips
     const active = Object.values(H2H_DIVISIONS).flat();
     const played = [];
     for(let i=0;i<Math.min(round-1,26);i++){
@@ -3494,7 +3504,7 @@
     const throughRound=Math.max(0,Math.min(Number(m.round)-1,state.currentRound-1));
     const key=JSON.stringify([a,b,m.round,throughRound,Math.floor(Date.now()/60000),DATA.roddy_results,REAL_RESULTS,DATA.h2h_record,H2H_SCHEDULE,ROSTER_RULES,DATA.official_fa_cup_draw,state.cupFixtures,state.cupCalendarOverrides,state.eclGroups]);
     if(matchupContextCache.has(key))return matchupContextCache.get(key);
-    const source=Object.keys(DATA.roddy_results||{}).length?DATA.roddy_results:REAL_RESULTS;
+    const source=formScoreTable(REAL_RESULTS,DATA.roddy_results); // H2H context ignores chips
     const completedRounds={},rules={};
     for(const [div,teams]of Object.entries(H2H_DIVISIONS)){
       completedRounds[div]=Array.from({length:throughRound},(_,i)=>i+1).filter(r=>ROUND_DATES[r]&&Date.now()>=sydneyKickoffUTC(ROUND_DATES[r])&&teams.every(t=>Number.isFinite(source[t]?.[r-1])));
@@ -6550,7 +6560,7 @@
   }
   function eclGroupFingerprint(group,groups=state.eclGroups){
     const {field,rules}=eclDrawField(),ids=(groups[group]||[]).filter(Boolean).map(t=>field.find(f=>f.name===t)?.id);
-    const inputs=ids.map(id=>{const name=field.find(t=>t.id===id).name,entry=DATA.team_strength_tiers?.teams?.[id];return [id,H2H_HISTORY[name],H2H_CUP_SHIFT[name],H2H_VARIANCE_WIDEN[name],DATA.roddy_results?.[name],entry,DATA.team_strength_tiers?.weekly_score_anchors?.[entry?.tier]];});
+    const inputs=ids.map(id=>{const name=field.find(t=>t.id===id).name,entry=DATA.team_strength_tiers?.teams?.[id];return [id,H2H_HISTORY[name],H2H_CUP_SHIFT[name],H2H_VARIANCE_WIDEN[name],DATA.real_results?.[name],DATA.roddy_results?.[name],entry,DATA.team_strength_tiers?.weekly_score_anchors?.[entry?.tier]];});
     const fixtures=(state.cupFixtures.ECL||[]).filter(f=>rules.group_matchdays.includes(Number(f.round))).map(f=>[Number(f.round),field.find(t=>sameTeam(t.name,f.teamA))?.id,field.find(t=>sameTeam(t.name,f.teamB))?.id]).filter(f=>ids.includes(f[1])&&ids.includes(f[2])).map(([r,a,b])=>[r,...[a,b].sort()]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
     const known=rules.group_matchdays.filter(r=>r<state.currentRound).map(r=>[r,ids.map(id=>REAL_RESULTS[field.find(t=>t.id===id).name]?.[r-1])]);
     const text=JSON.stringify([BilbbetEcl.VERSION,ids,inputs,allPool,DATA.team_strength_tiers?.enabled,rules.group_matchdays,known,fixtures]);
@@ -6690,7 +6700,7 @@
     const data={h2h_history:inputs.h2h_history,h2h_cup_shift:inputs.h2h_cup_shift,
       h2h_variance_widen:inputs.h2h_variance_widen,team_strength_tiers:inputs.team_strength_tiers,
       roddy_results:inputs.roddy_results,real_results:inputs.real_results,h2h_divisions:inputs.h2h_divisions};
-    const source=Object.keys(inputs.roddy_results||{}).length?inputs.roddy_results:inputs.real_results;
+    const source=formScoreTable(inputs.real_results,inputs.roddy_results); // H2H form ignores chips
     const active=Object.values(inputs.h2h_divisions).flat();
     const form_rounds=Array.from({length:26},(_,i)=>i+1).filter(r=>inputs.round_dates[r]&&Date.now()>=sydneyKickoffUTC(inputs.round_dates[r])&&active.every(t=>Number.isFinite(source[t]?.[r-1])));
     const model={model_version:BilbbetEcl.VERSION,season:rules.season,current_round:state.currentRound,

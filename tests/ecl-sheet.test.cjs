@@ -5,7 +5,7 @@ const read=name=>JSON.parse(fs.readFileSync('data/'+name+'.json','utf8'));
 const names=['admin_teams','h2h_history','h2h_cup_shift','h2h_variance_widen','team_strength_tiers','roddy_results','real_results','roster_rules','futures','h2h_divisions','round_dates'];
 const DATA=Object.fromEntries(names.map(n=>[n,read(n)]));
 const rules=DATA.roster_rules.ecl_rules,teams=rules.field_team_ids.map(id=>{const t=DATA.admin_teams.find(t=>String(t.id).padStart(3,'0')===id);return {id,name:t.name,aliases:String(t.prev_names||'').split(',').filter(Boolean),pot:rules.pot1_team_ids.includes(id)?1:2};});
-const active=Object.values(DATA.h2h_divisions).flat(),source=DATA.roddy_results;
+const active=Object.values(DATA.h2h_divisions).flat(),source=(()=>{const o={};for(const t of Object.keys(DATA.roddy_results))o[t]=DATA.roddy_results[t].map((v,i)=>Number.isFinite(DATA.real_results[t]?.[i])?DATA.real_results[t][i]:v);return o;})();
 const form_rounds=[1,2,3,4].filter(r=>active.every(t=>Number.isFinite(source[t]?.[r-1])));
 const model={model_version:Ecl.VERSION,season:'2026-27',price_margin:.05,current_round:5,rules,teams,data:{...DATA},form_rounds,fixtures:[]};
 const snapshot={schema_version:2,exported_at_utc:'2026-11-11T01:00:00Z',model,fingerprint:crypto.createHash('sha256').update(JSON.stringify(model)).digest('hex')};
