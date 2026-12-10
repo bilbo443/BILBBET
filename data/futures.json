@@ -6465,297 +6465,297 @@
   "ecl_markets": {
     "reach_knockout_pct": [
       {
-        "team": "SILVERMAN'S XI",
-        "probability_pct": 60.18333333333334,
-        "odds": 1.58,
-        "suspended": false
-      },
-      {
         "team": "ALASKAN BULL WORMS",
-        "probability_pct": 55.55555555555555,
-        "odds": 1.71,
+        "probability_pct": 60.958333333333336,
+        "odds": 1.56,
         "suspended": false
       },
       {
-        "team": "HARVEY FREKES",
-        "probability_pct": 54.769444444444446,
-        "odds": 1.74,
-        "suspended": false
-      },
-      {
-        "team": "BC UNITED ZEBRAS",
-        "probability_pct": 54.31666666666666,
-        "odds": 1.75,
+        "team": "SILVERMAN'S XI",
+        "probability_pct": 61.169444444444444,
+        "odds": 1.56,
         "suspended": false
       },
       {
         "team": "VICTORYRULES",
-        "probability_pct": 52.925000000000004,
-        "odds": 1.8,
+        "probability_pct": 58.180555555555564,
+        "odds": 1.64,
+        "suspended": false
+      },
+      {
+        "team": "HARVEY FREKES",
+        "probability_pct": 55.205555555555556,
+        "odds": 1.73,
+        "suspended": false
+      },
+      {
+        "team": "BC UNITED ZEBRAS",
+        "probability_pct": 53.919444444444444,
+        "odds": 1.77,
         "suspended": false
       },
       {
         "team": "SAUCE FC",
-        "probability_pct": 51.577777777777776,
-        "odds": 1.85,
-        "suspended": false
-      },
-      {
-        "team": "GIVE US WANG",
-        "probability_pct": 51.33888888888888,
-        "odds": 1.86,
-        "suspended": false
-      },
-      {
-        "team": "JARVIS ZEBRAS",
-        "probability_pct": 49.83611111111111,
-        "odds": 1.91,
-        "suspended": false
-      },
-      {
-        "team": "NANISTATE",
-        "probability_pct": 49.99166666666667,
-        "odds": 1.91,
+        "probability_pct": 51.65277777777778,
+        "odds": 1.84,
         "suspended": false
       },
       {
         "team": "BIG MAC FC",
-        "probability_pct": 45.85833333333333,
+        "probability_pct": 48.81944444444445,
+        "odds": 1.95,
+        "suspended": false
+      },
+      {
+        "team": "GIVE US WANG",
+        "probability_pct": 47.36666666666667,
+        "odds": 2.01,
+        "suspended": false
+      },
+      {
+        "team": "JARVIS ZEBRAS",
+        "probability_pct": 45.75277777777777,
+        "odds": 2.08,
+        "suspended": false
+      },
+      {
+        "team": "NANISTATE",
+        "probability_pct": 45.71111111111111,
         "odds": 2.08,
         "suspended": false
       },
       {
         "team": "AFC BIG RED PORT",
-        "probability_pct": 41.34166666666667,
-        "odds": 2.3,
+        "probability_pct": 39.22222222222222,
+        "odds": 2.43,
         "suspended": false
       },
       {
         "team": "FULLY SCICLUNA",
-        "probability_pct": 32.30555555555556,
-        "odds": 2.95,
+        "probability_pct": 32.041666666666664,
+        "odds": 2.97,
         "suspended": false
       }
     ],
     "reach_sf_pct": [
       {
         "team": "SILVERMAN'S XI",
-        "probability_pct": 44.53611111111112,
-        "odds": 2.14,
-        "suspended": false
-      },
-      {
-        "team": "HARVEY FREKES",
-        "probability_pct": 38.50833333333333,
-        "odds": 2.47,
+        "probability_pct": 45.25,
+        "odds": 2.1,
         "suspended": false
       },
       {
         "team": "ALASKAN BULL WORMS",
-        "probability_pct": 38.324999999999996,
-        "odds": 2.49,
-        "suspended": false
-      },
-      {
-        "team": "BC UNITED ZEBRAS",
-        "probability_pct": 37.894444444444446,
-        "odds": 2.51,
+        "probability_pct": 42.355555555555554,
+        "odds": 2.25,
         "suspended": false
       },
       {
         "team": "VICTORYRULES",
-        "probability_pct": 36.24444444444444,
-        "odds": 2.63,
+        "probability_pct": 39.84722222222222,
+        "odds": 2.39,
+        "suspended": false
+      },
+      {
+        "team": "HARVEY FREKES",
+        "probability_pct": 38.4,
+        "odds": 2.48,
+        "suspended": false
+      },
+      {
+        "team": "BC UNITED ZEBRAS",
+        "probability_pct": 37.83611111111111,
+        "odds": 2.52,
         "suspended": false
       },
       {
         "team": "SAUCE FC",
-        "probability_pct": 35.24166666666667,
-        "odds": 2.7,
+        "probability_pct": 35.02777777777778,
+        "odds": 2.72,
         "suspended": false
       },
       {
         "team": "GIVE US WANG",
-        "probability_pct": 34.36944444444445,
-        "odds": 2.77,
+        "probability_pct": 31.594444444444445,
+        "odds": 3.01,
         "suspended": false
       },
       {
         "team": "JARVIS ZEBRAS",
-        "probability_pct": 33.125,
-        "odds": 2.88,
+        "probability_pct": 30.252777777777776,
+        "odds": 3.15,
         "suspended": false
       },
       {
         "team": "NANISTATE",
-        "probability_pct": 32.78055555555556,
-        "odds": 2.91,
+        "probability_pct": 30.208333333333332,
+        "odds": 3.15,
         "suspended": false
       },
       {
         "team": "BIG MAC FC",
-        "probability_pct": 28.083333333333332,
-        "odds": 3.39,
+        "probability_pct": 30.025000000000002,
+        "odds": 3.17,
         "suspended": false
       },
       {
         "team": "AFC BIG RED PORT",
-        "probability_pct": 24.48888888888889,
-        "odds": 3.89,
+        "probability_pct": 23.105555555555554,
+        "odds": 4.12,
         "suspended": false
       },
       {
         "team": "FULLY SCICLUNA",
-        "probability_pct": 16.402777777777775,
-        "odds": 5.81,
+        "probability_pct": 16.09722222222222,
+        "odds": 5.92,
         "suspended": false
       }
     ],
     "reach_final_pct": [
       {
         "team": "SILVERMAN'S XI",
-        "probability_pct": 25.583333333333332,
-        "odds": 3.72,
+        "probability_pct": 25.73611111111111,
+        "odds": 3.7,
         "suspended": false
       },
       {
         "team": "ALASKAN BULL WORMS",
-        "probability_pct": 20.133333333333333,
-        "odds": 4.73,
-        "suspended": false
-      },
-      {
-        "team": "HARVEY FREKES",
-        "probability_pct": 19.880555555555556,
-        "odds": 4.79,
-        "suspended": false
-      },
-      {
-        "team": "BC UNITED ZEBRAS",
-        "probability_pct": 19.26388888888889,
-        "odds": 4.94,
+        "probability_pct": 21.936111111111114,
+        "odds": 4.34,
         "suspended": false
       },
       {
         "team": "VICTORYRULES",
-        "probability_pct": 18.302777777777777,
-        "odds": 5.2,
+        "probability_pct": 20.205555555555556,
+        "odds": 4.71,
+        "suspended": false
+      },
+      {
+        "team": "HARVEY FREKES",
+        "probability_pct": 20.04722222222222,
+        "odds": 4.75,
+        "suspended": false
+      },
+      {
+        "team": "BC UNITED ZEBRAS",
+        "probability_pct": 19.308333333333334,
+        "odds": 4.93,
         "suspended": false
       },
       {
         "team": "SAUCE FC",
-        "probability_pct": 17.691666666666666,
-        "odds": 5.38,
+        "probability_pct": 17.752777777777776,
+        "odds": 5.36,
         "suspended": false
       },
       {
         "team": "GIVE US WANG",
-        "probability_pct": 17.04722222222222,
-        "odds": 5.59,
-        "suspended": false
-      },
-      {
-        "team": "JARVIS ZEBRAS",
-        "probability_pct": 16.208333333333332,
-        "odds": 5.88,
+        "probability_pct": 15.81388888888889,
+        "odds": 6.02,
         "suspended": false
       },
       {
         "team": "NANISTATE",
-        "probability_pct": 16.08888888888889,
-        "odds": 5.92,
+        "probability_pct": 15.013888888888888,
+        "odds": 6.34,
+        "suspended": false
+      },
+      {
+        "team": "JARVIS ZEBRAS",
+        "probability_pct": 14.347222222222221,
+        "odds": 6.64,
         "suspended": false
       },
       {
         "team": "BIG MAC FC",
-        "probability_pct": 12.919444444444444,
-        "odds": 7.37,
+        "probability_pct": 13.780555555555557,
+        "odds": 6.91,
         "suspended": false
       },
       {
         "team": "AFC BIG RED PORT",
-        "probability_pct": 10.541666666666666,
-        "odds": 9.03,
+        "probability_pct": 10.022222222222222,
+        "odds": 9.5,
         "suspended": false
       },
       {
         "team": "FULLY SCICLUNA",
-        "probability_pct": 6.338888888888889,
-        "odds": 15.02,
+        "probability_pct": 6.036111111111111,
+        "odds": 15.78,
         "suspended": false
       }
     ],
     "win_pct": [
       {
         "team": "SILVERMAN'S XI",
-        "probability_pct": 14.480555555555556,
-        "odds": 6.58,
+        "probability_pct": 14.722222222222221,
+        "odds": 6.47,
         "suspended": false
       },
       {
         "team": "ALASKAN BULL WORMS",
-        "probability_pct": 10.411111111111111,
-        "odds": 9.15,
+        "probability_pct": 11.027777777777779,
+        "odds": 8.64,
         "suspended": false
       },
       {
         "team": "HARVEY FREKES",
-        "probability_pct": 10.372222222222222,
-        "odds": 9.18,
-        "suspended": false
-      },
-      {
-        "team": "BC UNITED ZEBRAS",
-        "probability_pct": 9.697222222222223,
-        "odds": 9.82,
+        "probability_pct": 10.280555555555557,
+        "odds": 9.26,
         "suspended": false
       },
       {
         "team": "VICTORYRULES",
-        "probability_pct": 9.444444444444445,
-        "odds": 10.08,
+        "probability_pct": 10.225,
+        "odds": 9.31,
+        "suspended": false
+      },
+      {
+        "team": "BC UNITED ZEBRAS",
+        "probability_pct": 9.869444444444445,
+        "odds": 9.65,
         "suspended": false
       },
       {
         "team": "SAUCE FC",
-        "probability_pct": 8.805555555555555,
-        "odds": 10.82,
+        "probability_pct": 8.827777777777778,
+        "odds": 10.79,
         "suspended": false
       },
       {
         "team": "GIVE US WANG",
-        "probability_pct": 8.333333333333334,
-        "odds": 11.43,
+        "probability_pct": 7.8805555555555555,
+        "odds": 12.09,
         "suspended": false
       },
       {
         "team": "NANISTATE",
-        "probability_pct": 7.838888888888889,
-        "odds": 12.15,
+        "probability_pct": 7.397222222222222,
+        "odds": 12.87,
         "suspended": false
       },
       {
         "team": "JARVIS ZEBRAS",
-        "probability_pct": 7.788888888888889,
-        "odds": 12.23,
+        "probability_pct": 6.911111111111111,
+        "odds": 13.78,
         "suspended": false
       },
       {
         "team": "BIG MAC FC",
-        "probability_pct": 5.844444444444444,
-        "odds": 16.3,
+        "probability_pct": 6.241666666666667,
+        "odds": 15.26,
         "suspended": false
       },
       {
         "team": "AFC BIG RED PORT",
-        "probability_pct": 4.569444444444444,
-        "odds": 20.84,
+        "probability_pct": 4.352777777777778,
+        "odds": 21.88,
         "suspended": false
       },
       {
         "team": "FULLY SCICLUNA",
-        "probability_pct": 2.413888888888889,
-        "odds": 39.45,
+        "probability_pct": 2.263888888888889,
+        "odds": 42.07,
         "suspended": false
       }
     ]
@@ -6767,7 +6767,7 @@
   },
   "futures_refresh": {
     "version": 1,
-    "generated_at": "2026-12-10T00:55:31.881841+00:00",
+    "generated_at": "2026-12-10T01:21:16.988641+00:00",
     "coverage": [
       "DIVISION 2A",
       "DIVISION 2B",

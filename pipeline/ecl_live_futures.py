@@ -21,7 +21,7 @@ def load_ecl_draw(data_dir, registry, field):
     if len(assigned)!=len(set(assigned)) or not set(assigned)<=set(field):raise ValueError('Duplicate/unknown ECL group team')
     return {'pot1':[by_id[t] for t in pots], 'groups':groups}
 
-def regenerate_ecl(roster, history, coeffs, scale, field, live_results, n_sim=12000, draw=None):
+def regenerate_ecl(roster, history, coeffs, scale, field, live_results, n_sim=12000, draw=None, tier_centres=None):
     if len(field)!=12 or len(set(field))!=12 or not set(field)<=set(t for ts in roster.values() for t in ts):
         raise ValueError('ECL needs its 12 confirmed unique entrants')
     for scores in live_results.values():
@@ -30,7 +30,7 @@ def regenerate_ecl(roster, history, coeffs, scale, field, live_results, n_sim=12
     seeds=(7,17,27)
     outputs=[]
     for seed in seeds:
-        builder=lambda rng:build_samplers(rng,'ecl',roster,history,coeffs,scale,live_results)
+        builder=lambda rng:build_samplers(rng,'ecl',roster,history,coeffs,scale,live_results,tier_centres)
         outputs.append(run_ecl_seed(seed,field,builder,n_sim=n_sim,**(draw or {})))
     stages={'reach_knockout_pct':'knockout','reach_sf_pct':'sf','reach_final_pct':'final','win_pct':'win'}
     result={}
