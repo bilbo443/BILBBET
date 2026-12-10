@@ -56,7 +56,7 @@
       try{return [Number(f.round),resolve(f.teamA),resolve(f.teamB)];}catch(e){throw Error('Unknown team in official ECL fixture.');}
     }).filter(f=>ids.includes(f[1])&&ids.includes(f[2])).map(([r,a,b])=>[r,...[a,b].sort()]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)));
     const stored=groups[g].filter(Boolean);
-    const inputs=stored.map(id=>{const name=byId.get(id).name,entry=tiers.teams?.[id];return [id,h[name],d.h2h_cup_shift[name],d.h2h_variance_widen[name],d.roddy_results?.[name],entry,tiers.weekly_score_anchors?.[entry?.tier]];});
+    const inputs=stored.map(id=>{const name=byId.get(id).name,entry=tiers.teams?.[id];return [id,h[name],d.h2h_cup_shift[name],d.h2h_variance_widen[name],d.real_results?.[name],d.roddy_results?.[name],entry,tiers.weekly_score_anchors?.[entry?.tier]];});
     const known=m.rules.group_matchdays.filter(r=>r<m.current_round).map(r=>[r,stored.map(id=>d.real_results[byId.get(id).name]?.[r-1])]);
     const text=JSON.stringify([Ecl.VERSION,stored,inputs,all,tiers.enabled,m.rules.group_matchdays,known,fixtureRows]);
     let hash=2166136261;for(const c of text){hash^=c.charCodeAt(0);hash=Math.imul(hash,16777619);}const key=(hash>>>0).toString(16);
@@ -76,7 +76,7 @@
       }
       samplers.set(id,{sample,prior});
     }
-    const source=Object.keys(d.roddy_results).length?d.roddy_results:d.real_results;
+    const source={};for(const t of new Set([...Object.keys(d.real_results||{}),...Object.keys(d.roddy_results||{})])){const l=d.real_results?.[t]||[],r=d.roddy_results?.[t]||[];source[t]=Array.from({length:Math.max(l.length,r.length)},(_,i)=>Number.isFinite(l[i])?l[i]:r[i]);} // H2H form ignores chips
     const sample=(id,n,random,round)=>{
       const {sample,prior}=samplers.get(id),name=byId.get(id).name;
       const played=m.form_rounds.filter(r=>r<Math.min(round,m.current_round)).map(r=>source[name]?.[r-1]);

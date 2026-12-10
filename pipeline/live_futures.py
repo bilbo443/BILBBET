@@ -80,5 +80,5 @@ def refresh_whole_league(csv_path, data_dir, registry, roster, coeffs, history, 
         n_sim=n_sim, seed=11, roddy_ability_model=ability, tier_centres=centres,
         official_cup_draw=official, live_results=league_results)
     field=read('futures')['ecl_field']
-    ecl=regenerate_ecl(roster,history,coeffs['team_coeffs'],coeffs['scale'],field,roddy_scores,n_sim=n_sim,draw=load_ecl_draw(data_dir,registry,field),tier_centres=centres)
+    ecl=regenerate_ecl(roster,history,coeffs['team_coeffs'],coeffs['scale'],field,{t:[l if l is not None else r for l,r in zip(league_results.get(t,[None]*26), roddy_scores[t])] for t in roddy_scores},n_sim=n_sim,draw=load_ecl_draw(data_dir,registry,field),tier_centres=centres)
     return {'roddy':roddy, 'fa_cup_markets':cup, 'ecl_markets':ecl, 'roddy_leading_at':checkpoints}, roddy_scores

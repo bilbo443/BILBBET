@@ -2,8 +2,8 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const {webcrypto}=require('node:crypto');
 const read=name=>JSON.parse(fs.readFileSync('data/'+name+'.json','utf8'));
 const app=fs.readFileSync('js/app.js','utf8');
-const source=app.slice(app.indexOf('  async function buildEclModelDownload('),app.indexOf('  async function refreshPublicEclDraw('));
-assert(source.startsWith('  async function buildEclModelDownload('));
+const source=app.slice(app.indexOf('  function formScoreTable('),app.indexOf('  function h2hFormAdjustment('))+app.slice(app.indexOf('  async function buildEclModelDownload('),app.indexOf('  async function refreshPublicEclDraw('));
+assert(source.includes('  async function buildEclModelDownload('));
 const fixtures=[{round:8,teamA:'SAUCE FC',teamB:'BC UNITED ZEBRAS'}];
 let requests=[],mode='ok',rpcCalls=0;
 const context={TextEncoder,crypto:webcrypto,Date,Uint8Array,JSON,Blob,

@@ -61,7 +61,7 @@ const read=n=>JSON.parse(fs.readFileSync('data/'+n+'.json','utf8'));
 const ctx={BilbbetMatchupNotes:N,DATA:{roddy_results:read('roddy_results'),admin_teams:read('admin_teams'),official_fa_cup_draw:read('official_fa_cup_draw')},REAL_RESULTS:read('real_results'),H2H_DIVISIONS:read('h2h_divisions'),H2H_SCHEDULE:read('h2h_schedule'),ROSTER_RULES:read('roster_rules'),ROUND_DATES:read('round_dates'),state:{currentRound:5,cupFixtures:{'FA CUP':[],ECL:[]},eclGroups:{}},collectingTrustedPrices:false,resolveTeamName:t=>t,Date,
  getCupRoundInfo:()=>null,sydneyKickoffUTC:d=>new Date(d.includes('T')?d:d+'T08:00:00Z'),getH2HRecord:()=>null,esc:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;')};
 ctx.BilbbetTeamAbbreviations=require('../js/team-abbreviations.js');
-vm.createContext(ctx);vm.runInContext(app.slice(app.indexOf('  let abbreviationRegistry'),app.indexOf('  function renderFormModal(')),ctx);vm.runInContext(block,ctx);let fixtureCount=0;
+vm.createContext(ctx);vm.runInContext(app.slice(app.indexOf('  let abbreviationRegistry'),app.indexOf('  function renderFormModal(')),ctx);vm.runInContext(app.slice(app.indexOf('  function formScoreTable('),app.indexOf('  function h2hFormAdjustment(')),ctx);vm.runInContext(block,ctx);let fixtureCount=0;
 for(const pairs of Object.values(ctx.H2H_SCHEDULE))for(const [a,b]of pairs[4]){
  const report=ctx.matchupContext({teamA:a,teamB:b,round:5});assert(report.notes.length<=2);assert(!report.notes.some(n=>n.priority===0),'No title or relegation claim this early');
  assert(report.profiles.every(p=>p.recent.length===4));assert(ctx.renderMatchupNotes({teamA:a,teamB:b,round:5},true).includes('Division median beaten'));fixtureCount++;
@@ -77,7 +77,7 @@ ctx.state.cupFixtures['FA CUP']=[];
 ctx.state.cupFixtures.ECL.push({round:8,teamA:'OLD DISPLAY NAME',teamB:'OTHER OLD NAME',teamA_id:'085',teamB_id:'022',stage:'Matchday 1'});
 assert.deepEqual(JSON.parse(JSON.stringify(ctx.matchupCompetitionInputs().ECL.fixtures[0].teams)),['FULLY SCICLUNA','BC UNITED ZEBRAS'],'Internal fixture IDs take precedence over old display names');
 ctx.state.cupFixtures.ECL=[];
-const m={teamA:'BC UNITED ZEBRAS',teamB:'GIVE US WANG',round:5};const before=ctx.matchupContext(m).profiles[0].average;ctx.DATA.roddy_results[m.teamA][3]+=10;assert(ctx.matchupContext(m).profiles[0].average>before,'New scores invalidate the report cache');
+const m={teamA:'BC UNITED ZEBRAS',teamB:'GIVE US WANG',round:5};const before=ctx.matchupContext(m).profiles[0].average;ctx.REAL_RESULTS[m.teamA][3]+=10;assert(ctx.matchupContext(m).profiles[0].average>before,'New scores invalidate the report cache');
 ctx.collectingTrustedPrices=true;assert.equal(ctx.matchupContext(m),null,'Price collection must not build narrative reports');
 console.log(`PASS: ${checked} exhaustive guarantee checks, ties/missing schedules, ECL confirmation gate, form/median anomalies, partial rounds, deduplication, source updates and all 33 live GW5 fixtures.`);
 
