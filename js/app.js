@@ -6577,7 +6577,7 @@
       const shift=form.played&&Number.isFinite(prior)?Math.max(-12,Math.min(12,form.played/(form.played+8)*(form.mean-prior))):0;
       return values.map(v=>Math.max(0,Math.round(v+shift)));
     };
-    const rows=BilbbetEcl.winnerProbabilities(ids,sample,{key,rounds:rules.group_matchdays,fixtures,scores}).map(row=>({team:byId.get(row.team),teamId:row.team,pct:row.pct,...toOdds(row.pct),fingerprint:key}));
+    const rows=BilbbetEcl.winnerProbabilities(ids,sample,{key,rounds:rules.group_matchdays,fixtures,scores}).map(row=>({team:byId.get(row.team),teamId:row.team,pct:row.pct,qualifyPct:row.qualifyPct,placePct:row.placePct,...toOdds(row.pct),fingerprint:key}));
     if(eclProjectionCache.size>8)eclProjectionCache.clear();eclProjectionCache.set(key,rows);return rows;
   }
   function eclGroupQuotes(groups){
@@ -6634,6 +6634,11 @@
     const group=Object.keys(state.eclGroups).find(g=>(state.eclGroups[g]||[]).filter(Boolean).length===4&&teams.every(t=>state.eclGroups[g].includes(t)));
     return group?eclGroupProjection(group):[];
   }
+  function eclPlacesLine(row){
+    if(!row||!Array.isArray(row.placePct))return '';
+    const place=row.placePct.map((v,i)=>['1st','2nd','3rd','4th'][i]+' '+Math.round(v)+'%').join(' · ');
+    return '<br><small style="color:var(--bb-text-muted);font-weight:normal;">Finish: '+place+' · Top 2 (qualify): '+Math.round(row.qualifyPct)+'%</small>';
+  }
   function renderEclGroupBox(group){
     const teams=(state.eclGroups[group]||[]).filter(Boolean),complete=teams.length===4;
     let html=`<div class="bb-card" style="margin-bottom:14px;"><h3>Group ${esc(group)} · ${teams.length}/4</h3>`;
@@ -6644,10 +6649,11 @@
       const ready=quotes.every(q=>q&&q.eclModelVersion===BilbbetEcl.VERSION&&q.eclFingerprint===fingerprint);
       if(!collectingTrustedPrices&&!ready)return html+'<p>Group complete · awaiting price publication.</p></div>';
       const rows=collectingTrustedPrices?eclGroupProjection(group):quotes.map(q=>({team:q.team,odds:q.odds,suspended:q.bettable===false}));
-      html+='<p style="color:var(--bb-text-muted);">Group winner · three matchdays (GW8, GW10, GW13) · top two qualify.</p>';
+      let places=new Map();try{places=new Map(eclGroupProjection(group).map(r=>[r.team,r]));}catch(error){}
+      html+='<p style="margin:4px 0;"><strong>Market: Group '+esc(group)+' winner</strong> — each price is the team finishing 1st after all three matchdays (GW8, GW10, GW13).</p><p style="color:var(--bb-text-muted);margin:0 0 8px;font-size:0.9em;">Top two in each group reach the knockout stage. Small print under each team shows the model chance of each finishing place; the Reach Knockout Stage futures are the same top-two chance.</p>';
       for(const row of rows.sort((a,b)=>(a.odds??Infinity)-(b.odds??Infinity))){
         const id='ECLGROUP|'+group+'|'+row.team,blocked=row.suspended||isPickBlocked(id);
-        html+=`<div class="bb-outcome ${state.slip.some(s=>s.id===id)?'selected':''}" ${blocked?'aria-disabled="true"':`data-pick="${esc(id)}" data-label="${esc(row.team+' to win ECL Group '+group)}" data-odds="${row.odds}"`} style="${blocked?'opacity:0.6;':''}"><span>${teamLogo(row.team,24)} ${esc(row.team)}</span><strong>${row.suspended?'Suspended':formatOdds(row.odds)}${blocked&&!row.suspended?' · closed':''}</strong></div>`;
+        html+=`<div class="bb-outcome ${state.slip.some(s=>s.id===id)?'selected':''}" ${blocked?'aria-disabled="true"':`data-pick="${esc(id)}" data-label="${esc(row.team+' to win ECL Group '+group)}" data-odds="${row.odds}"`} style="${blocked?'opacity:0.6;':''}"><span>${teamLogo(row.team,24)} ${esc(row.team)}${eclPlacesLine(places.get(row.team))}</span><strong>${row.suspended?'Suspended':formatOdds(row.odds)}${blocked&&!row.suspended?' · closed':''}</strong></div>`;
       }
       return html+'</div>';
     }catch(error){return html+'<p role="alert">Prices need review: '+esc(error.message)+'</p></div>';}

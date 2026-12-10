@@ -70,7 +70,7 @@ def make_sampler(rng, values, shift):
     return sample
 
 
-def build_samplers(rng, market, new_divs, history, team_coeffs, scale, live_results=None):
+def build_samplers(rng, market, new_divs, history, team_coeffs, scale, live_results=None, tier_centres=None):
     div_pool = {}
     for div, teams in new_divs.items():
         pool = []
@@ -88,6 +88,11 @@ def build_samplers(rng, market, new_divs, history, team_coeffs, scale, live_resu
             base = c[market]
             shift = scale * base
             values=history.get(t, div_pool[div])
+            if tier_centres and t in tier_centres:
+                # Same strength-tier rule as the FA Cup/Roddy samplers and the browser model.
+                values=np.asarray(values,dtype=float)
+                values=values-values.mean()+float(tier_centres[t])
+                shift=0.0
             played=[v for v in (live_results or {}).get(t,[]) if v is not None]
             if played:
                 shift+=form_adjustment(len(played),float(np.mean(played)),float(np.mean(values))+shift)
