@@ -54,31 +54,7 @@ SUSPEND_BELOW_ODDS = 1.0025  # suspend if raw odds would fall below this
                               # certain that pricing it makes no sense)
 
 
-def pct_to_market_odds(pct):
-    """The correct, publishable conversion -- mirrors regenerate_futures.py's
-    to_odds(), and (crucially) app.js's own toOdds()/formatOdds() pair,
-    which already solved the exact floating-point problem this function
-    used to get wrong on its own: 1.005 can't be represented exactly in
-    binary floating point, so a plain round(raw, 2) silently produces 1.0
-    (implying zero return on a winning bet) instead of 1.005. app.js's fix
-    is to re-clamp to ODDS_FLOOR *after* rounding, which is what actually
-    rescues the value -- not picking a different floor number. Matching
-    that here (rather than diverging to ODDS_FLOOR=1.01, which this
-    function used earlier tonight before this was found) keeps the
-    automated weekly pipeline's prices consistent with what the live app
-    would compute for the same scenario itself."""
-    p = pct / 100
-    if p <= 0:
-        return {'odds': ODDS_CAP, 'suspended': False}
-    raw = 1 / (p * MARGIN)
-    if raw < SUSPEND_BELOW_ODDS:
-        return {'odds': None, 'suspended': True}
-    raw = max(ODDS_FLOOR, min(raw, ODDS_CAP))
-    odds = round(raw, 2)
-    if odds < ODDS_FLOOR:
-        odds = ODDS_FLOOR  # the actual fix -- see docstring
-    odds = min(odds, ODDS_CAP)
-    return {'odds': odds, 'suspended': False}
+from odds import to_odds as pct_to_market_odds  # shared conversion (pipeline/odds.py)
 
 
 def convert_draft_to_publishable(draft_path, live_futures_path, out_path):

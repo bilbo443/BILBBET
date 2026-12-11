@@ -1276,16 +1276,6 @@
     await sset('bilbbet2_tx:' + tx.id, tx);
     await addToIndex('bilbbet2_tx_index_' + username.toLowerCase(), tx.id);
   }
-  // A global, cross-user feed of tipping reward wins specifically -- not a
-  // duplicate of the per-user transaction log (which already records
-  // every balance change for that one user), but the only way to answer
-  // "who's won what recently" across everyone without fetching every
-  // single user's own transaction history one by one.
-  async function logGlobalWinner(username, category, amount, reason, round){
-    const entry = { id: uid(), username, category, amount, reason, round: round || null, timestamp: Date.now() };
-    await sset('bilbbet2_winner:' + entry.id, entry);
-    await addToIndex('bilbbet2_winners_index', entry.id);
-  }
   async function submitFeedback(username, category, comment){
     const entry = { id: uid(), username: username || 'Guest', category, comment: comment || null, timestamp: Date.now() };
     await sset('bilbbet2_feedback:' + entry.id, entry);
@@ -1485,14 +1475,6 @@
         teamInfoCup[t] = { own: null, w: 0, baseline: makeShiftedSampler(allPool, shift) };
       }
     }
-  }
-  function sampleTeamForCup(team, n){
-    if(tierH2HSamplers[team]) return tierH2HSamplers[team](n);
-    const info = teamInfoCup[team];
-    if(!info) return sampleTeam(team, n); // fall back gracefully for a team with no cup shift entry
-    const out = new Array(n);
-    for(let i=0;i<n;i++){ out[i] = (info.own && Math.random()<info.w) ? info.own(1)[0] : info.baseline(1)[0]; }
-    return out;
   }
   function percentile(sortedArr, p){
     const idx = (sortedArr.length - 1) * p;
@@ -6640,10 +6622,6 @@
         <p style="color:var(--bb-text-muted);">3 points for a win, 1 for a draw; fantasy points scored break table ties. The top two qualify from each group, with the best two qualifiers earning semifinal byes. Official GW8 match fixtures are entered separately.</p></div>`;
     }catch(error){return '<p role="alert">ECL draw needs review: '+esc(error.message)+'</p>';}
   }
-  function computeGroupWinnerMarket(teams,nSim){
-    const group=Object.keys(state.eclGroups).find(g=>(state.eclGroups[g]||[]).filter(Boolean).length===4&&teams.every(t=>state.eclGroups[g].includes(t)));
-    return group?eclGroupProjection(group):[];
-  }
   function eclPlacesLine(row){
     if(!row||!Array.isArray(row.placePct))return '';
     const place=row.placePct.map((v,i)=>['1st','2nd','3rd','4th'][i]+' '+Math.round(v)+'%').join(' · ');
@@ -8087,24 +8065,6 @@
     return 'bilbbet2_tip_reward_' + username.toLowerCase() + '_' + seasonKeyPart() + '_R' + round + '_' + sectionKey;
   }
 
-  // Every fixture across every tippable competition for a round -- not
-  // just one section. A weekly leaderboard ranking is only meaningful once
-  // the WHOLE round is in; checking only one section (like the
-  // perfect-round reward does) would let this fire while other results
-  // are still pending, potentially crowning a "winner" whose lead later
-  // evaporates once the rest of the round resolves.
-  function isRoundFullyResolvedForTipping(round){
-    const allDivs = TIPPING_SECTIONS.flatMap(s => s.divs);
-    for(const div of allDivs){
-      const fixtures = getTippableFixtures(div, round);
-      for(const [teamA, teamB] of fixtures){
-        const scoreA = fixtureScore(teamA, teamB, round);
-        const scoreB = fixtureScore(teamB, teamA, round);
-        if(scoreA == null || scoreB == null) return false;
-      }
-    }
-    return true;
-  }
 
   // Finds winners for one metric ('oddsPoints' or 'correct') among a set
   // of leaderboard entries, subject to a minimum correct-tip percentage so
@@ -8122,29 +8082,6 @@
 
   const SEASON_MAX_ROUND = 26;
 
-  // Different qualifying basis than findMetricWinners: volume tipped (at
-  // least X% of the season's available fixtures), not accuracy -- since
-  // accuracy IS the value being ranked here, gating on it too would be
-  // circular. Prevents one lucky early tip from "winning" the ratio
-  // category over someone who tipped consistently all season.
-  function findRatioWinners(entries, minTippedPct, totalPossible){
-    if(totalPossible <= 0) return [];
-    const qualifying = entries.filter(e => (e.total / totalPossible) >= minTippedPct);
-    if(!qualifying.length) return [];
-    const withRatio = qualifying.map(e => ({ username: e.username, ratio: e.total > 0 ? e.correct / e.total : 0 }));
-    const max = Math.max(...withRatio.map(r => r.ratio));
-    if(max <= 0) return [];
-    return withRatio.filter(r => r.ratio === max).map(r => r.username);
-  }
-  function countSeasonFixtures(divs){
-    let count = 0;
-    for(const div of divs){
-      for(let r=1; r<=SEASON_MAX_ROUND; r++){
-        count += getTippableFixtures(div, r).length;
-      }
-    }
-    return count;
-  }
 
   // Sweeps every past, completed round's qualifying sections for the
   // logged-in user -- not just the current round. The current round alone
@@ -8958,18 +8895,6 @@
   const PRESEASON_PICK_REWARD_AMOUNT = 50;
   const PRESEASON_LEADERBOARD_REWARD_AMOUNT = 1000;
 
-  // The overall pre-season prizes only mean anything once every single
-  // slot is known -- a partial pre-season leaderboard could still swing
-  // wildly once, say, the FA Cup or ECL winner is finally decided months
-  // later. Same reasoning as gating weekly/seasonal tipping rewards on
-  // full resolution.
-  function arePreseasonResultsFullyResolved(){
-    if(!state.preseasonResults) return false;
-    return PRESEASON_SLOTS.every(slot => {
-      const actual = state.preseasonResults[slot.key];
-      return actual && actual.length >= slot.count;
-    });
-  }
 
   async function computePreseasonLeaderboard(){
     const totals = await computePreseasonTotals();

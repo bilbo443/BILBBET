@@ -21,18 +21,7 @@ ODDS_CAP = 1001
 SUSPEND_BELOW_ODDS = 1.0025
 
 
-def pct_to_odds(pct):
-    p = pct / 100
-    if p <= 0:
-        return {'odds': ODDS_CAP, 'suspended': False}
-    raw = 1 / (p * MARGIN)
-    if raw < SUSPEND_BELOW_ODDS:
-        return {'odds': None, 'suspended': True}
-    raw = max(ODDS_FLOOR, min(raw, ODDS_CAP))
-    odds = round(raw, 2)
-    if odds < ODDS_FLOOR:
-        odds = ODDS_FLOOR
-    return {'odds': min(odds, ODDS_CAP), 'suspended': False}
+from odds import to_odds as pct_to_odds  # shared conversion (pipeline/odds.py)
 
 
 def simulate_charity_philanthropy(divs, team_coeffs, scale, history, rounds_completed=0, n_sim=15000, seed=7,

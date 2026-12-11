@@ -49,17 +49,7 @@ RELEGATION_WEIGHT = 0.5
 FA_CUP_BYE_TEAMS = ["SILVERMAN'S XI", 'BIG MAC FC']
 
 
-def to_odds(pct):
-    p = pct / 100
-    if p <= 0:
-        return {'odds': ODDS_CAP, 'suspended': False}
-    raw = 1 / (p * 1.05)
-    if raw < SUSPEND_BELOW:
-        return {'odds': None, 'suspended': True}
-    raw = max(ODDS_FLOOR, min(raw, ODDS_CAP))
-    odds = round(raw, 2)
-    odds = max(ODDS_FLOOR, min(odds, ODDS_CAP))
-    return {'odds': odds, 'suspended': False}
+from odds import to_odds  # shared conversion (pipeline/odds.py)
 
 
 def make_sampler(rng, values, shift):
