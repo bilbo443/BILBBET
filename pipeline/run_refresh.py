@@ -141,12 +141,12 @@ def main():
     ]
     pr_body_lines += [
         '', '## Publish the reviewed snapshot together', '',
-        'Merging this PR saves review drafts only. After review, publish these four files in one commit:', '',
+        'This PR already contains the publish-ready snapshot: the files below were copied into `data/` and audited by `pipeline/publish_snapshot.py`, which also re-derived the strength files and regenerated the special markets. Merging publishes them:', '',
         f"- `{result['score_path']}` -> `data/real_results.json`",
         f"- `{result['roddy_path']}` -> `data/roddy_results.json`",
         f"- `{args.draft_dir}/futures-publishable.json` -> `data/futures.json`",
         f"- `{args.draft_dir}/leading-at-publishable.json` -> `data/leading_at.json`",
-        '', 'Then reload Bilbbet as admin to sync results and refresh prices. The freshness guard will reject a mixed snapshot.',
+        '', 'After merging, reload Bilbbet as admin to sync results and republish prices. If the audit fails the workflow stops before a PR is opened.',
     ]
     pr_body = '\n'.join(pr_body_lines)
 

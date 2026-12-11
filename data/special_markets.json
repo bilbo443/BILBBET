@@ -662,5 +662,14 @@
       "odds": 621.12,
       "suspended": false
     }
-  ]
+  ],
+  "refresh": {
+    "scores_hash": "2cdcedb9f162eb9d",
+    "input_hashes": {
+      "coefficients": "2b13d65a94aceb15",
+      "strength_tiers": "4df76406b17f320f",
+      "roster": "dcc4572e601aa596",
+      "history": "97471d93a18bb4aa"
+    }
+  }
 }

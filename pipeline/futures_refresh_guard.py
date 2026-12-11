@@ -9,10 +9,15 @@ REQUIRED = {
 def score_snapshot(league,roddy):
     return [[team,league.get(team),roddy.get(team)] for team in sorted(set(league)|set(roddy))]
 
-def manifest(divisions,league,roddy):
-    return {'version':1,'generated_at':datetime.now(timezone.utc).isoformat(),
-            'coverage':sorted(divisions)+['RODDY','FA CUP','ECL'],
-            'source_scores':score_snapshot(league,roddy)}
+def manifest(divisions,league,roddy,data_dir='data'):
+    out={'version':1,'generated_at':datetime.now(timezone.utc).isoformat(),
+         'coverage':sorted(divisions)+['RODDY','FA CUP','ECL'],
+         'source_scores':score_snapshot(league,roddy)}
+    from pathlib import Path
+    if Path(data_dir).is_dir():
+        from input_hashes import input_hashes
+        out['input_hashes']=input_hashes(data_dir)
+    return out
 
 def validate_complete(odds):
     if not odds.get('division_rows'): raise ValueError('Incomplete futures refresh: division markets missing')
@@ -23,9 +28,9 @@ def validate_complete(odds):
     if not isinstance(odds.get('futures_refresh',{}).get('source_scores'),list):
         raise ValueError('Futures refresh has no validated score snapshot')
 
-def stamp_complete(odds,league,roddy):
+def stamp_complete(odds,league,roddy,data_dir='data'):
     divisions={row['division'] for row in odds.get('division_rows',[])}
-    odds['futures_refresh']=manifest(divisions,league,roddy)
+    odds['futures_refresh']=manifest(divisions,league,roddy,data_dir)
     validate_complete(odds)
 
 

@@ -6767,7 +6767,7 @@
   },
   "futures_refresh": {
     "version": 1,
-    "generated_at": "2026-12-10T19:52:50.980093+00:00",
+    "generated_at": "2026-12-11T01:08:51.950949+00:00",
     "coverage": [
       "DIVISION 2A",
       "DIVISION 2B",
@@ -10673,6 +10673,14 @@
           null
         ]
       ]
-    ]
+    ],
+    "input_hashes": {
+      "coefficients": "2b13d65a94aceb15",
+      "strength_tiers": "4df76406b17f320f",
+      "roster": "dcc4572e601aa596",
+      "fa_cup_draw": "0198081701ed8b46",
+      "ecl_draw": "690e03c697fb32f6",
+      "history": "97471d93a18bb4aa"
+    }
   }
 }
