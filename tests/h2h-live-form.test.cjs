@@ -34,7 +34,7 @@ assert.equal(renamed.computeH2HMarket('RENAMED WANG',b,3,SIMS).aWinPct,live.comp
 const shifts=Object.values(live.H2H_DIVISIONS).flat().map(t=>({team:t,...live.h2hFormAdjustment(t,3)}));
 assert(shifts.every(r=>r.played===2&&Math.abs(r.shift)<=12));
 assert(shifts.some(r=>r.shift>0)&&shifts.some(r=>r.shift<0));
-const partial=setup();partial.DATA.roddy_results['BC UNITED ZEBRAS'][1]=null;assert.equal(partial.h2hFormAdjustment(a,3).played,1);
-const future=setup();for(const scores of Object.values(future.DATA.roddy_results))scores[2]=150;assert.equal(future.h2hFormAdjustment(a,4).played,2);
+const partial=setup();partial.DATA.real_results['BC UNITED ZEBRAS'][1]=null;partial.DATA.roddy_results['BC UNITED ZEBRAS'][1]=null;assert.equal(partial.h2hFormAdjustment(a,3).played,1);
+const future=setup();for(const scores of Object.values(future.DATA.real_results))scores[2]=150;assert.equal(future.h2hFormAdjustment(a,4).played,2);
 console.log('PASS: repeatability, orientation, prior/known scores, identity stability, future/partial exclusion and bounded form for all '+shifts.length+' teams');
 console.log(JSON.stringify({matchup:{a,b},baselineWinPct:base.aWinPct,adjustedWinPct:first.aWinPct,baselineOdds:1/(base.aWinPct/100*1.05),adjustedOdds:1/(first.aWinPct/100*1.05),opponentOdds:1/(first.bWinPct/100*1.05),form:[{team:a,...live.h2hFormAdjustment(a,3)},{team:b,...live.h2hFormAdjustment(b,3)}],largestAdjustments:shifts.sort((x,y)=>Math.abs(y.shift)-Math.abs(x.shift)).slice(0,5)},null,2));
