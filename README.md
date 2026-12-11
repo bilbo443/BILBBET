@@ -4,6 +4,18 @@ futures, specials, and an admin panel.
 See `COMPETITION_RULES.md` for the current fixture calendar, conference finals,
 and promotion decisions still awaiting confirmation. Review the current
 schedule and simulation code before changing the published data.
+Weekly refresh
+The `Weekly Odds Refresh` workflow reads the published results sheet (repository
+variable `SHEET_URL`) the morning after a round's last fixture, validates it, runs the
+simulations and runs `pipeline/publish_snapshot.py`. That copies the new scores,
+futures and leader tables into `data/`, re-derives the browser strength files,
+regenerates the special markets and audits the result (`pipeline/audit_published.py`).
+The PR it opens is publish-ready; merging it publishes. Then reload the site as admin
+to republish match prices. The same audit runs on every PR, and tests cover it.
+Futures and specials record which inputs (coefficients, tiers, roster, cup and ECL
+draws, scores) they were built from, so a market built before a change is flagged
+until the refresh is rerun.
+
 Repository layout
 `index.html` (also `featured.html` and `fixtures.html`) loads `css/styles.css`
 and `js/app.js` plus the helper modules in `js/`. Static assets live in

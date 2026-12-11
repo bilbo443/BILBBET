@@ -22,7 +22,7 @@ assert.throws(()=>Sheet.validate({...snapshot,schema_version:1}),/schema 2/);
 // Evaluate the actual browser samplers and projection against the portable module.
 const context={DATA,H2H_HISTORY:DATA.h2h_history,H2H_DIVISIONS:DATA.h2h_divisions,H2H_SHIFT:read('h2h_shift'),H2H_CUP_SHIFT:DATA.h2h_cup_shift,H2H_VARIANCE_WIDEN:DATA.h2h_variance_widen,REAL_RESULTS:DATA.real_results,ROUND_DATES:DATA.round_dates,ROSTER_RULES:DATA.roster_rules,FUTURES:DATA.futures,K:8,BilbbetEcl:Ecl,state:{currentRound:5,cupFixtures:{ECL:[]}},seededH2HRng:Ecl.rng,sydneyKickoffUTC:()=>0,h2hTeamIdentity:t=>t,resolveTeamName:t=>t,sameTeam:(a,b)=>a===b,toOdds:p=>({odds:Sheet.odds(p),suspended:Sheet.odds(p)===null})};
 vm.createContext(context);
-const samplerSource=app.slice(app.indexOf('  function makeShiftedSampler('),app.indexOf('  function sampleTeamForCup('));
+const samplerSource=app.slice(app.indexOf('  function makeShiftedSampler('),app.indexOf('  function percentile('));
 vm.runInContext(samplerSource,context);
 const projectionSource=app.slice(app.indexOf('  const eclProjectionCache='),app.indexOf('  function eclGroupQuotes('));
 vm.runInContext(projectionSource,context);

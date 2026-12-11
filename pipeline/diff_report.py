@@ -42,26 +42,12 @@ SUSPEND_BELOW = 1.0025  # compared against raw ODDS, not probability --
 # surfaced, since that's exactly the kind of jump a misread column would
 # also produce.
 FLAG_THRESHOLD_PCT_POINTS = 15
+from odds import to_odds as _to_odds
 
 
 def pct_to_odds(pct):
-    p = pct / 100.0
-    if p <= 0:
-        return ODDS_CAP
-    raw = 1 / (p * MARGIN)
-    if raw < SUSPEND_BELOW:
-        return None  # suspended -- near-certain, no sane price to offer
-    raw = max(ODDS_FLOOR, min(raw, ODDS_CAP))
-    odds = round(raw, 2)
-    if odds < ODDS_FLOOR:
-        # 1.005 can't be represented exactly in binary floating point, so
-        # a plain round(raw, 2) can silently produce 1.0 here instead --
-        # this re-clamp is the actual fix, matching app.js's toOdds() and
-        # regenerate_futures.py's to_odds(), both of which already do
-        # this. See convert_draft_to_publishable.py's docstring for the
-        # fuller account of this exact bug.
-        odds = ODDS_FLOOR
-    return min(odds, ODDS_CAP)
+    """Decimal odds as a number, or None when suspended (shared logic in odds.py)."""
+    return _to_odds(pct)['odds']
 
 
 def odds_to_implied_pct(odds):
