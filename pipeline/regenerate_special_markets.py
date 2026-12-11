@@ -158,7 +158,9 @@ def main():
         divs, tmc['team_coeffs'], tmc['scale'], history, n_sim=15000,
         extracted_results=extracted, official_schedules=official, tier_centres=centres)
 
-    out = {'charity': charity, 'philanthropy': philanthropy}
+    from input_hashes import input_hashes, scores_hash, SPECIAL_INPUTS
+    out = {'charity': charity, 'philanthropy': philanthropy,
+           'refresh': {'scores_hash': scores_hash(real), 'input_hashes': input_hashes(str(data), SPECIAL_INPUTS)}}
     json.dump(out, open(data / 'special_markets.json', 'w'), indent=2)
     print("Wrote special_markets.json")
 

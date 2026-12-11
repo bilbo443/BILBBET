@@ -5,8 +5,9 @@ name: Weekly Odds Refresh (auto, with manual override)
 # Manual dispatch can override the calendar gate. CSV URLs come from
 # repository variables unless a manual override is provided.
 # Roster changes are staged for review. Weekly futures and leader checkpoints
-# are regenerated together; separate charity/philanthropy simulations remain
-# outside routine roster sync. Merging a draft PR does not publish data/ files.
+# are regenerated together. pipeline/publish_snapshot.py then copies the snapshot
+# into data/, re-derives strength files, regenerates charity/philanthropy specials
+# and audits everything, so merging the PR publishes a complete, current snapshot.
 on:
   schedule:
     - cron: '30 1 * * *'  # 12:30pm AEDT
@@ -111,6 +112,14 @@ jobs:
         # see convert_draft_to_publishable.py for why raw percentages
         # aren't safe to publish directly.
 
+
+      - name: Publish snapshot into data/ and audit it
+        if: success()
+        run: python pipeline/publish_snapshot.py --draft-dir draft
+        # Copies scores, futures and leader checkpoints into data/, re-derives the
+        # browser strength files, regenerates the charity/philanthropy specials and
+        # audits the result (stale inputs, missing markets, inconsistent files).
+        # A failure here stops the workflow before any PR is opened.
       - name: Select available draft files
         id: draft_paths
         run: |
@@ -123,7 +132,16 @@ jobs:
           title: "Weekly odds refresh (draft) - ${{ github.run_id }}"
           body-path: draft/pr-body.md
           branch: odds-refresh/${{ github.run_id }}
-          add-paths: ${{ steps.draft_paths.outputs.paths }}
+          add-paths: |
+            ${{ steps.draft_paths.outputs.paths }}
+            data/real_results.json
+            data/roddy_results.json
+            data/futures.json
+            data/leading_at.json
+            data/special_markets.json
+            data/h2h_shift.json
+            data/h2h_cup_shift.json
+            data/h2h_variance_widen.json
           # The last 10 paths above are real gap found and fixed
           # 2026-08-20: sync_roster.py writes these into draft/ whenever a
           # real roster change (new team, rename, departure) is detected,

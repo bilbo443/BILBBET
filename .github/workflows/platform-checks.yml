@@ -26,6 +26,7 @@ jobs:
           node --check sw.js
           node --check js/fixture-share.js
           python pipeline/check_published_state.py
+          python pipeline/audit_published.py
       - name: Run JavaScript regression checks
         run: |
           set -e
