@@ -3165,23 +3165,23 @@
   }
 
   function futuresMarketTabs(){
-    return '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">' +
+    return '<div class="bb-futures-market-tabs">' +
       Object.entries(FUTURES.market_labels).filter(([key]) =>
         (key !== 'promotion_pct' || state.futuresSubTab !== 'ELIZA CUP (D1)') &&
         (key !== 'relegation_pct' || !DIV3_TABS.includes(state.futuresSubTab)) &&
         (key !== 'bottom3_pct' || DIV3_TABS.includes(state.futuresSubTab))
       ).map(([key,label]) =>
-        `<div class="bb-tab ${state.futureMarketTab===key?'active':''}" data-marketkey="${key}" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;">${esc(label)}</div>`
+        `<div class="bb-tab ${state.futureMarketTab===key?'active':''}" data-marketkey="${key}">${esc(label)}</div>`
       ).join('') +
-      `<div class="bb-tab ${state.futureMarketTab==='leading_at'?'active':''}" data-marketkey="leading_at" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;">Leader After Round&hellip;</div>` +
+      `<div class="bb-tab ${state.futureMarketTab==='leading_at'?'active':''}" data-marketkey="leading_at">Leader After Round&hellip;</div>` +
       '</div>';
   }
   function roddyMarketTabs(){
-    return '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">' +
+    return '<div class="bb-futures-market-tabs">' +
       Object.entries(FUTURES.roddy_labels).map(([key,label]) =>
-        `<div class="bb-tab ${state.futureMarketTab===key?'active':''}" data-marketkey="${key}" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;">${esc(label)}</div>`
+        `<div class="bb-tab ${state.futureMarketTab===key?'active':''}" data-marketkey="${key}">${esc(label)}</div>`
       ).join('') +
-      `<div class="bb-tab ${state.futureMarketTab==='leading_at'?'active':''}" data-marketkey="leading_at" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;">Leader After Round&hellip;</div>` +
+      `<div class="bb-tab ${state.futureMarketTab==='leading_at'?'active':''}" data-marketkey="leading_at">Leader After Round&hellip;</div>` +
       '</div>';
   }
 
@@ -3214,13 +3214,13 @@
     const sorted = sortFuturesRows(outcomes,scopeKey,team=>tagPrefix+'|'+team);
     const list = !outcomes.length ? '<p style="color:#9a9a9a;">No outcomes in this market.</p>' : sorted.map(o => {
       if(o.suspended){
-        return `<div class="bb-outcome" style="opacity:0.5;cursor:default;">
-          <span>${esc(o.team)}</span><span class="bb-odds" style="color:#9a9a9a;">suspended</span></div>`;
+        return `<div class="bb-outcome is-suspended" aria-disabled="true">
+          <span class="bb-outcome-team">${esc(o.team)}</span><span class="bb-outcome-status">suspended</span></div>`;
       }
       const selId = tagPrefix + '|' + o.team;
       const selected = state.slip.some(s=>s.id===selId);
       return `<div class="bb-outcome ${selected?'selected':''}" data-pick="${esc(selId)}" data-team="${esc(o.team)}" data-odds="${o.odds}" data-label="${esc(o.team)} leading after Round ${round} (${scopeKey==='RODDY'?'Roddy':scopeKey.replace(' (D1)','')})">
-        <span>${esc(o.team)}</span>${futuresPriceSpan(o.odds)}</div>`;
+        <span class="bb-outcome-team">${esc(o.team)}</span>${futuresPriceSpan(o.odds)}</div>`;
     }).join('');
     return picker + futuresSortControl(scopeKey) + list;
   }
@@ -3240,11 +3240,11 @@
   function cupMarketTabs(labelsKey){
     const labels = FUTURES[labelsKey];
     const isEcl = labelsKey === 'ecl_labels';
-    return '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">' +
-      `<div class="bb-tab ${state.futureMarketTab==='fixtures'?'active':''}" data-marketkey="fixtures" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;">Fixtures</div>` +
-      (isEcl ? `<div class="bb-tab ${state.futureMarketTab==='groups'?'active':''}" data-marketkey="groups" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;">Groups</div>` : '') +
+    return '<div class="bb-futures-market-tabs bb-futures-market-tabs-cup">' +
+      `<div class="bb-tab ${state.futureMarketTab==='fixtures'?'active':''}" data-marketkey="fixtures">Fixtures</div>` +
+      (isEcl ? `<div class="bb-tab ${state.futureMarketTab==='groups'?'active':''}" data-marketkey="groups">Groups</div>` : '') +
       Object.entries(labels).map(([key,label]) =>
-        `<div class="bb-tab ${state.futureMarketTab===key?'active':''}" data-marketkey="${key}" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;">${esc(label)}</div>`
+        `<div class="bb-tab ${state.futureMarketTab===key?'active':''}" data-marketkey="${key}">${esc(label)}</div>`
       ).join('') + '</div>';
   }
 
@@ -3336,7 +3336,7 @@
 
   function playoffSubTabBar(){
     return '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">' +
-      PLAYOFF_DIVS.map(d => `<div class="bb-tab ${state.playoffSubTab===d?'active '+divColorClass(d):''}" data-playoffsubtab="${esc(d)}" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;">${d.replace('DIVISION ','Div ')}</div>`).join('') +
+      PLAYOFF_DIVS.map(d => `<div class="bb-tab ${state.playoffSubTab===d?'active '+divColorClass(d):''}" data-playoffsubtab="${esc(d)}">${d.replace('DIVISION ','Div ')}</div>`).join('') +
       '</div>';
   }
 
@@ -3406,8 +3406,8 @@
     const list = sorted.map(o => {
       const selId = cupTag+'|'+marketKey+'|'+o.team;
       if(o.suspended || categoryPaused){
-        return `<div class="bb-outcome" style="opacity:0.5;cursor:default;">
-          <span>${esc(o.team)}</span><span class="bb-odds" style="color:#9a9a9a;">${categoryPaused && !o.suspended ? 'paused' : 'suspended'}</span></div>`;
+        return `<div class="bb-outcome is-suspended" aria-disabled="true">
+          <span class="bb-outcome-team">${esc(o.team)}</span><span class="bb-outcome-status">${categoryPaused && !o.suspended ? 'paused' : 'suspended'}</span></div>`;
       }
       const selected = state.slip.some(s=>s.id===selId);
       return `<div class="bb-outcome ${selected?'selected':''}" data-pick="${esc(selId)}" data-team="${esc(o.team)}" data-odds="${o.odds}" data-label="${esc(o.team)}">
@@ -3431,13 +3431,13 @@
     const list = sorted.map(o => {
       const selId = 'FUT|'+div+'|'+marketKey+'|'+o.team;
       if(o.suspended || categoryPaused){
-        return `<div class="bb-outcome" style="opacity:0.5;cursor:default;">
-          <span style="display:flex;align-items:center;gap:8px;">${teamLogo(o.team,20)}<span>${esc(o.team)}${futuresContentionBadge(div,marketKey,o.team)}</span></span>
-          <span class="bb-odds" style="color:#9a9a9a;">${categoryPaused && !o.suspended ? 'paused' : 'suspended'}</span></div>`;
+        return `<div class="bb-outcome is-suspended" aria-disabled="true">
+          <span class="bb-outcome-team">${teamLogo(o.team,20)}<span>${esc(o.team)}${futuresContentionBadge(div,marketKey,o.team)}</span></span>
+          <span class="bb-outcome-status">${categoryPaused && !o.suspended ? 'paused' : 'suspended'}</span></div>`;
       }
       const selected = state.slip.some(s=>s.id===selId);
       return `<div class="bb-outcome ${selected?'selected':''}" data-pick="${esc(selId)}" data-team="${esc(o.team)}" data-odds="${o.odds}" data-label="${esc(o.team)}">
-        <span style="display:flex;align-items:center;gap:8px;">${teamLogo(o.team,20)}<span>${esc(o.team)}${futuresContentionBadge(div,marketKey,o.team)}</span></span>
+        <span class="bb-outcome-team">${teamLogo(o.team,20)}<span>${esc(o.team)}${futuresContentionBadge(div,marketKey,o.team)}</span></span>
         ${futuresPriceSpan(o.odds)}</div>`;
     }).join('');
     const explanation = marketKey.includes('miss_top')
@@ -3689,14 +3689,14 @@
   }
 
   function h2hSubTabBar(){
-    const renderItem = t => `<div class="bb-tab ${state.h2hSubTab===t?'active':''}" data-h2hsubtab="${esc(t)}" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;display:flex;align-items:center;gap:4px;">${subTabLogo(t)}${t==='CUSTOM MATCHUP'?'Custom matchup':(t==='PLAYOFFS'?'Playoffs':t.replace(' (D1)',''))}</div>`;
+    const renderItem = t => `<div class="bb-tab ${state.h2hSubTab===t?'active':''}" data-h2hsubtab="${esc(t)}">${subTabLogo(t)}${t==='CUSTOM MATCHUP'?'Custom matchup':(t==='PLAYOFFS'?'Playoffs':t.replace(' (D1)',''))}</div>`;
     return `<a class="bb-btn ghost" href="fixtures.html?round=${Number(state.h2hRound)}" target="_blank" rel="noopener" style="display:inline-block;margin-bottom:12px;">Share round fixtures &amp; odds ↗</a>` +
       twoRowTabBar(FUTURE_DIVS.filter(availableDivision), partialRelease() ? [] : ['FA CUP', 'ECL', 'PLAYOFFS', 'CUSTOM MATCHUP'], renderItem);
   }
   const FUTURES_SUBTABS = [...FUTURE_DIVS, 'RODDY', 'FA CUP', 'ECL'];
   function futuresSubTabBar(){
-    const renderItem = t => `<div class="bb-tab ${state.futuresSubTab===t?'active '+divColorClass(t):''}" data-futuressubtab="${esc(t)}" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;display:flex;align-items:center;gap:4px;">${subTabLogo(t)}${t==='RODDY'?'The Roddy':t.replace(' (D1)','')}</div>`;
-    return twoRowTabBar(ROSTER_RULES.competition_futures_ready ? FUTURE_DIVS : FUTURE_DIVS.filter(availableDivision), partialRelease() && !ROSTER_RULES.competition_futures_ready ? [] : ['RODDY', 'FA CUP', 'ECL'], renderItem);
+    const renderItem = t => `<div class="bb-tab ${state.futuresSubTab===t?'active '+divColorClass(t):''}" data-futuressubtab="${esc(t)}">${subTabLogo(t)}${t==='RODDY'?'The Roddy':t.replace(' (D1)','')}</div>`;
+    return '<div class="bb-futures-competition-tabs">' + twoRowTabBar(ROSTER_RULES.competition_futures_ready ? FUTURE_DIVS : FUTURE_DIVS.filter(availableDivision), partialRelease() && !ROSTER_RULES.competition_futures_ready ? [] : ['RODDY', 'FA CUP', 'ECL'], renderItem) + '</div>';
   }
 
   const fixtureMarketCache = {};
@@ -3925,9 +3925,9 @@
     const viewingPast = round !== state.currentRound;
     const subTabs = `<div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
         <div class="bb-tab ${state.tippingSubTab==='PICKS'?'active':''}" data-tippingtab="PICKS" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;display:flex;align-items:center;gap:5px;">This week's tips${state.tipReminderStatus===true ? ' <span title="You haven\'t submitted your tips for this week yet" style="font-size:clamp(16px, calc(16px + 0.4vw), 19px);">\u{1F6A9}</span>' : ''}</div>
-        <div class="bb-tab ${state.tippingSubTab==='PRESEASON'?'active':''}" data-tippingtab="PRESEASON" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;">Pre-season</div>
-        <div class="bb-tab ${state.tippingSubTab==='LEADERBOARD'?'active':''}" data-tippingtab="LEADERBOARD" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;">Leaderboard</div>
-        <div class="bb-tab ${state.tippingSubTab==='PRIZES'?'active':''}" data-tippingtab="PRIZES" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;">Prizes</div>
+        <div class="bb-tab ${state.tippingSubTab==='PRESEASON'?'active':''}" data-tippingtab="PRESEASON">Pre-season</div>
+        <div class="bb-tab ${state.tippingSubTab==='LEADERBOARD'?'active':''}" data-tippingtab="LEADERBOARD">Leaderboard</div>
+        <div class="bb-tab ${state.tippingSubTab==='PRIZES'?'active':''}" data-tippingtab="PRIZES">Prizes</div>
       </div>`;
     const intro = (adminParticipationBlocked()?adminParticipationNotice():'') + `<p style="color:#9a9a9a;font-size:clamp(17px, calc(17px + 0.4vw), 20px);margin-bottom:10px;">Free to play, but topping it pays real clams \u2014 see the Prizes tab for the full breakdown. Correct tips score two ways: a straight tally, and what a 1-clam bet on that tip would have paid (upsets are worth more). A drawn fixture pays half credit either way \u2014 half the tally, half the odds \u2014 and never counts against a perfect round. Nothing saves until you hit Confirm, and you can come back and change your tips right up until this round locks.</p>` +
       (FIXTURES_ARE_PLACEHOLDER && round !== 1 && !divisionFixtureConfirmed('ELIZA CUP (D1)',round) ? `<div class="bb-card" style="background:#173326;border:1px solid #348255;margin-bottom:10px;padding:10px 12px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#c8ebd0;">Regular division tipping opens when the official fixture draw is published after lockout. Pre-season predictions and available cup tips remain open.</div>` : '') +
@@ -3977,7 +3977,7 @@
 
     // Section sub-tabs -- shown in both the open and locked states, so
     // navigation stays consistent either way.
-    const renderSectionItem = s => `<div class="bb-tab ${state.tippingSection===s.key?'active':''}" data-tipping-section="${s.key}" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;">${esc(s.label)}</div>`;
+    const renderSectionItem = s => `<div class="bb-tab ${state.tippingSection===s.key?'active':''}" data-tipping-section="${s.key}">${esc(s.label)}</div>`;
     const sectionBar = twoRowTabBar(
       TIPPING_SECTIONS.filter(s => ['ELIZA','DIV2','DIV3'].includes(s.key) && (!partialRelease() || s.key !== 'DIV3')),
       TIPPING_SECTIONS.filter(s => !partialRelease() && ['ECL','FACUP'].includes(s.key)),
@@ -4362,8 +4362,8 @@
 
   function renderTippingLeaderboard(){
     const kindBar = `<div style="display:flex;gap:4px;margin-bottom:1rem;">
-        <div class="bb-tab ${state.leaderboardKind==='WEEKLY'?'active':''}" data-leaderboard-kind="WEEKLY" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;">Weekly tipping</div>
-        <div class="bb-tab ${state.leaderboardKind==='PRESEASON'?'active':''}" data-leaderboard-kind="PRESEASON" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;">Pre-season</div>
+        <div class="bb-tab ${state.leaderboardKind==='WEEKLY'?'active':''}" data-leaderboard-kind="WEEKLY">Weekly tipping</div>
+        <div class="bb-tab ${state.leaderboardKind==='PRESEASON'?'active':''}" data-leaderboard-kind="PRESEASON">Pre-season</div>
       </div>`;
     if(state.leaderboardKind === 'PRESEASON'){
       return kindBar + renderPreseasonLeaderboard();
@@ -4371,7 +4371,7 @@
     const rewardNote = `<p style="color:var(--bb-text-muted);font-size:clamp(17px, calc(17px + 0.4vw), 20px);margin-bottom:10px;">Topping a leaderboard here pays real clams \u2014 see the Prizes tab for exactly how much and what qualifies.</p>`;
     const lastPlayed = state.currentRound - 1;
     const sectionTabs = `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px;">
-        ${LEADERBOARD_SECTIONS.map(s => `<div class="bb-tab ${state.tippingLeaderboardSection===s.key?'active':''}" data-leaderboard-section="${s.key}" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;">${esc(s.label)}</div>`).join('')}
+        ${LEADERBOARD_SECTIONS.map(s => `<div class="bb-tab ${state.tippingLeaderboardSection===s.key?'active':''}" data-leaderboard-section="${s.key}">${esc(s.label)}</div>`).join('')}
       </div>`;
     if(lastPlayed < 1){
       if(state.tippingLeaderboard === null){
@@ -4992,7 +4992,7 @@
       return `<div class="bb-card"><p style="color:var(--bb-text-muted);">Couldn't find that team.</p></div>`;
     }
     const tabs = `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:1rem;">
-        ${TEAM_PROFILE_SUBTABS.map(s => `<div class="bb-tab ${state.teamProfileSubTab===s.key?'active':''}" data-team-profile-subtab="${s.key}" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;">${esc(s.label)}</div>`).join('')}
+        ${TEAM_PROFILE_SUBTABS.map(s => `<div class="bb-tab ${state.teamProfileSubTab===s.key?'active':''}" data-team-profile-subtab="${s.key}">${esc(s.label)}</div>`).join('')}
       </div>`;
     const header = `<div class="bb-card" style="margin-bottom:1rem;display:flex;align-items:center;gap:12px;">
         <button class="bb-btn ghost" id="team-profile-back" style="padding:6px 10px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">&larr;</button>
@@ -5464,7 +5464,7 @@
     // suggestions, not tied to any division makeup.
     const visible = (curtainDown() || partialRelease()) ? TABS.filter(t => t.key === 'novelty') : TABS;
     return '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">' +
-      visible.map(t => `<div class="bb-tab ${state.specialsSubTab===t.key?'active':''}" data-specialssubtab="${t.key}" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;">${t.label}</div>`).join('') +
+      visible.map(t => `<div class="bb-tab ${state.specialsSubTab===t.key?'active':''}" data-specialssubtab="${t.key}">${t.label}</div>`).join('') +
       '</div>';
   }
 
