@@ -2772,7 +2772,7 @@
       const matches=confirmed&&pairs?.length?pairs.map(([a,b])=>`<span style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap;">${compactTeamLabel(a)}<span style="color:#999;">v</span>${compactTeamLabel(b)}</span>`).join(' '):'<span style="color:#aaa;">'+(confirmed?'No league fixtures':'Awaiting confirmed fixtures')+'</span>';
       return `<tr><th scope="row" style="padding:8px;text-align:left;">GW${round}</th><td style="padding:8px;display:flex;flex-wrap:wrap;gap:8px;">${matches}</td></tr>`;
     }).join('');
-    return `<details class="bb-card" style="margin-top:14px;"><summary style="cursor:pointer;font-weight:700;">Season fixture calendar · club abbreviations</summary><p style="color:#aaa;font-size:14px;">Tap a club code for its full name and results. Only confirmed league fixtures are shown.</p><table style="width:100%;border-collapse:collapse;">${rows}</table>${renderAbbreviationKey()}</details>`;
+    return `<details class="bb-card" style="margin-top:14px;"><summary style="cursor:pointer;font-weight:700;">Season fixture calendar · club abbreviations</summary><p style="color:#aaa;font-size:14px;">Tap a club code for its full name and results. Only confirmed league fixtures are shown.</p><table class="bb-table bb-table--calendar">${rows}</table>${renderAbbreviationKey()}</details>`;
   }
   function renderFormModal(){
     const team = state.formModalTeam;
@@ -5077,7 +5077,7 @@
     }
     const outcomeColor = o => o === 'W' ? 'var(--bb-ok)' : (o === 'L' ? 'var(--bb-danger)' : 'var(--bb-text-muted)');
     return `<div class="bb-card" style="padding:0;overflow-x:auto;">
-        <table style="width:100%;border-collapse:collapse;font-size:clamp(19px, calc(19px + 0.4vw), 22px);">
+        <table class="bb-table bb-table--history">
           <thead><tr style="border-bottom:2px solid var(--bb-border-light);">
             <th style="text-align:left;padding:8px 14px;font-size:clamp(16px, calc(16px + 0.4vw), 19px);color:var(--bb-text-muted);text-transform:uppercase;">Rd</th>
             <th style="text-align:left;padding:8px 8px;font-size:clamp(16px, calc(16px + 0.4vw), 19px);color:var(--bb-text-muted);text-transform:uppercase;">Opponent</th>
