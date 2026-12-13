@@ -3165,23 +3165,23 @@
   }
 
   function futuresMarketTabs(){
-    return '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">' +
+    return '<div class="bb-futures-market-tabs">' +
       Object.entries(FUTURES.market_labels).filter(([key]) =>
         (key !== 'promotion_pct' || state.futuresSubTab !== 'ELIZA CUP (D1)') &&
         (key !== 'relegation_pct' || !DIV3_TABS.includes(state.futuresSubTab)) &&
         (key !== 'bottom3_pct' || DIV3_TABS.includes(state.futuresSubTab))
       ).map(([key,label]) =>
-        `<div class="bb-tab ${state.futureMarketTab===key?'active':''}" data-marketkey="${key}" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;">${esc(label)}</div>`
+        `<div class="bb-tab ${state.futureMarketTab===key?'active':''}" data-marketkey="${key}">${esc(label)}</div>`
       ).join('') +
-      `<div class="bb-tab ${state.futureMarketTab==='leading_at'?'active':''}" data-marketkey="leading_at" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;">Leader After Round&hellip;</div>` +
+      `<div class="bb-tab ${state.futureMarketTab==='leading_at'?'active':''}" data-marketkey="leading_at">Leader After Round&hellip;</div>` +
       '</div>';
   }
   function roddyMarketTabs(){
-    return '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">' +
+    return '<div class="bb-futures-market-tabs">' +
       Object.entries(FUTURES.roddy_labels).map(([key,label]) =>
-        `<div class="bb-tab ${state.futureMarketTab===key?'active':''}" data-marketkey="${key}" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;">${esc(label)}</div>`
+        `<div class="bb-tab ${state.futureMarketTab===key?'active':''}" data-marketkey="${key}">${esc(label)}</div>`
       ).join('') +
-      `<div class="bb-tab ${state.futureMarketTab==='leading_at'?'active':''}" data-marketkey="leading_at" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;">Leader After Round&hellip;</div>` +
+      `<div class="bb-tab ${state.futureMarketTab==='leading_at'?'active':''}" data-marketkey="leading_at">Leader After Round&hellip;</div>` +
       '</div>';
   }
 
@@ -3214,13 +3214,13 @@
     const sorted = sortFuturesRows(outcomes,scopeKey,team=>tagPrefix+'|'+team);
     const list = !outcomes.length ? '<p style="color:#9a9a9a;">No outcomes in this market.</p>' : sorted.map(o => {
       if(o.suspended){
-        return `<div class="bb-outcome" style="opacity:0.5;cursor:default;">
-          <span>${esc(o.team)}</span><span class="bb-odds" style="color:#9a9a9a;">suspended</span></div>`;
+        return `<div class="bb-outcome is-suspended" aria-disabled="true">
+          <span class="bb-outcome-team">${esc(o.team)}</span><span class="bb-outcome-status">suspended</span></div>`;
       }
       const selId = tagPrefix + '|' + o.team;
       const selected = state.slip.some(s=>s.id===selId);
       return `<div class="bb-outcome ${selected?'selected':''}" data-pick="${esc(selId)}" data-team="${esc(o.team)}" data-odds="${o.odds}" data-label="${esc(o.team)} leading after Round ${round} (${scopeKey==='RODDY'?'Roddy':scopeKey.replace(' (D1)','')})">
-        <span>${esc(o.team)}</span>${futuresPriceSpan(o.odds)}</div>`;
+        <span class="bb-outcome-team">${esc(o.team)}</span>${futuresPriceSpan(o.odds)}</div>`;
     }).join('');
     return picker + futuresSortControl(scopeKey) + list;
   }
@@ -3240,11 +3240,11 @@
   function cupMarketTabs(labelsKey){
     const labels = FUTURES[labelsKey];
     const isEcl = labelsKey === 'ecl_labels';
-    return '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">' +
-      `<div class="bb-tab ${state.futureMarketTab==='fixtures'?'active':''}" data-marketkey="fixtures" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;">Fixtures</div>` +
-      (isEcl ? `<div class="bb-tab ${state.futureMarketTab==='groups'?'active':''}" data-marketkey="groups" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;">Groups</div>` : '') +
+    return '<div class="bb-futures-market-tabs bb-futures-market-tabs-cup">' +
+      `<div class="bb-tab ${state.futureMarketTab==='fixtures'?'active':''}" data-marketkey="fixtures">Fixtures</div>` +
+      (isEcl ? `<div class="bb-tab ${state.futureMarketTab==='groups'?'active':''}" data-marketkey="groups">Groups</div>` : '') +
       Object.entries(labels).map(([key,label]) =>
-        `<div class="bb-tab ${state.futureMarketTab===key?'active':''}" data-marketkey="${key}" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;">${esc(label)}</div>`
+        `<div class="bb-tab ${state.futureMarketTab===key?'active':''}" data-marketkey="${key}">${esc(label)}</div>`
       ).join('') + '</div>';
   }
 
@@ -3406,8 +3406,8 @@
     const list = sorted.map(o => {
       const selId = cupTag+'|'+marketKey+'|'+o.team;
       if(o.suspended || categoryPaused){
-        return `<div class="bb-outcome" style="opacity:0.5;cursor:default;">
-          <span>${esc(o.team)}</span><span class="bb-odds" style="color:#9a9a9a;">${categoryPaused && !o.suspended ? 'paused' : 'suspended'}</span></div>`;
+        return `<div class="bb-outcome is-suspended" aria-disabled="true">
+          <span class="bb-outcome-team">${esc(o.team)}</span><span class="bb-outcome-status">${categoryPaused && !o.suspended ? 'paused' : 'suspended'}</span></div>`;
       }
       const selected = state.slip.some(s=>s.id===selId);
       return `<div class="bb-outcome ${selected?'selected':''}" data-pick="${esc(selId)}" data-team="${esc(o.team)}" data-odds="${o.odds}" data-label="${esc(o.team)}">
@@ -3431,13 +3431,13 @@
     const list = sorted.map(o => {
       const selId = 'FUT|'+div+'|'+marketKey+'|'+o.team;
       if(o.suspended || categoryPaused){
-        return `<div class="bb-outcome" style="opacity:0.5;cursor:default;">
-          <span style="display:flex;align-items:center;gap:8px;">${teamLogo(o.team,20)}<span>${esc(o.team)}${futuresContentionBadge(div,marketKey,o.team)}</span></span>
-          <span class="bb-odds" style="color:#9a9a9a;">${categoryPaused && !o.suspended ? 'paused' : 'suspended'}</span></div>`;
+        return `<div class="bb-outcome is-suspended" aria-disabled="true">
+          <span class="bb-outcome-team">${teamLogo(o.team,20)}<span>${esc(o.team)}${futuresContentionBadge(div,marketKey,o.team)}</span></span>
+          <span class="bb-outcome-status">${categoryPaused && !o.suspended ? 'paused' : 'suspended'}</span></div>`;
       }
       const selected = state.slip.some(s=>s.id===selId);
       return `<div class="bb-outcome ${selected?'selected':''}" data-pick="${esc(selId)}" data-team="${esc(o.team)}" data-odds="${o.odds}" data-label="${esc(o.team)}">
-        <span style="display:flex;align-items:center;gap:8px;">${teamLogo(o.team,20)}<span>${esc(o.team)}${futuresContentionBadge(div,marketKey,o.team)}</span></span>
+        <span class="bb-outcome-team">${teamLogo(o.team,20)}<span>${esc(o.team)}${futuresContentionBadge(div,marketKey,o.team)}</span></span>
         ${futuresPriceSpan(o.odds)}</div>`;
     }).join('');
     const explanation = marketKey.includes('miss_top')
@@ -3695,8 +3695,8 @@
   }
   const FUTURES_SUBTABS = [...FUTURE_DIVS, 'RODDY', 'FA CUP', 'ECL'];
   function futuresSubTabBar(){
-    const renderItem = t => `<div class="bb-tab ${state.futuresSubTab===t?'active '+divColorClass(t):''}" data-futuressubtab="${esc(t)}" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;display:flex;align-items:center;gap:4px;">${subTabLogo(t)}${t==='RODDY'?'The Roddy':t.replace(' (D1)','')}</div>`;
-    return twoRowTabBar(ROSTER_RULES.competition_futures_ready ? FUTURE_DIVS : FUTURE_DIVS.filter(availableDivision), partialRelease() && !ROSTER_RULES.competition_futures_ready ? [] : ['RODDY', 'FA CUP', 'ECL'], renderItem);
+    const renderItem = t => `<div class="bb-tab ${state.futuresSubTab===t?'active '+divColorClass(t):''}" data-futuressubtab="${esc(t)}">${subTabLogo(t)}${t==='RODDY'?'The Roddy':t.replace(' (D1)','')}</div>`;
+    return '<div class="bb-futures-competition-tabs">' + twoRowTabBar(ROSTER_RULES.competition_futures_ready ? FUTURE_DIVS : FUTURE_DIVS.filter(availableDivision), partialRelease() && !ROSTER_RULES.competition_futures_ready ? [] : ['RODDY', 'FA CUP', 'ECL'], renderItem) + '</div>';
   }
 
   const fixtureMarketCache = {};
