@@ -3177,7 +3177,7 @@
       '</div>';
   }
   function roddyMarketTabs(){
-    return '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">' +
+    return '<div class="bb-futures-market-tabs">' +
       Object.entries(FUTURES.roddy_labels).map(([key,label]) =>
         `<div class="bb-tab ${state.futureMarketTab===key?'active':''}" data-marketkey="${key}">${esc(label)}</div>`
       ).join('') +
