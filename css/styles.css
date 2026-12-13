@@ -49,15 +49,36 @@
 .bb-tab{padding:8px 14px;border-radius:8px;font-size:clamp(18px, calc(18px + 0.4vw), 21px);font-weight:500;cursor:pointer;border:1px solid transparent;color:var(--bb-text-muted);}
 .bb-tab.active{background:var(--bb-accent);color:var(--bb-accent-text);border-color:var(--bb-accent);font-weight:600;}
 .bb-tab:hover:not(.active){background:var(--bb-card-bg-alt);color:var(--bb-text);}
+
+/* Futures navigation: competition tabs and market tabs share one control
+   geometry while keeping their separate colour identities and active states. */
+.bb-futures-competition-tabs .bb-tab,
+.bb-futures-market-tabs .bb-tab{
+  box-sizing:border-box;
+  padding:6px 10px;
+  font-size:clamp(17px, calc(17px + 0.4vw), 20px);
+  line-height:1.25;
+}
+.bb-futures-competition-tabs .bb-tab{display:flex;align-items:center;gap:4px;}
+.bb-futures-market-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+.bb-futures-market-tabs-cup{margin-bottom:10px;}
+
+/* One readable treatment for suspended and paused Futures selections. */
+.bb-outcome-team{display:flex;align-items:center;gap:8px;min-width:0;}
+.bb-outcome-team>span{min-width:0;overflow-wrap:anywhere;}
+.bb-outcome.is-suspended{opacity:.78;cursor:default;}
+.bb-outcome.is-suspended:hover{background:var(--bb-card-bg);}
+.bb-outcome-status{flex-shrink:0;color:var(--bb-text-muted);font-size:.9em;font-weight:600;text-align:right;}
+
 /* Division/competition-specific active-tab colouring -- overrides the generic gold
    active state so each competition reads at a glance by its own colour. Text stays
    white on all of these since they're all dark enough for contrast. */
 .bb-tab.active.div-eliza{background:var(--div-eliza);color:#fff;border-color:var(--div-eliza);}
 .bb-tab.active.div-2a{background:var(--div-2a);color:#fff;border-color:var(--div-2a);}
 .bb-tab.active.div-2b{background:var(--div-2b);color:#fff;border-color:var(--div-2b);}
-.bb-tab.active.div-3a{background:var(--div-3a);color:#fff;border-color:var(--div-3a);}
+.bb-tab.active.div-3a{background:var(--div-3a);color:#1b1b1b;border-color:var(--div-3a);}
 .bb-tab.active.div-3b{background:var(--div-3b);color:#fff;border-color:var(--div-3b);}
-.bb-tab.active.div-3c{background:var(--div-3c);color:#fff;border-color:var(--div-3c);}
+.bb-tab.active.div-3c{background:var(--div-3c);color:#1b1b1b;border-color:var(--div-3c);}
 .bb-tab.active.div-facup{background:var(--div-facup);color:#fff;border-color:var(--div-facup);}
 .bb-tab.active.div-ecl{background:var(--div-ecl);color:#fff;border-color:var(--bb-border-light);}
 .bb-tab.active.div-roddy{background:var(--div-roddy);color:#1b1b1b;border-color:var(--div-roddy);}
@@ -106,9 +127,9 @@ table.bb-table td{padding:8px;border-bottom:1px solid #333;vertical-align:top;co
 .bb-div-banner.div-eliza{background:var(--div-eliza);color:#fff;}
 .bb-div-banner.div-2a{background:var(--div-2a);color:#fff;}
 .bb-div-banner.div-2b{background:var(--div-2b);color:#fff;}
-.bb-div-banner.div-3a{background:var(--div-3a);color:#fff;}
+.bb-div-banner.div-3a{background:var(--div-3a);color:#1b1b1b;}
 .bb-div-banner.div-3b{background:var(--div-3b);color:#fff;}
-.bb-div-banner.div-3c{background:var(--div-3c);color:#fff;}
+.bb-div-banner.div-3c{background:var(--div-3c);color:#1b1b1b;}
 .bb-div-banner.div-facup{background:var(--div-facup);color:#fff;}
 .bb-div-banner.div-ecl{background:var(--div-ecl);color:#fff;border:1px solid var(--bb-border-light);}
 .bb-div-banner.div-roddy{background:var(--div-roddy);color:#1b1b1b;}
