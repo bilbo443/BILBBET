@@ -253,3 +253,84 @@ table.bb-table td{padding:8px;border-bottom:1px solid #333;vertical-align:top;co
   .bb-h2h-headings>span:first-child{text-align:right;}
   .bb-h2h-headings>span:last-child{text-align:left;}
 }
+
+
+/* Shared table/H2H fit and readability safeguards.
+   Keep the existing dark Bilbbet palette and competition accents; these rules
+   make content adapt to its component rather than spill outside it. */
+.bb-table{
+  table-layout:auto;
+  max-width:100%;
+}
+.bb-table th,.bb-table td{
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.bb-table--calendar th,.bb-table--calendar td{
+  padding:8px 10px;
+}
+.bb-table--history{
+  font-size:clamp(18px, calc(18px + 0.35vw), 21px);
+}
+.bb-table--history th{
+  font-size:clamp(15px, calc(15px + 0.25vw), 18px);
+  line-height:1.3;
+}
+.bb-table--history td{
+  line-height:1.35;
+}
+.bb-btn,.bb-tab,.bb-select{
+  box-sizing:border-box;
+  max-width:100%;
+  min-width:0;
+}
+.bb-btn{
+  white-space:normal;
+  overflow-wrap:anywhere;
+  text-align:center;
+  line-height:1.25;
+}
+.bb-tab{
+  white-space:normal;
+  overflow-wrap:anywhere;
+  line-height:1.25;
+}
+.bb-select{
+  text-overflow:ellipsis;
+}
+.bb-h2h-header,.bb-h2h-row,.bb-h2h-headings{
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+}
+.bb-h2h-team{
+  overflow-wrap:anywhere;
+  word-break:normal;
+  line-height:1.25;
+}
+.bb-h2h-headings{
+  color:#b8b8b8;
+  font-size:12px;
+  line-height:1.25;
+}
+.bb-h2h-row .bb-btn,.bb-h2h-unavailable{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+@media(max-width:600px){
+  .bb-h2h-headings{font-size:11px;}
+  .bb-h2h-row .bb-h2h-price-wide .bb-btn{
+    font-size:12px!important;
+    padding-left:2px!important;
+    padding-right:2px!important;
+  }
+}
+@media(max-width:380px){
+  .bb-h2h-header{--h2h-price:42px;--h2h-gap:3px;}
+  .bb-h2h-team{font-size:12px;}
+  .bb-h2h-row .bb-btn{font-size:12px!important;padding-left:1px!important;padding-right:1px!important;}
+  .bb-h2h-row .bb-h2h-price-wide .bb-btn{font-size:11px!important;}
+}
