@@ -2647,7 +2647,7 @@
   function renderTosModal(){
     const registerMode = state.tosMode === 'register';
     return `
-      <div id="tos-modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:110;display:flex;align-items:center;justify-content:center;padding:1rem;">
+      <div id="tos-modal-backdrop" class="bb-modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:110;display:flex;align-items:center;justify-content:center;padding:1rem;">
         <div class="bb-card" style="max-width:420px;width:100%;max-height:80vh;display:flex;flex-direction:column;">
           <h3 style="margin:0 0 10px;">Terms &amp; Conditions</h3>
           <div id="tos-scroll-content" style="overflow-y:auto;flex:1;border:1px solid #3d3d3d;border-radius:8px;padding:14px;margin-bottom:12px;font-size:clamp(19px, calc(19px + 0.4vw), 22px);line-height:1.6;">
@@ -2808,7 +2808,7 @@
       }
     }
     return `
-      <div id="form-modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:110;display:flex;align-items:center;justify-content:center;padding:1rem;">
+      <div id="form-modal-backdrop" class="bb-modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:110;display:flex;align-items:center;justify-content:center;padding:1rem;">
         <div class="bb-card" style="max-width:380px;width:100%;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
             <h3 style="margin:0;display:flex;align-items:center;gap:8px;">${teamLogo(team,22)}${esc(team)}</h3>
@@ -2821,7 +2821,7 @@
   function renderWelcomeModal(){
     const carry = (state.user && state.user.dormantCarry) || 0;
     return `
-      <div id="welcome-modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:110;display:flex;align-items:center;justify-content:center;padding:1rem;">
+      <div id="welcome-modal-backdrop" class="bb-modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:110;display:flex;align-items:center;justify-content:center;padding:1rem;">
         <div class="bb-card" style="max-width:380px;width:100%;text-align:center;">
           <h3 style="margin:4px 0 10px;">Welcome, ${esc(state.user.username)}!</h3>
           <p style="font-size:clamp(19px, calc(19px + 0.4vw), 22px);line-height:1.6;">You're approved and ready to go \u2014 ${fmt(state.user.balance)} clams${carry > 0 ? ` are already in your account, including ${fmt(carry)} carried over from last season` : ' are already in your account'}.</p>
@@ -2835,7 +2835,7 @@
     const i = Math.max(0, Math.min(state.tutorialStep, steps.length - 1));
     const step = steps[i];
     return `
-      <div id="tutorial-modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:110;display:flex;align-items:center;justify-content:center;padding:1rem;">
+      <div id="tutorial-modal-backdrop" class="bb-modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:110;display:flex;align-items:center;justify-content:center;padding:1rem;">
         <div class="bb-card" style="max-width:420px;width:100%;">
           ${state.info ? `<div style="color:#7fbf8f;font-size:clamp(18px, calc(18px + 0.4vw), 21px);margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #3d3d3d;">${esc(state.info)}</div>` : ''}
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
@@ -2859,7 +2859,7 @@
   function renderContactUsModal(){
     if(state.feedbackSubmitted){
       return `
-        <div id="contact-us-modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:110;display:flex;align-items:center;justify-content:center;padding:1rem;">
+        <div id="contact-us-modal-backdrop" class="bb-modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:110;display:flex;align-items:center;justify-content:center;padding:1rem;">
           <div class="bb-card" style="max-width:420px;width:100%;text-align:center;padding:2.5rem 1.5rem;">
             <div style="font-size:72px;line-height:1;margin-bottom:16px;">\u{1F6AE}</div>
             <p style="font-size:clamp(21px, calc(21px + 0.4vw), 24px);font-weight:600;margin:0 0 20px;">Your feedback is important to us.</p>
@@ -2869,7 +2869,7 @@
     }
     const isOther = state.feedbackCategory === 'OTHER';
     return `
-      <div id="contact-us-modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:110;display:flex;align-items:center;justify-content:center;padding:1rem;">
+      <div id="contact-us-modal-backdrop" class="bb-modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:110;display:flex;align-items:center;justify-content:center;padding:1rem;">
         <div class="bb-card" style="max-width:420px;width:100%;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
             <h3 style="margin:0;">Contact us</h3>
@@ -2888,7 +2888,7 @@
   }
   function renderReadMeModal(){
     return `
-      <div id="readme-modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:110;display:flex;align-items:center;justify-content:center;padding:1rem;">
+      <div id="readme-modal-backdrop" class="bb-modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:110;display:flex;align-items:center;justify-content:center;padding:1rem;">
         <div class="bb-card" style="max-width:420px;width:100%;max-height:80vh;display:flex;flex-direction:column;">
           <h3 style="margin:0 0 10px;">Read me</h3>
           <div style="overflow-y:auto;flex:1;border:1px solid #3d3d3d;border-radius:8px;padding:14px;margin-bottom:12px;font-size:clamp(19px, calc(19px + 0.4vw), 22px);line-height:1.6;">
@@ -2906,7 +2906,7 @@
     const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
     const androidPromptReady = !!deferredInstallPrompt;
     return `
-      <div id="install-app-modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:110;display:flex;align-items:center;justify-content:center;padding:1rem;">
+      <div id="install-app-modal-backdrop" class="bb-modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:110;display:flex;align-items:center;justify-content:center;padding:1rem;">
         <div class="bb-card" style="max-width:420px;width:100%;max-height:80vh;display:flex;flex-direction:column;">
           <h3 style="margin:0 0 10px;">Install app</h3>
           <div style="overflow-y:auto;flex:1;font-size:clamp(19px, calc(19px + 0.4vw), 22px);line-height:1.6;">
@@ -2938,7 +2938,7 @@
 
   function renderLoginModal(){
     return `
-      <div id="login-modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:100;display:flex;align-items:center;justify-content:center;padding:1rem;">
+      <div id="login-modal-backdrop" class="bb-modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:100;display:flex;align-items:center;justify-content:center;padding:1rem;">
         <div style="max-width:340px;width:100%;">
           <div style="text-align:center;margin-bottom:1rem;">
             <h2 style="margin:0;letter-spacing:0.5px;">bilbbet</h2>
