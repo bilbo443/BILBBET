@@ -334,3 +334,62 @@ table.bb-table td{padding:8px;border-bottom:1px solid #333;vertical-align:top;co
   .bb-h2h-row .bb-btn{font-size:12px!important;padding-left:1px!important;padding-right:1px!important;}
   .bb-h2h-row .bb-h2h-price-wide .bb-btn{font-size:11px!important;}
 }
+
+
+/* Shared main-navigation geometry. Desktop and mobile retain separate
+   navigation behaviour, while tab typography and competition identities stay
+   consistent across both renderings. */
+.bb-tabs-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:stretch;
+  gap:6px;
+  margin-bottom:10px;
+  min-width:0;
+}
+.bb-tabs-row .bb-tab{
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  min-width:0;
+  max-width:100%;
+  line-height:1.25;
+  overflow-wrap:anywhere;
+}
+.bb-tabs-mobile{display:none;margin-bottom:10px;min-width:0;}
+.bb-mobile-nav-toggle{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+  white-space:normal;
+  text-align:left;
+}
+.bb-mobile-nav-toggle>span:first-child{min-width:0;overflow-wrap:anywhere;}
+.bb-tabs-mobile-menu{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  margin-top:6px;
+  border:1px solid var(--bb-border);
+  border-radius:8px;
+  overflow:hidden;
+}
+.bb-tabs-mobile-menu .bb-tab{
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  gap:5px;
+  min-width:0;
+  padding:14px 16px;
+  border-radius:0;
+  line-height:1.25;
+  overflow-wrap:anywhere;
+}
+@media (max-width:768px){
+  .bb-tabs-row{display:none !important;}
+  .bb-tabs-mobile{display:block;}
+}
