@@ -9221,7 +9221,16 @@
       render();
     });
     const closeTeamDirectoryBtn = $('#close-team-directory'); if(closeTeamDirectoryBtn) closeTeamDirectoryBtn.onclick = () => { state.teamDirectoryOpen = false; state.teamDirectoryQuery = ''; render(); };
-    const teamDirectorySearch = $('#team-directory-search'); if(teamDirectorySearch) teamDirectorySearch.oninput = e => { state.teamDirectoryQuery = e.target.value; render(); };
+    const teamDirectorySearch = $('#team-directory-search'); if(teamDirectorySearch) teamDirectorySearch.oninput = e => {
+      const value = e.target.value;
+      const cursor = e.target.selectionStart;
+      state.teamDirectoryQuery = value;
+      render();
+      // render() replaces the input node; restore focus and caret so typing
+      // can continue without requiring another tap after every character.
+      const replacement = $('#team-directory-search');
+      if(replacement){ replacement.focus(); if(cursor != null) replacement.setSelectionRange(cursor, cursor); }
+    };
     const teamProfileBackBtn = $('#team-profile-back'); if(teamProfileBackBtn) teamProfileBackBtn.onclick = () => { state.viewingTeamProfile = null; state.teamDirectoryOpen = true; render(); };
     document.querySelectorAll('[data-team-profile-subtab]').forEach(el => el.onclick = () => {
       state.teamProfileSubTab = el.dataset.teamProfileSubtab;
