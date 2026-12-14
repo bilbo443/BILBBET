@@ -334,3 +334,57 @@ table.bb-table td{padding:8px;border-bottom:1px solid #333;vertical-align:top;co
   .bb-h2h-row .bb-btn{font-size:12px!important;padding-left:1px!important;padding-right:1px!important;}
   .bb-h2h-row .bb-h2h-price-wide .bb-btn{font-size:11px!important;}
 }
+
+
+/* Shared searchable-team dropdown treatment. Preserve the existing dark
+   Bilbbet surface while keeping long club names readable on narrow screens. */
+.bb-team-dropdown{
+  box-sizing:border-box;
+  color:var(--bb-text);
+  background:var(--bb-card-bg-alt);
+  border-color:var(--bb-border-light);
+  max-width:100%;
+  overscroll-behavior:contain;
+}
+.bb-team-option{
+  box-sizing:border-box;
+  min-width:0;
+  color:var(--bb-text);
+  line-height:1.3;
+  overflow-wrap:anywhere;
+  border-bottom:1px solid rgba(255,255,255,.045);
+}
+.bb-team-option:last-child{border-bottom:0;}
+.bb-team-option:hover,
+.bb-team-option:focus-visible{
+  background:#414141;
+  color:#fff;
+  outline:none;
+}
+.bb-team-dropdown:focus-within{
+  border-color:var(--bb-accent);
+}
+
+/* Shared modal overlay geometry. Individual dialogs retain their own
+   dimensions, content, and scrolling rules. */
+.bb-modal-backdrop{
+  box-sizing:border-box;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+.bb-modal-backdrop>.bb-card,
+.bb-modal-backdrop>div{
+  box-sizing:border-box;
+  min-width:0;
+}
+@media(max-width:480px){
+  .bb-modal-backdrop{
+    align-items:flex-start !important;
+    padding:12px !important;
+  }
+  .bb-modal-backdrop>.bb-card,
+  .bb-modal-backdrop>div{
+    max-width:100%;
+  }
+}
