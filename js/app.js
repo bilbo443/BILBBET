@@ -4955,7 +4955,7 @@
     // Grouped by first letter, since the team list grows with the roster
     // otherwise -- letter headers give a quick visual anchor.
     const groups = {};
-    filtered.forEach(t => {
+    all.forEach(t => {
       const letter = /[A-Z]/i.test(t[0]) ? t[0].toUpperCase() : '#';
       (groups[letter] = groups[letter] || []).push(t);
     });
@@ -4967,13 +4967,16 @@
         </div>
         <input class="bb-input" id="team-directory-search" placeholder="Search for a team\u2026" value="${esc(state.teamDirectoryQuery||'')}" style="margin-bottom:10px;">
         ${!filtered.length ? '<p style="color:var(--bb-text-muted);font-size:clamp(18px, calc(18px + 0.4vw), 21px);">No teams match that search.</p>' : ''}
-        <div style="max-height:520px;overflow-y:auto;">
+        <div id="team-directory-results" style="max-height:520px;overflow-y:auto;">
+        <p id="team-directory-no-results" style="display:${filtered.length?'none':'block'};color:var(--bb-text-muted);font-size:clamp(18px, calc(18px + 0.4vw), 21px);">No teams match that search.</p>
         ${letters.map(letter => `
-          <div style="font-size:clamp(16px, calc(16px + 0.4vw), 19px);font-weight:700;color:var(--bb-text-muted);text-transform:uppercase;letter-spacing:0.04em;padding:8px 4px 4px;">${esc(letter)}</div>
-          ${groups[letter].map(t => `<div class="bb-tab" data-view-team-profile="${esc(t)}" style="display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;cursor:pointer;">
-            ${teamLogo(t, 22)}<span style="font-size:clamp(18px, calc(18px + 0.4vw), 21px);">${esc(t)}</span>
-            <span style="margin-left:auto;font-size:clamp(16px, calc(16px + 0.4vw), 19px);color:var(--bb-text-muted);">${esc((findTeamDivision(t)||'').replace(' (D1)',''))}</span>
-          </div>`).join('')}
+          <div data-team-directory-group="${esc(letter)}" style="display:${groups[letter].some(t => !query || t.toLowerCase().includes(query))?'block':'none'};">
+            <div style="font-size:clamp(16px, calc(16px + 0.4vw), 19px);font-weight:700;color:var(--bb-text-muted);text-transform:uppercase;letter-spacing:0.04em;padding:8px 4px 4px;">${esc(letter)}</div>
+            ${groups[letter].map(t => `<div class="bb-tab" data-team-directory-item="${esc(t)}" data-view-team-profile="${esc(t)}" style="display:${!query || t.toLowerCase().includes(query)?'flex':'none'};align-items:center;gap:8px;padding:8px 10px;border-radius:8px;cursor:pointer;">
+              ${teamLogo(t, 22)}<span style="font-size:clamp(18px, calc(18px + 0.4vw), 21px);">${esc(t)}</span>
+              <span style="margin-left:auto;font-size:clamp(16px, calc(16px + 0.4vw), 19px);color:var(--bb-text-muted);">${esc((findTeamDivision(t)||'').replace(' (D1)',''))}</span>
+            </div>`).join('')}
+          </div>
         `).join('')}
         </div>
       </div>`;
@@ -9221,7 +9224,23 @@
       render();
     });
     const closeTeamDirectoryBtn = $('#close-team-directory'); if(closeTeamDirectoryBtn) closeTeamDirectoryBtn.onclick = () => { state.teamDirectoryOpen = false; state.teamDirectoryQuery = ''; render(); };
-    const teamDirectorySearch = $('#team-directory-search'); if(teamDirectorySearch) teamDirectorySearch.oninput = e => { state.teamDirectoryQuery = e.target.value; render(); };
+    const teamDirectorySearch = $('#team-directory-search');
+    if(teamDirectorySearch) teamDirectorySearch.oninput = e => {
+      const query = e.target.value.trim().toLowerCase();
+      state.teamDirectoryQuery = e.target.value;
+      let visibleCount = 0;
+      document.querySelectorAll('[data-team-directory-group]').forEach(group => {
+        let groupVisible = false;
+        group.querySelectorAll('[data-team-directory-item]').forEach(item => {
+          const visible = item.dataset.teamDirectoryItem.toLowerCase().includes(query);
+          item.style.display = visible ? 'flex' : 'none';
+          if(visible){ groupVisible = true; visibleCount++; }
+        });
+        group.style.display = groupVisible ? '' : 'none';
+      });
+      const empty = $('#team-directory-no-results');
+      if(empty) empty.style.display = visibleCount ? 'none' : 'block';
+    };
     const teamProfileBackBtn = $('#team-profile-back'); if(teamProfileBackBtn) teamProfileBackBtn.onclick = () => { state.viewingTeamProfile = null; state.teamDirectoryOpen = true; render(); };
     document.querySelectorAll('[data-team-profile-subtab]').forEach(el => el.onclick = () => {
       state.teamProfileSubTab = el.dataset.teamProfileSubtab;
