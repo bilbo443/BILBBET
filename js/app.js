@@ -3053,18 +3053,18 @@
       return { t, label, adminFlag, tipFlag };
     });
 
-    const desktopRow = '<div class="bb-tabs-row" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">' +
-      items.map(i => `<div class="bb-tab ${state.activeTab===i.t?'active':''}" data-tab="${esc(i.t)}" style="display:flex;align-items:center;gap:5px;">${i.label}${i.adminFlag}${i.tipFlag}</div>`).join('') +
+    const desktopRow = '<div class="bb-tabs-row">' +
+      items.map(i => `<div class="bb-tab ${state.activeTab===i.t?'active':''} ${divColorClass(i.t)}" data-tab="${esc(i.t)}">${i.label}${i.adminFlag}${i.tipFlag}</div>`).join('') +
       '</div>';
 
     const active = items.find(i => i.t === state.activeTab);
-    const mobileNav = `<div class="bb-tabs-mobile" style="margin-bottom:10px;">
-        <button id="mobile-nav-toggle" class="bb-btn ghost" style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+    const mobileNav = `<div class="bb-tabs-mobile">
+        <button id="mobile-nav-toggle" class="bb-btn ghost bb-mobile-nav-toggle">
           <span>&#9776;&nbsp; ${active?active.label:''}${active?active.adminFlag:''}${active?active.tipFlag:''}</span>
           <span>${state.mobileNavOpen ? '\u25B2' : '\u25BC'}</span>
         </button>
-        ${state.mobileNavOpen ? `<div style="display:flex;flex-direction:column;gap:4px;margin-top:6px;border:1px solid var(--bb-border);border-radius:8px;overflow:hidden;">
-          ${items.map(i => `<div class="bb-tab ${state.activeTab===i.t?'active':''}" data-tab="${esc(i.t)}" style="border-radius:0;padding:14px 16px;display:flex;align-items:center;gap:5px;">${i.label}${i.adminFlag}${i.tipFlag}</div>`).join('')}
+        ${state.mobileNavOpen ? `<div class="bb-tabs-mobile-menu">
+          ${items.map(i => `<div class="bb-tab ${state.activeTab===i.t?'active':''} ${divColorClass(i.t)}" data-tab="${esc(i.t)}">${i.label}${i.adminFlag}${i.tipFlag}</div>`).join('')}
         </div>` : ''}
       </div>`;
 
