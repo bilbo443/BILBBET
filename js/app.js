@@ -2837,7 +2837,7 @@
     return `
       <div id="tutorial-modal-backdrop" class="bb-modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:110;display:flex;align-items:center;justify-content:center;padding:1rem;">
         <div class="bb-card" style="max-width:420px;width:100%;">
-          ${state.info ? `<div style="color:#7fbf8f;font-size:clamp(18px, calc(18px + 0.4vw), 21px);margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #3d3d3d;">${esc(state.info)}</div>` : ''}
+          ${state.info ? `<div class="bb-feedback bb-feedback--success" role="status" aria-live="polite">${esc(state.info)}</div>` : ''}
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
             <span style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#9a9a9a;">Step ${i+1} of ${steps.length}</span>
             <span style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#9a9a9a;cursor:pointer;padding:10px;margin:-10px;display:inline-block;" id="close-tutorial-modal-x">&times;</span>
@@ -2862,7 +2862,7 @@
         <div id="contact-us-modal-backdrop" class="bb-modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:110;display:flex;align-items:center;justify-content:center;padding:1rem;">
           <div class="bb-card" style="max-width:420px;width:100%;text-align:center;padding:2.5rem 1.5rem;">
             <div style="font-size:72px;line-height:1;margin-bottom:16px;">\u{1F6AE}</div>
-            <p style="font-size:clamp(21px, calc(21px + 0.4vw), 24px);font-weight:600;margin:0 0 20px;">Your feedback is important to us.</p>
+            <p class="bb-feedback bb-feedback--success" role="status" aria-live="polite" style="font-size:clamp(21px, calc(21px + 0.4vw), 24px);font-weight:600;margin:0 0 20px;">Your feedback is important to us.</p>
             <button class="bb-btn" id="close-contact-us-modal">Close</button>
           </div>
         </div>`;
@@ -2968,8 +2968,8 @@
                 <input type="checkbox" id="tip-reminder-optin-checkbox" ${state.tipReminderOptIn?'checked':''} style="margin-top:2px;"/>
                 <span>Flag it for me on the Tipping tab if I haven't submitted my tips for the week. <span style="color:#9a9a9a;">(On by default \u2014 turn off anytime from My Bets.)</span></span>
               </label>` : ''}
-            ${state.error ? `<div style="color:#c0604f;font-size:clamp(18px, calc(18px + 0.4vw), 21px);">${esc(state.error)}</div>` : ''}
-            ${state.info ? `<div style="color:#7fbf8f;font-size:clamp(18px, calc(18px + 0.4vw), 21px);">${esc(state.info)}</div>` : ''}
+            ${state.error ? `<div class="bb-feedback bb-feedback--error" role="alert">${esc(state.error)}</div>` : ''}
+            ${state.info ? `<div class="bb-feedback bb-feedback--success" role="status" aria-live="polite">${esc(state.info)}</div>` : ''}
             ${state.registeringMode ? `
               <button type="button" class="bb-btn" id="confirm-register-submit" ${state.tosAgreed?'':'disabled'}>Confirm &amp; register</button>
               <button type="button" class="bb-btn ghost" id="back-from-register">Back</button>
