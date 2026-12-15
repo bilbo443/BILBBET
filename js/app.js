@@ -4406,10 +4406,10 @@
     if(state.tippingLeaderboard === null){
       const section = LEADERBOARD_SECTIONS.find(s => s.key === state.tippingLeaderboardSection) || LEADERBOARD_SECTIONS[LEADERBOARD_SECTIONS.length-1];
       computeTippingLeaderboard(section.divs || 'ALL', state.tippingLeaderboardMode, viewRound); // async -- fires off the computation, current render shows a loading state
-      return kindBar + rewardNote + sectionTabs + controls + '<p style="color:var(--bb-text-muted);">Crunching the leaderboard&hellip;</p>';
+      return kindBar + rewardNote + sectionTabs + controls + '<p class="bb-loading-state">Crunching the leaderboard&hellip;</p>';
     }
     if(!state.tippingLeaderboard.length){
-      return kindBar + rewardNote + sectionTabs + controls + '<p style="color:var(--bb-text-muted);">No tips resolved yet for this view.</p>';
+      return kindBar + rewardNote + sectionTabs + controls + '<p class="bb-empty-state">No tips resolved yet for this view.</p>';
     }
 
     // "Your standing" -- the table below can be sorted by any one column at
