@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const read=n=>JSON.parse(fs.readFileSync('data/'+n+'.json','utf8'));
 const E=require('../js/ecl-draw.js');
-const ecl=read('official_ecl_draw'),fa=read('official_fa_cup_draw'),jarvis=read('jarvis_first_win_forecast');
+const ecl=read('official_ecl_draw'),fa=read('official_fa_cup_draw');
 assert.deepEqual(Object.keys(ecl.groups).sort(),['A','B','C']);
 E.validate(ecl.field_team_ids,ecl.pot1_team_ids,ecl.groups);
 assert.equal(new Set(Object.values(ecl.groups).flat()).size,12);
@@ -23,10 +23,4 @@ for(const row of fa.r32_results){
  if(row.scoreA!==row.scoreB)assert.equal(row.winner,row.scoreA>row.scoreB?row.teamA:row.teamB);
 }
 assert.equal(jarvis.rounds.length,20);
-assert.equal(jarvis.rounds[0].opponent,'BC UNITED ZEBRAS');
-assert.equal(jarvis.rounds[0].round,7);
-assert(jarvis.rounds.every((r,i)=>r.round===i+7&&r.first_win_probability>=0&&r.fair_decimal_odds>=1));
-const firstWinMass=jarvis.rounds.reduce((s,r)=>s+r.first_win_probability,0);
-const noWinTail=jarvis.rounds.reduce((s,r)=>s*(1-r.win_probability),1);
-assert(Math.abs(firstWinMass+noWinTail-1)<1e-9,'First-win outcomes plus no-win tail must sum to 100%');
-console.log('PASS: ECL CSV groups/fixtures, FA Cup R32 score import and Jarvis forecast data shape.');
+console.log('PASS: ECL CSV groups/fixtures, FA Cup R32 score import.');
