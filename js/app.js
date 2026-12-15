@@ -4740,7 +4740,7 @@
     const rows=filteredPublicBets(),size=25,pages=Math.max(1,Math.ceil(rows.length/size)),page=Math.min(Math.max(1,state.publicBetsPage),pages);
     html+=`<p style="color:var(--bb-text-muted);">${rows.length} matching bet${rows.length===1?'':'s'} · Updated ${esc(fmtDate(state.publicBetsUpdated))}</p>`;
     if(state.publicBetsSkipped)html+=`<p role="status">${state.publicBetsSkipped} unavailable or incomplete record(s) could not be displayed.</p>`;
-    if(!rows.length)return html+'<p>No bets match these filters.</p>';
+    if(!rows.length)return html+'<p class="bb-empty-state">No bets match these filters.</p>';
     html+=rows.slice((page-1)*size,page*size).map(b=>{
       const settled=['WON','LOST','VOID','CASHED_OUT'].includes(b.status);
       return `<article class="bb-card" style="margin-bottom:12px;overflow-wrap:anywhere;">
@@ -4791,7 +4791,7 @@
       </div>` : '';
     if(state.myBets === null) return prefsCard + txCard + careerBox + legacyBox + '<p style="color:#9a9a9a;">Loading&hellip;</p>';
     const bets = state.myBets;
-    if(!bets.length) return prefsCard + txCard + careerBox + legacyBox + '<p style="color:#9a9a9a;">No bets placed yet &mdash; head to any market tab and tap an outcome to get started.</p>';
+    if(!bets.length) return prefsCard + txCard + careerBox + legacyBox + '<p class="bb-empty-state">No bets placed yet &mdash; head to any market tab and tap an outcome to get started.</p>';
     const pending = bets.filter(b=>(b.status||'PENDING')==='PENDING').length;
     const won = bets.filter(b=>b.status==='WON').length;
     const lost = bets.filter(b=>b.status==='LOST').length;
@@ -5060,7 +5060,7 @@
   function renderTeamProfileResults(teamName, div){
     const lastPlayed = state.currentRound - 1;
     if(lastPlayed < 1){
-      return `<div class="bb-card"><p style="color:var(--bb-text-muted);margin:0;">No results yet this season.</p></div>`;
+      return `<div class="bb-card"><p class="bb-empty-state">No results yet this season.</p></div>`;
     }
     const schedule = H2H_SCHEDULE[div] || [];
     const rows = [];
@@ -5076,7 +5076,7 @@
       rows.push({ round: r, opponent, yourScore, oppScore, outcome });
     }
     if(!rows.length){
-      return `<div class="bb-card"><p style="color:var(--bb-text-muted);margin:0;">No results in yet.</p></div>`;
+      return `<div class="bb-card"><p class="bb-empty-state">No results in yet.</p></div>`;
     }
     const outcomeColor = o => o === 'W' ? 'var(--bb-ok)' : (o === 'L' ? 'var(--bb-danger)' : 'var(--bb-text-muted)');
     return `<div class="bb-card" style="padding:0;overflow-x:auto;">
@@ -5546,7 +5546,7 @@
 
   function renderSortableLeaderboardTable(rows, sortByKey, sortDir, currentUsername, title, subtitle, showUpcomingCheck){
     if(!rows.length){
-      return `<div class="bb-card"><p style="color:var(--bb-text-muted);margin:0;">Nothing to show yet.</p></div>`;
+      return `<div class="bb-card"><p class="bb-empty-state">Nothing to show yet.</p></div>`;
     }
     const col = LEADERBOARD_SORT_COLS.find(c => c.key === sortByKey) || LEADERBOARD_SORT_COLS[0];
     const sorted = rows.slice().sort((a,b) => {
@@ -5603,7 +5603,7 @@
     if(state.statsData === null) return '<p style="color:#9a9a9a;">Loading&hellip;</p>';
     const s = state.statsData;
     function leaderboard(title, rows, valueFmt){
-      if(!rows.length) return `<h4 style="color:#9a9a9a;">${title}</h4><p style="color:#9a9a9a;font-size:clamp(18px, calc(18px + 0.4vw), 21px);">Nothing to show yet.</p>`;
+      if(!rows.length) return `<h4 style="color:#9a9a9a;">${title}</h4><p class="bb-empty-state">Nothing to show yet.</p>`;
       return `<h4 style="color:#9a9a9a;margin-bottom:6px;">${title}</h4>
         <div class="bb-card" style="padding:0;overflow:hidden;margin-bottom:1.25rem;">
           ${rows.map((r,i) => `<div style="display:flex;justify-content:space-between;padding:8px 14px;${i<rows.length-1?'border-bottom:1px solid #3d3d3d;':''}">
@@ -6123,7 +6123,7 @@
         return `<h3 style="margin-top:0;">Feedback</h3><p style="color:#9a9a9a;">Loading&hellip;</p>`;
       }
       if(!state.feedback.length){
-        return `<h3 style="margin-top:0;">Feedback</h3><p style="color:#9a9a9a;">No complaints filed yet. Give it time.</p>`;
+        return `<h3 style="margin-top:0;">Feedback</h3><p class="bb-empty-state">No complaints filed yet. Give it time.</p>`;
       }
       return `<h3 style="margin-top:0;">Feedback</h3>
         <div class="bb-card">
