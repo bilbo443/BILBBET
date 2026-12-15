@@ -80,6 +80,35 @@
 @media(prefers-reduced-motion:no-preference){
   .bb-input,.bb-select,textarea{transition:border-color .12s ease,box-shadow .12s ease;}
 }
+/* Shared validation and feedback messages. Keep status text readable on
+   Bilbbet's dark surfaces and allow long server messages to wrap on phones. */
+.bb-feedback{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  padding:10px 12px;
+  border:1px solid transparent;
+  border-radius:8px;
+  font-size:clamp(17px, calc(17px + 0.4vw), 20px);
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+.bb-feedback--error{
+  color:#f0b5a8;
+  background:var(--bb-danger-bg);
+  border-color:#875347;
+}
+.bb-feedback--success{
+  color:#b6e0c0;
+  background:var(--bb-ok-bg);
+  border-color:#42634b;
+}
+.bb-feedback--info{
+  color:#c4d8ef;
+  background:#252f3a;
+  border-color:#40536a;
+}
 .bb-card{background:var(--bb-card-bg);border:1px solid var(--bb-border);border-radius:12px;padding:16px 18px;}
 .bb-tab{padding:8px 14px;border-radius:8px;font-size:clamp(18px, calc(18px + 0.4vw), 21px);font-weight:500;cursor:pointer;border:1px solid transparent;color:var(--bb-text-muted);}
 .bb-tab.active{background:var(--bb-accent);color:var(--bb-accent-text);border-color:var(--bb-accent);font-weight:600;}
