@@ -12077,128 +12077,128 @@
     "8": [
       {
         "team": "STAIRWAY TO EVANS",
-        "probability_pct": 23.65,
-        "odds": 4.03,
+        "probability_pct": 22.625,
+        "odds": 4.21,
         "suspended": false
       },
       {
         "team": "THE GARUCCI-SHOW",
-        "probability_pct": 22.591666666666665,
-        "odds": 4.22,
+        "probability_pct": 21.725,
+        "odds": 4.38,
         "suspended": false
       },
       {
         "team": "VICTORYRULES",
-        "probability_pct": 12.65,
-        "odds": 7.53,
+        "probability_pct": 12.275,
+        "odds": 7.76,
         "suspended": false
       },
       {
         "team": "THE DRONE POLICE",
-        "probability_pct": 7.191666666666666,
-        "odds": 13.24,
+        "probability_pct": 6.975,
+        "odds": 13.65,
         "suspended": false
       },
       {
         "team": "HARVEY FREKES",
-        "probability_pct": 6.05,
-        "odds": 15.74,
+        "probability_pct": 5.875,
+        "odds": 16.21,
         "suspended": false
       },
       {
         "team": "SILVERMAN'S XI",
-        "probability_pct": 5.383333333333334,
-        "odds": 17.69,
+        "probability_pct": 5.241666666666666,
+        "odds": 18.17,
         "suspended": false
       },
       {
         "team": "SPOONERS FC",
-        "probability_pct": 3.8916666666666666,
-        "odds": 24.47,
+        "probability_pct": 3.725,
+        "odds": 25.57,
         "suspended": false
       },
       {
         "team": "MANCHESTHAIR UTD",
-        "probability_pct": 3.65,
-        "odds": 26.09,
+        "probability_pct": 3.575,
+        "odds": 26.64,
         "suspended": false
       },
       {
         "team": "SAUCE FC",
-        "probability_pct": 3.6166666666666667,
-        "odds": 26.33,
+        "probability_pct": 3.3916666666666666,
+        "odds": 28.08,
         "suspended": false
       },
       {
-        "team": "KALLO FC",
+        "team": "THE BEAU-CHAMPS",
         "probability_pct": 3.05,
         "odds": 31.23,
         "suspended": false
       },
       {
+        "team": "KALLO FC",
+        "probability_pct": 2.9583333333333335,
+        "odds": 32.19,
+        "suspended": false
+      },
+      {
         "team": "BC UNITED ZEBRAS",
-        "probability_pct": 1.825,
-        "odds": 52.19,
+        "probability_pct": 1.7166666666666666,
+        "odds": 55.48,
         "suspended": false
       },
       {
         "team": "CONCEICAO",
-        "probability_pct": 1.725,
-        "odds": 55.21,
-        "suspended": false
-      },
-      {
-        "team": "NANISTATE",
-        "probability_pct": 1.2083333333333333,
-        "odds": 78.82,
-        "suspended": false
-      },
-      {
-        "team": "JARVIS ZEBRAS",
-        "probability_pct": 1.075,
-        "odds": 88.59,
-        "suspended": false
-      },
-      {
-        "team": "THE WAINE TRAIN",
-        "probability_pct": 0.5083333333333333,
-        "odds": 187.35,
-        "suspended": false
-      },
-      {
-        "team": "FROGBERT FOOTBALL",
-        "probability_pct": 0.45,
-        "odds": 211.64,
-        "suspended": false
-      },
-      {
-        "team": "JUAN EL MAGICO FC",
-        "probability_pct": 0.4166666666666667,
-        "odds": 228.57,
-        "suspended": false
-      },
-      {
-        "team": "THE BEAU-CHAMPS",
-        "probability_pct": 0.375,
-        "odds": 253.97,
-        "suspended": false
-      },
-      {
-        "team": "ALASKAN BULL WORMS",
-        "probability_pct": 0.25,
-        "odds": 380.95,
-        "suspended": false
-      },
-      {
-        "team": "TOP KUOLITY",
-        "probability_pct": 0.23333333333333334,
-        "odds": 408.16,
+        "probability_pct": 1.6166666666666667,
+        "odds": 58.91,
         "suspended": false
       },
       {
         "team": "RUBY FC",
-        "probability_pct": 0.19166666666666668,
-        "odds": 496.89,
+        "probability_pct": 1.375,
+        "odds": 69.26,
+        "suspended": false
+      },
+      {
+        "team": "NANISTATE",
+        "probability_pct": 1.175,
+        "odds": 81.05,
+        "suspended": false
+      },
+      {
+        "team": "JARVIS ZEBRAS",
+        "probability_pct": 1.025,
+        "odds": 92.92,
+        "suspended": false
+      },
+      {
+        "team": "THE WAINE TRAIN",
+        "probability_pct": 0.475,
+        "odds": 200.5,
+        "suspended": false
+      },
+      {
+        "team": "FROGBERT FOOTBALL",
+        "probability_pct": 0.4083333333333333,
+        "odds": 233.24,
+        "suspended": false
+      },
+      {
+        "team": "JUAN EL MAGICO FC",
+        "probability_pct": 0.35833333333333334,
+        "odds": 265.78,
+        "suspended": false
+      },
+      {
+        "team": "ALASKAN BULL WORMS",
+        "probability_pct": 0.225,
+        "odds": 423.28,
+        "suspended": false
+      },
+      {
+        "team": "TOP KUOLITY",
+        "probability_pct": 0.2,
+        "odds": 476.19,
         "suspended": false
       },
       {
@@ -12239,7 +12239,7 @@
       },
       {
         "team": "ALBANIAN BOARS",
-        "probability_pct": 0.008333333333333333,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
@@ -12475,116 +12475,122 @@
     "9": [
       {
         "team": "STAIRWAY TO EVANS",
-        "probability_pct": 22.575,
-        "odds": 4.22,
+        "probability_pct": 22.025,
+        "odds": 4.32,
         "suspended": false
       },
       {
         "team": "THE GARUCCI-SHOW",
-        "probability_pct": 14.5,
-        "odds": 6.57,
+        "probability_pct": 14.191666666666666,
+        "odds": 6.71,
         "suspended": false
       },
       {
         "team": "VICTORYRULES",
-        "probability_pct": 12.725,
-        "odds": 7.48,
+        "probability_pct": 12.425,
+        "odds": 7.67,
         "suspended": false
       },
       {
         "team": "HARVEY FREKES",
-        "probability_pct": 8.216666666666667,
-        "odds": 11.59,
+        "probability_pct": 7.933333333333334,
+        "odds": 12.0,
         "suspended": false
       },
       {
         "team": "SILVERMAN'S XI",
-        "probability_pct": 6.566666666666666,
-        "odds": 14.5,
+        "probability_pct": 6.391666666666667,
+        "odds": 14.9,
         "suspended": false
       },
       {
         "team": "THE DRONE POLICE",
-        "probability_pct": 5.7,
-        "odds": 16.71,
+        "probability_pct": 5.491666666666666,
+        "odds": 17.34,
         "suspended": false
       },
       {
         "team": "SAUCE FC",
-        "probability_pct": 4.675,
-        "odds": 20.37,
+        "probability_pct": 4.558333333333334,
+        "odds": 20.89,
         "suspended": false
       },
       {
         "team": "SPOONERS FC",
-        "probability_pct": 4.625,
-        "odds": 20.59,
+        "probability_pct": 4.466666666666667,
+        "odds": 21.32,
         "suspended": false
       },
       {
         "team": "KALLO FC",
-        "probability_pct": 4.241666666666666,
-        "odds": 22.45,
+        "probability_pct": 4.125,
+        "odds": 23.09,
         "suspended": false
       },
       {
         "team": "BC UNITED ZEBRAS",
-        "probability_pct": 3.2916666666666665,
-        "odds": 28.93,
+        "probability_pct": 3.225,
+        "odds": 29.53,
         "suspended": false
       },
       {
         "team": "MANCHESTHAIR UTD",
-        "probability_pct": 2.7583333333333333,
-        "odds": 34.53,
-        "suspended": false
-      },
-      {
-        "team": "NANISTATE",
-        "probability_pct": 2.033333333333333,
-        "odds": 46.84,
-        "suspended": false
-      },
-      {
-        "team": "JARVIS ZEBRAS",
-        "probability_pct": 1.7166666666666666,
-        "odds": 55.48,
-        "suspended": false
-      },
-      {
-        "team": "CONCEICAO",
-        "probability_pct": 1.4333333333333333,
-        "odds": 66.45,
-        "suspended": false
-      },
-      {
-        "team": "THE WAINE TRAIN",
-        "probability_pct": 0.9916666666666667,
-        "odds": 96.04,
-        "suspended": false
-      },
-      {
-        "team": "ALASKAN BULL WORMS",
-        "probability_pct": 0.75,
-        "odds": 126.98,
+        "probability_pct": 2.675,
+        "odds": 35.6,
         "suspended": false
       },
       {
         "team": "THE BEAU-CHAMPS",
-        "probability_pct": 0.6416666666666667,
-        "odds": 148.42,
+        "probability_pct": 2.3916666666666666,
+        "odds": 39.82,
+        "suspended": false
+      },
+      {
+        "team": "NANISTATE",
+        "probability_pct": 1.9666666666666666,
+        "odds": 48.43,
+        "suspended": false
+      },
+      {
+        "team": "JARVIS ZEBRAS",
+        "probability_pct": 1.6166666666666667,
+        "odds": 58.91,
+        "suspended": false
+      },
+      {
+        "team": "CONCEICAO",
+        "probability_pct": 1.3833333333333333,
+        "odds": 68.85,
+        "suspended": false
+      },
+      {
+        "team": "RUBY FC",
+        "probability_pct": 1.3083333333333333,
+        "odds": 72.79,
+        "suspended": false
+      },
+      {
+        "team": "THE WAINE TRAIN",
+        "probability_pct": 0.975,
+        "odds": 97.68,
+        "suspended": false
+      },
+      {
+        "team": "ALASKAN BULL WORMS",
+        "probability_pct": 0.6833333333333333,
+        "odds": 139.37,
         "suspended": false
       },
       {
         "team": "JUAN EL MAGICO FC",
-        "probability_pct": 0.5833333333333334,
-        "odds": 163.27,
+        "probability_pct": 0.5666666666666667,
+        "odds": 168.07,
         "suspended": false
       },
       {
         "team": "GIVE US WANG",
-        "probability_pct": 0.48333333333333334,
-        "odds": 197.04,
+        "probability_pct": 0.44166666666666665,
+        "odds": 215.63,
         "suspended": false
       },
       {
@@ -12595,20 +12601,14 @@
       },
       {
         "team": "TOP KUOLITY",
-        "probability_pct": 0.4083333333333333,
-        "odds": 233.24,
-        "suspended": false
-      },
-      {
-        "team": "RUBY FC",
-        "probability_pct": 0.26666666666666666,
-        "odds": 357.14,
+        "probability_pct": 0.375,
+        "odds": 253.97,
         "suspended": false
       },
       {
         "team": "ALBANIAN BOARS",
-        "probability_pct": 0.2,
-        "odds": 476.19,
+        "probability_pct": 0.19166666666666668,
+        "odds": 496.89,
         "suspended": false
       },
       {
@@ -12835,7 +12835,7 @@
       },
       {
         "team": "SILVO'S SQUAD",
-        "probability_pct": 0.058333333333333334,
+        "probability_pct": 0.041666666666666664,
         "odds": 1001,
         "suspended": false
       },
@@ -12853,7 +12853,7 @@
       },
       {
         "team": "DRUMMOYNE TERRIERS",
-        "probability_pct": 0.008333333333333333,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
@@ -12873,134 +12873,134 @@
     "10": [
       {
         "team": "STAIRWAY TO EVANS",
-        "probability_pct": 21.891666666666666,
-        "odds": 4.35,
+        "probability_pct": 21.6,
+        "odds": 4.41,
         "suspended": false
       },
       {
         "team": "VICTORYRULES",
-        "probability_pct": 11.816666666666666,
-        "odds": 8.06,
+        "probability_pct": 11.675,
+        "odds": 8.16,
         "suspended": false
       },
       {
         "team": "THE GARUCCI-SHOW",
-        "probability_pct": 11.108333333333333,
-        "odds": 8.57,
+        "probability_pct": 10.9,
+        "odds": 8.74,
         "suspended": false
       },
       {
         "team": "HARVEY FREKES",
-        "probability_pct": 8.616666666666667,
-        "odds": 11.05,
+        "probability_pct": 8.366666666666667,
+        "odds": 11.38,
         "suspended": false
       },
       {
         "team": "SILVERMAN'S XI",
-        "probability_pct": 7.683333333333334,
-        "odds": 12.4,
+        "probability_pct": 7.566666666666666,
+        "odds": 12.59,
         "suspended": false
       },
       {
         "team": "THE DRONE POLICE",
-        "probability_pct": 5.466666666666667,
-        "odds": 17.42,
+        "probability_pct": 5.308333333333334,
+        "odds": 17.94,
         "suspended": false
       },
       {
         "team": "SAUCE FC",
-        "probability_pct": 5.258333333333334,
-        "odds": 18.11,
+        "probability_pct": 5.125,
+        "odds": 18.58,
         "suspended": false
       },
       {
         "team": "KALLO FC",
-        "probability_pct": 5.041666666666667,
-        "odds": 18.89,
+        "probability_pct": 4.966666666666667,
+        "odds": 19.18,
         "suspended": false
       },
       {
         "team": "SPOONERS FC",
-        "probability_pct": 4.725,
-        "odds": 20.16,
+        "probability_pct": 4.641666666666667,
+        "odds": 20.52,
         "suspended": false
       },
       {
         "team": "BC UNITED ZEBRAS",
-        "probability_pct": 4.166666666666667,
-        "odds": 22.86,
+        "probability_pct": 4.1,
+        "odds": 23.23,
         "suspended": false
       },
       {
         "team": "JARVIS ZEBRAS",
-        "probability_pct": 2.216666666666667,
-        "odds": 42.96,
+        "probability_pct": 2.175,
+        "odds": 43.79,
         "suspended": false
       },
       {
         "team": "MANCHESTHAIR UTD",
-        "probability_pct": 2.15,
-        "odds": 44.3,
+        "probability_pct": 2.1166666666666667,
+        "odds": 44.99,
         "suspended": false
       },
       {
         "team": "NANISTATE",
-        "probability_pct": 2.0416666666666665,
-        "odds": 46.65,
-        "suspended": false
-      },
-      {
-        "team": "THE WAINE TRAIN",
-        "probability_pct": 1.3083333333333333,
-        "odds": 72.79,
-        "suspended": false
-      },
-      {
-        "team": "CONCEICAO",
-        "probability_pct": 1.2583333333333333,
-        "odds": 75.69,
-        "suspended": false
-      },
-      {
-        "team": "ALASKAN BULL WORMS",
-        "probability_pct": 1.05,
-        "odds": 90.7,
-        "suspended": false
-      },
-      {
-        "team": "GIVE US WANG",
-        "probability_pct": 0.825,
-        "odds": 115.44,
-        "suspended": false
-      },
-      {
-        "team": "JUAN EL MAGICO FC",
-        "probability_pct": 0.8166666666666667,
-        "odds": 116.62,
+        "probability_pct": 1.9833333333333334,
+        "odds": 48.02,
         "suspended": false
       },
       {
         "team": "THE BEAU-CHAMPS",
-        "probability_pct": 0.6416666666666667,
-        "odds": 148.42,
+        "probability_pct": 1.775,
+        "odds": 53.66,
         "suspended": false
       },
       {
-        "team": "FROGBERT FOOTBALL",
-        "probability_pct": 0.6,
-        "odds": 158.73,
+        "team": "THE WAINE TRAIN",
+        "probability_pct": 1.2833333333333334,
+        "odds": 74.21,
         "suspended": false
       },
       {
-        "team": "TOP KUOLITY",
-        "probability_pct": 0.4166666666666667,
-        "odds": 228.57,
+        "team": "CONCEICAO",
+        "probability_pct": 1.2333333333333334,
+        "odds": 77.22,
         "suspended": false
       },
       {
         "team": "RUBY FC",
-        "probability_pct": 0.325,
-        "odds": 293.04,
+        "probability_pct": 1.0916666666666666,
+        "odds": 87.24,
+        "suspended": false
+      },
+      {
+        "team": "ALASKAN BULL WORMS",
+        "probability_pct": 0.9916666666666667,
+        "odds": 96.04,
+        "suspended": false
+      },
+      {
+        "team": "JUAN EL MAGICO FC",
+        "probability_pct": 0.775,
+        "odds": 122.89,
+        "suspended": false
+      },
+      {
+        "team": "GIVE US WANG",
+        "probability_pct": 0.7666666666666667,
+        "odds": 124.22,
+        "suspended": false
+      },
+      {
+        "team": "FROGBERT FOOTBALL",
+        "probability_pct": 0.5833333333333334,
+        "odds": 163.27,
+        "suspended": false
+      },
+      {
+        "team": "TOP KUOLITY",
+        "probability_pct": 0.4083333333333333,
+        "odds": 233.24,
         "suspended": false
       },
       {
@@ -13011,8 +13011,8 @@
       },
       {
         "team": "LALAS LEVEN",
-        "probability_pct": 0.11666666666666667,
-        "odds": 816.33,
+        "probability_pct": 0.10833333333333334,
+        "odds": 879.12,
         "suspended": false
       },
       {
@@ -13271,140 +13271,140 @@
     "11": [
       {
         "team": "STAIRWAY TO EVANS",
-        "probability_pct": 22.45,
-        "odds": 4.24,
+        "probability_pct": 22.183333333333334,
+        "odds": 4.29,
         "suspended": false
       },
       {
         "team": "VICTORYRULES",
-        "probability_pct": 11.391666666666667,
-        "odds": 8.36,
+        "probability_pct": 11.275,
+        "odds": 8.45,
         "suspended": false
       },
       {
         "team": "HARVEY FREKES",
-        "probability_pct": 8.983333333333333,
-        "odds": 10.6,
+        "probability_pct": 8.841666666666667,
+        "odds": 10.77,
         "suspended": false
       },
       {
         "team": "SILVERMAN'S XI",
-        "probability_pct": 8.433333333333334,
-        "odds": 11.29,
+        "probability_pct": 8.325,
+        "odds": 11.44,
         "suspended": false
       },
       {
         "team": "THE GARUCCI-SHOW",
-        "probability_pct": 8.3,
-        "odds": 11.47,
+        "probability_pct": 8.216666666666667,
+        "odds": 11.59,
         "suspended": false
       },
       {
         "team": "SAUCE FC",
-        "probability_pct": 5.716666666666667,
-        "odds": 16.66,
+        "probability_pct": 5.666666666666667,
+        "odds": 16.81,
         "suspended": false
       },
       {
         "team": "KALLO FC",
-        "probability_pct": 5.6,
-        "odds": 17.01,
+        "probability_pct": 5.508333333333334,
+        "odds": 17.29,
         "suspended": false
       },
       {
         "team": "THE DRONE POLICE",
-        "probability_pct": 4.941666666666666,
-        "odds": 19.27,
+        "probability_pct": 4.85,
+        "odds": 19.64,
         "suspended": false
       },
       {
         "team": "BC UNITED ZEBRAS",
-        "probability_pct": 4.883333333333334,
-        "odds": 19.5,
+        "probability_pct": 4.808333333333334,
+        "odds": 19.81,
         "suspended": false
       },
       {
         "team": "SPOONERS FC",
-        "probability_pct": 4.625,
-        "odds": 20.59,
+        "probability_pct": 4.55,
+        "odds": 20.93,
         "suspended": false
       },
       {
         "team": "JARVIS ZEBRAS",
-        "probability_pct": 2.55,
-        "odds": 37.35,
+        "probability_pct": 2.5,
+        "odds": 38.1,
         "suspended": false
       },
       {
         "team": "NANISTATE",
-        "probability_pct": 2.45,
-        "odds": 38.87,
+        "probability_pct": 2.4166666666666665,
+        "odds": 39.41,
         "suspended": false
       },
       {
         "team": "MANCHESTHAIR UTD",
-        "probability_pct": 1.4583333333333333,
-        "odds": 65.31,
+        "probability_pct": 1.45,
+        "odds": 65.68,
         "suspended": false
       },
       {
         "team": "THE WAINE TRAIN",
-        "probability_pct": 1.4583333333333333,
-        "odds": 65.31,
+        "probability_pct": 1.4416666666666667,
+        "odds": 66.06,
+        "suspended": false
+      },
+      {
+        "team": "THE BEAU-CHAMPS",
+        "probability_pct": 1.2833333333333334,
+        "odds": 74.21,
         "suspended": false
       },
       {
         "team": "ALASKAN BULL WORMS",
-        "probability_pct": 1.2416666666666667,
-        "odds": 76.7,
+        "probability_pct": 1.2333333333333334,
+        "odds": 77.22,
         "suspended": false
       },
       {
         "team": "FROGBERT FOOTBALL",
-        "probability_pct": 0.9666666666666667,
-        "odds": 98.52,
-        "suspended": false
-      },
-      {
-        "team": "JUAN EL MAGICO FC",
-        "probability_pct": 0.9666666666666667,
-        "odds": 98.52,
-        "suspended": false
-      },
-      {
-        "team": "GIVE US WANG",
         "probability_pct": 0.9333333333333333,
         "odds": 102.04,
         "suspended": false
       },
       {
-        "team": "CONCEICAO",
+        "team": "JUAN EL MAGICO FC",
+        "probability_pct": 0.9166666666666666,
+        "odds": 103.9,
+        "suspended": false
+      },
+      {
+        "team": "GIVE US WANG",
         "probability_pct": 0.9083333333333333,
         "odds": 104.85,
         "suspended": false
       },
       {
-        "team": "THE BEAU-CHAMPS",
-        "probability_pct": 0.4,
-        "odds": 238.1,
-        "suspended": false
-      },
-      {
-        "team": "TOP KUOLITY",
-        "probability_pct": 0.31666666666666665,
-        "odds": 300.75,
-        "suspended": false
-      },
-      {
-        "team": "ALBANIAN BOARS",
-        "probability_pct": 0.31666666666666665,
-        "odds": 300.75,
+        "team": "CONCEICAO",
+        "probability_pct": 0.8833333333333333,
+        "odds": 107.82,
         "suspended": false
       },
       {
         "team": "RUBY FC",
-        "probability_pct": 0.2916666666666667,
-        "odds": 326.53,
+        "probability_pct": 0.7916666666666666,
+        "odds": 120.3,
+        "suspended": false
+      },
+      {
+        "team": "ALBANIAN BOARS",
+        "probability_pct": 0.30833333333333335,
+        "odds": 308.88,
+        "suspended": false
+      },
+      {
+        "team": "TOP KUOLITY",
+        "probability_pct": 0.3,
+        "odds": 317.46,
         "suspended": false
       },
       {
@@ -13421,7 +13421,7 @@
       },
       {
         "team": "BIG MAC FC",
-        "probability_pct": 0.06666666666666667,
+        "probability_pct": 0.058333333333333334,
         "odds": 1001,
         "suspended": false
       },
@@ -13669,80 +13669,80 @@
     "12": [
       {
         "team": "STAIRWAY TO EVANS",
-        "probability_pct": 22.491666666666667,
-        "odds": 4.23,
+        "probability_pct": 22.3,
+        "odds": 4.27,
         "suspended": false
       },
       {
         "team": "VICTORYRULES",
-        "probability_pct": 10.833333333333334,
-        "odds": 8.79,
+        "probability_pct": 10.716666666666667,
+        "odds": 8.89,
         "suspended": false
       },
       {
         "team": "HARVEY FREKES",
-        "probability_pct": 9.533333333333333,
-        "odds": 9.99,
+        "probability_pct": 9.433333333333334,
+        "odds": 10.1,
         "suspended": false
       },
       {
         "team": "SILVERMAN'S XI",
-        "probability_pct": 9.091666666666667,
-        "odds": 10.48,
+        "probability_pct": 9.041666666666666,
+        "odds": 10.53,
         "suspended": false
       },
       {
         "team": "THE GARUCCI-SHOW",
-        "probability_pct": 6.933333333333334,
-        "odds": 13.74,
+        "probability_pct": 6.85,
+        "odds": 13.9,
         "suspended": false
       },
       {
         "team": "KALLO FC",
-        "probability_pct": 6.275,
-        "odds": 15.18,
+        "probability_pct": 6.175,
+        "odds": 15.42,
         "suspended": false
       },
       {
         "team": "SAUCE FC",
-        "probability_pct": 5.766666666666667,
-        "odds": 16.52,
+        "probability_pct": 5.75,
+        "odds": 16.56,
         "suspended": false
       },
       {
         "team": "BC UNITED ZEBRAS",
-        "probability_pct": 5.475,
-        "odds": 17.4,
+        "probability_pct": 5.4,
+        "odds": 17.64,
         "suspended": false
       },
       {
         "team": "THE DRONE POLICE",
-        "probability_pct": 4.666666666666667,
-        "odds": 20.41,
+        "probability_pct": 4.633333333333334,
+        "odds": 20.55,
         "suspended": false
       },
       {
         "team": "SPOONERS FC",
-        "probability_pct": 4.583333333333333,
-        "odds": 20.78,
+        "probability_pct": 4.55,
+        "odds": 20.93,
         "suspended": false
       },
       {
         "team": "NANISTATE",
-        "probability_pct": 2.725,
-        "odds": 34.95,
-        "suspended": false
-      },
-      {
-        "team": "JARVIS ZEBRAS",
         "probability_pct": 2.691666666666667,
         "odds": 35.38,
         "suspended": false
       },
       {
+        "team": "JARVIS ZEBRAS",
+        "probability_pct": 2.65,
+        "odds": 35.94,
+        "suspended": false
+      },
+      {
         "team": "THE WAINE TRAIN",
-        "probability_pct": 1.5416666666666667,
-        "odds": 61.78,
+        "probability_pct": 1.5333333333333334,
+        "odds": 62.11,
         "suspended": false
       },
       {
@@ -13753,32 +13753,44 @@
       },
       {
         "team": "MANCHESTHAIR UTD",
-        "probability_pct": 1.1666666666666667,
-        "odds": 81.63,
+        "probability_pct": 1.1416666666666666,
+        "odds": 83.42,
         "suspended": false
       },
       {
         "team": "GIVE US WANG",
-        "probability_pct": 1.0083333333333333,
-        "odds": 94.45,
+        "probability_pct": 0.9833333333333333,
+        "odds": 96.85,
         "suspended": false
       },
       {
         "team": "FROGBERT FOOTBALL",
-        "probability_pct": 0.9166666666666666,
-        "odds": 103.9,
+        "probability_pct": 0.875,
+        "odds": 108.84,
         "suspended": false
       },
       {
         "team": "JUAN EL MAGICO FC",
-        "probability_pct": 0.8833333333333333,
-        "odds": 107.82,
+        "probability_pct": 0.8666666666666667,
+        "odds": 109.89,
+        "suspended": false
+      },
+      {
+        "team": "THE BEAU-CHAMPS",
+        "probability_pct": 0.8083333333333333,
+        "odds": 117.82,
+        "suspended": false
+      },
+      {
+        "team": "RUBY FC",
+        "probability_pct": 0.725,
+        "odds": 131.36,
         "suspended": false
       },
       {
         "team": "CONCEICAO",
-        "probability_pct": 0.6,
-        "odds": 158.73,
+        "probability_pct": 0.5916666666666667,
+        "odds": 160.97,
         "suspended": false
       },
       {
@@ -13788,21 +13800,9 @@
         "suspended": false
       },
       {
-        "team": "THE BEAU-CHAMPS",
-        "probability_pct": 0.3,
-        "odds": 317.46,
-        "suspended": false
-      },
-      {
         "team": "TOP KUOLITY",
         "probability_pct": 0.24166666666666667,
         "odds": 394.09,
-        "suspended": false
-      },
-      {
-        "team": "RUBY FC",
-        "probability_pct": 0.225,
-        "odds": 423.28,
         "suspended": false
       },
       {
@@ -13819,7 +13819,7 @@
       },
       {
         "team": "BIG MAC FC",
-        "probability_pct": 0.058333333333333334,
+        "probability_pct": 0.05,
         "odds": 1001,
         "suspended": false
       },
@@ -14067,98 +14067,98 @@
     "13": [
       {
         "team": "STAIRWAY TO EVANS",
-        "probability_pct": 22.883333333333333,
-        "odds": 4.16,
+        "probability_pct": 22.741666666666667,
+        "odds": 4.19,
         "suspended": false
       },
       {
         "team": "VICTORYRULES",
-        "probability_pct": 10.608333333333333,
-        "odds": 8.98,
+        "probability_pct": 10.541666666666666,
+        "odds": 9.03,
         "suspended": false
       },
       {
         "team": "HARVEY FREKES",
-        "probability_pct": 9.491666666666667,
-        "odds": 10.03,
+        "probability_pct": 9.425,
+        "odds": 10.1,
         "suspended": false
       },
       {
         "team": "SILVERMAN'S XI",
-        "probability_pct": 9.225,
-        "odds": 10.32,
+        "probability_pct": 9.133333333333333,
+        "odds": 10.43,
         "suspended": false
       },
       {
         "team": "KALLO FC",
-        "probability_pct": 6.233333333333333,
-        "odds": 15.28,
+        "probability_pct": 6.158333333333333,
+        "odds": 15.46,
         "suspended": false
       },
       {
         "team": "SAUCE FC",
-        "probability_pct": 5.883333333333334,
-        "odds": 16.19,
+        "probability_pct": 5.858333333333333,
+        "odds": 16.26,
         "suspended": false
       },
       {
         "team": "BC UNITED ZEBRAS",
-        "probability_pct": 5.8,
-        "odds": 16.42,
+        "probability_pct": 5.733333333333333,
+        "odds": 16.61,
         "suspended": false
       },
       {
         "team": "THE GARUCCI-SHOW",
-        "probability_pct": 5.641666666666667,
-        "odds": 16.88,
+        "probability_pct": 5.625,
+        "odds": 16.93,
         "suspended": false
       },
       {
         "team": "THE DRONE POLICE",
-        "probability_pct": 4.566666666666666,
-        "odds": 20.86,
+        "probability_pct": 4.525,
+        "odds": 21.05,
         "suspended": false
       },
       {
         "team": "SPOONERS FC",
-        "probability_pct": 4.558333333333334,
-        "odds": 20.89,
+        "probability_pct": 4.516666666666667,
+        "odds": 21.09,
         "suspended": false
       },
       {
         "team": "NANISTATE",
-        "probability_pct": 2.8583333333333334,
-        "odds": 33.32,
+        "probability_pct": 2.825,
+        "odds": 33.71,
         "suspended": false
       },
       {
         "team": "JARVIS ZEBRAS",
-        "probability_pct": 2.85,
-        "odds": 33.42,
+        "probability_pct": 2.808333333333333,
+        "odds": 33.91,
         "suspended": false
       },
       {
         "team": "THE WAINE TRAIN",
-        "probability_pct": 1.6583333333333334,
-        "odds": 57.43,
+        "probability_pct": 1.6333333333333333,
+        "odds": 58.31,
         "suspended": false
       },
       {
         "team": "ALASKAN BULL WORMS",
-        "probability_pct": 1.6,
-        "odds": 59.52,
+        "probability_pct": 1.5583333333333333,
+        "odds": 61.12,
         "suspended": false
       },
       {
         "team": "FROGBERT FOOTBALL",
-        "probability_pct": 1.2,
-        "odds": 79.37,
+        "probability_pct": 1.1666666666666667,
+        "odds": 81.63,
         "suspended": false
       },
       {
         "team": "GIVE US WANG",
-        "probability_pct": 1.0916666666666666,
-        "odds": 87.24,
+        "probability_pct": 1.0666666666666667,
+        "odds": 89.29,
         "suspended": false
       },
       {
@@ -14174,9 +14174,21 @@
         "suspended": false
       },
       {
+        "team": "RUBY FC",
+        "probability_pct": 0.6666666666666666,
+        "odds": 142.86,
+        "suspended": false
+      },
+      {
+        "team": "THE BEAU-CHAMPS",
+        "probability_pct": 0.6416666666666667,
+        "odds": 148.42,
+        "suspended": false
+      },
+      {
         "team": "CONCEICAO",
-        "probability_pct": 0.525,
-        "odds": 181.41,
+        "probability_pct": 0.5166666666666667,
+        "odds": 184.33,
         "suspended": false
       },
       {
@@ -14186,25 +14198,13 @@
         "suspended": false
       },
       {
-        "team": "THE BEAU-CHAMPS",
-        "probability_pct": 0.275,
-        "odds": 346.32,
-        "suspended": false
-      },
-      {
         "team": "TOP KUOLITY",
-        "probability_pct": 0.2,
-        "odds": 476.19,
+        "probability_pct": 0.19166666666666668,
+        "odds": 496.89,
         "suspended": false
       },
       {
         "team": "DW ABOUT IT FC",
-        "probability_pct": 0.175,
-        "odds": 544.22,
-        "suspended": false
-      },
-      {
-        "team": "RUBY FC",
         "probability_pct": 0.175,
         "odds": 544.22,
         "suspended": false
@@ -14445,7 +14445,7 @@
       },
       {
         "team": "DRUMMOYNE TERRIERS",
-        "probability_pct": 0.008333333333333333,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
@@ -14465,38 +14465,32 @@
     "14": [
       {
         "team": "STAIRWAY TO EVANS",
-        "probability_pct": 22.991666666666667,
-        "odds": 4.14,
+        "probability_pct": 22.841666666666665,
+        "odds": 4.17,
         "suspended": false
       },
       {
         "team": "VICTORYRULES",
-        "probability_pct": 10.15,
-        "odds": 9.38,
+        "probability_pct": 10.075,
+        "odds": 9.45,
         "suspended": false
       },
       {
         "team": "HARVEY FREKES",
-        "probability_pct": 9.908333333333333,
-        "odds": 9.61,
+        "probability_pct": 9.866666666666667,
+        "odds": 9.65,
         "suspended": false
       },
       {
         "team": "SILVERMAN'S XI",
-        "probability_pct": 9.475,
-        "odds": 10.05,
+        "probability_pct": 9.433333333333334,
+        "odds": 10.1,
         "suspended": false
       },
       {
         "team": "KALLO FC",
-        "probability_pct": 6.558333333333334,
-        "odds": 14.52,
-        "suspended": false
-      },
-      {
-        "team": "SAUCE FC",
-        "probability_pct": 6.175,
-        "odds": 15.42,
+        "probability_pct": 6.533333333333333,
+        "odds": 14.58,
         "suspended": false
       },
       {
@@ -14506,51 +14500,57 @@
         "suspended": false
       },
       {
+        "team": "SAUCE FC",
+        "probability_pct": 6.141666666666667,
+        "odds": 15.51,
+        "suspended": false
+      },
+      {
         "team": "THE GARUCCI-SHOW",
-        "probability_pct": 4.783333333333333,
-        "odds": 19.91,
+        "probability_pct": 4.766666666666667,
+        "odds": 19.98,
         "suspended": false
       },
       {
         "team": "SPOONERS FC",
-        "probability_pct": 4.525,
-        "odds": 21.05,
+        "probability_pct": 4.475,
+        "odds": 21.28,
         "suspended": false
       },
       {
         "team": "THE DRONE POLICE",
-        "probability_pct": 4.041666666666667,
-        "odds": 23.56,
+        "probability_pct": 3.975,
+        "odds": 23.96,
         "suspended": false
       },
       {
         "team": "JARVIS ZEBRAS",
-        "probability_pct": 3.033333333333333,
-        "odds": 31.4,
+        "probability_pct": 3.0166666666666666,
+        "odds": 31.57,
         "suspended": false
       },
       {
         "team": "NANISTATE",
-        "probability_pct": 2.95,
-        "odds": 32.28,
+        "probability_pct": 2.9166666666666665,
+        "odds": 32.65,
         "suspended": false
       },
       {
         "team": "ALASKAN BULL WORMS",
-        "probability_pct": 1.7333333333333334,
-        "odds": 54.95,
+        "probability_pct": 1.7166666666666666,
+        "odds": 55.48,
         "suspended": false
       },
       {
         "team": "THE WAINE TRAIN",
-        "probability_pct": 1.6333333333333333,
-        "odds": 58.31,
+        "probability_pct": 1.625,
+        "odds": 58.61,
         "suspended": false
       },
       {
         "team": "FROGBERT FOOTBALL",
-        "probability_pct": 1.325,
-        "odds": 71.88,
+        "probability_pct": 1.3083333333333333,
+        "odds": 72.79,
         "suspended": false
       },
       {
@@ -14567,32 +14567,32 @@
       },
       {
         "team": "MANCHESTHAIR UTD",
-        "probability_pct": 0.675,
-        "odds": 141.09,
+        "probability_pct": 0.6666666666666666,
+        "odds": 142.86,
+        "suspended": false
+      },
+      {
+        "team": "THE BEAU-CHAMPS",
+        "probability_pct": 0.575,
+        "odds": 165.63,
+        "suspended": false
+      },
+      {
+        "team": "RUBY FC",
+        "probability_pct": 0.475,
+        "odds": 200.5,
         "suspended": false
       },
       {
         "team": "CONCEICAO",
-        "probability_pct": 0.44166666666666665,
-        "odds": 215.63,
+        "probability_pct": 0.425,
+        "odds": 224.09,
         "suspended": false
       },
       {
         "team": "ALBANIAN BOARS",
         "probability_pct": 0.36666666666666664,
         "odds": 259.74,
-        "suspended": false
-      },
-      {
-        "team": "THE BEAU-CHAMPS",
-        "probability_pct": 0.25,
-        "odds": 380.95,
-        "suspended": false
-      },
-      {
-        "team": "RUBY FC",
-        "probability_pct": 0.175,
-        "odds": 544.22,
         "suspended": false
       },
       {
@@ -14663,7 +14663,7 @@
       },
       {
         "team": "DINKIN CRFC",
-        "probability_pct": 0.016666666666666666,
+        "probability_pct": 0.008333333333333333,
         "odds": 1001,
         "suspended": false
       },
@@ -14863,86 +14863,86 @@
     "15": [
       {
         "team": "STAIRWAY TO EVANS",
-        "probability_pct": 23.125,
-        "odds": 4.12,
+        "probability_pct": 23.041666666666668,
+        "odds": 4.13,
         "suspended": false
       },
       {
         "team": "SILVERMAN'S XI",
-        "probability_pct": 10.2,
-        "odds": 9.34,
+        "probability_pct": 10.158333333333333,
+        "odds": 9.38,
         "suspended": false
       },
       {
         "team": "HARVEY FREKES",
-        "probability_pct": 10.033333333333333,
-        "odds": 9.49,
+        "probability_pct": 9.975,
+        "odds": 9.55,
         "suspended": false
       },
       {
         "team": "VICTORYRULES",
-        "probability_pct": 9.716666666666667,
-        "odds": 9.8,
+        "probability_pct": 9.708333333333334,
+        "odds": 9.81,
         "suspended": false
       },
       {
         "team": "KALLO FC",
-        "probability_pct": 7.075,
-        "odds": 13.46,
+        "probability_pct": 7.008333333333334,
+        "odds": 13.59,
         "suspended": false
       },
       {
         "team": "BC UNITED ZEBRAS",
-        "probability_pct": 6.458333333333333,
-        "odds": 14.75,
+        "probability_pct": 6.433333333333334,
+        "odds": 14.8,
         "suspended": false
       },
       {
         "team": "SAUCE FC",
-        "probability_pct": 6.191666666666666,
-        "odds": 15.38,
+        "probability_pct": 6.166666666666667,
+        "odds": 15.44,
         "suspended": false
       },
       {
         "team": "SPOONERS FC",
-        "probability_pct": 4.375,
-        "odds": 21.77,
+        "probability_pct": 4.341666666666667,
+        "odds": 21.94,
         "suspended": false
       },
       {
         "team": "THE GARUCCI-SHOW",
-        "probability_pct": 4.0,
-        "odds": 23.81,
+        "probability_pct": 3.9916666666666667,
+        "odds": 23.86,
         "suspended": false
       },
       {
         "team": "THE DRONE POLICE",
-        "probability_pct": 3.9,
-        "odds": 24.42,
+        "probability_pct": 3.8666666666666667,
+        "odds": 24.63,
         "suspended": false
       },
       {
         "team": "JARVIS ZEBRAS",
-        "probability_pct": 3.05,
-        "odds": 31.23,
+        "probability_pct": 3.033333333333333,
+        "odds": 31.4,
         "suspended": false
       },
       {
         "team": "NANISTATE",
-        "probability_pct": 2.841666666666667,
-        "odds": 33.51,
+        "probability_pct": 2.816666666666667,
+        "odds": 33.81,
         "suspended": false
       },
       {
         "team": "ALASKAN BULL WORMS",
-        "probability_pct": 1.8416666666666666,
-        "odds": 51.71,
+        "probability_pct": 1.8166666666666667,
+        "odds": 52.42,
         "suspended": false
       },
       {
         "team": "THE WAINE TRAIN",
-        "probability_pct": 1.675,
-        "odds": 56.86,
+        "probability_pct": 1.65,
+        "odds": 57.72,
         "suspended": false
       },
       {
@@ -14953,20 +14953,32 @@
       },
       {
         "team": "GIVE US WANG",
-        "probability_pct": 1.1583333333333334,
-        "odds": 82.22,
+        "probability_pct": 1.1333333333333333,
+        "odds": 84.03,
         "suspended": false
       },
       {
         "team": "JUAN EL MAGICO FC",
-        "probability_pct": 0.95,
-        "odds": 100.25,
+        "probability_pct": 0.9416666666666667,
+        "odds": 101.14,
         "suspended": false
       },
       {
         "team": "MANCHESTHAIR UTD",
         "probability_pct": 0.5166666666666667,
         "odds": 184.33,
+        "suspended": false
+      },
+      {
+        "team": "THE BEAU-CHAMPS",
+        "probability_pct": 0.44166666666666665,
+        "odds": 215.63,
+        "suspended": false
+      },
+      {
+        "team": "RUBY FC",
+        "probability_pct": 0.375,
+        "odds": 253.97,
         "suspended": false
       },
       {
@@ -14979,12 +14991,6 @@
         "team": "ALBANIAN BOARS",
         "probability_pct": 0.24166666666666667,
         "odds": 394.09,
-        "suspended": false
-      },
-      {
-        "team": "THE BEAU-CHAMPS",
-        "probability_pct": 0.20833333333333334,
-        "odds": 457.14,
         "suspended": false
       },
       {
@@ -15007,7 +15013,7 @@
       },
       {
         "team": "BIG MAC FC",
-        "probability_pct": 0.03333333333333333,
+        "probability_pct": 0.025,
         "odds": 1001,
         "suspended": false
       },
@@ -15240,12 +15246,6 @@
         "suspended": false
       },
       {
-        "team": "RUBY FC",
-        "probability_pct": 0.09166666666666666,
-        "odds": 1001,
-        "suspended": false
-      },
-      {
         "team": "DADDY VALKANIS & SONS",
         "probability_pct": 0.0,
         "odds": 1001,
@@ -15261,50 +15261,50 @@
     "16": [
       {
         "team": "STAIRWAY TO EVANS",
-        "probability_pct": 23.116666666666667,
-        "odds": 4.12,
+        "probability_pct": 23.041666666666668,
+        "odds": 4.13,
         "suspended": false
       },
       {
         "team": "SILVERMAN'S XI",
-        "probability_pct": 10.433333333333334,
-        "odds": 9.13,
+        "probability_pct": 10.391666666666667,
+        "odds": 9.16,
         "suspended": false
       },
       {
         "team": "HARVEY FREKES",
-        "probability_pct": 10.2,
-        "odds": 9.34,
+        "probability_pct": 10.141666666666667,
+        "odds": 9.39,
         "suspended": false
       },
       {
         "team": "VICTORYRULES",
-        "probability_pct": 9.616666666666667,
-        "odds": 9.9,
+        "probability_pct": 9.591666666666667,
+        "odds": 9.93,
         "suspended": false
       },
       {
         "team": "KALLO FC",
-        "probability_pct": 7.208333333333333,
-        "odds": 13.21,
+        "probability_pct": 7.183333333333334,
+        "odds": 13.26,
         "suspended": false
       },
       {
         "team": "BC UNITED ZEBRAS",
-        "probability_pct": 6.783333333333333,
-        "odds": 14.04,
+        "probability_pct": 6.741666666666666,
+        "odds": 14.13,
         "suspended": false
       },
       {
         "team": "SAUCE FC",
-        "probability_pct": 6.116666666666666,
-        "odds": 15.57,
+        "probability_pct": 6.041666666666667,
+        "odds": 15.76,
         "suspended": false
       },
       {
         "team": "SPOONERS FC",
-        "probability_pct": 4.441666666666666,
-        "odds": 21.44,
+        "probability_pct": 4.391666666666667,
+        "odds": 21.69,
         "suspended": false
       },
       {
@@ -15321,32 +15321,32 @@
       },
       {
         "team": "JARVIS ZEBRAS",
-        "probability_pct": 3.308333333333333,
-        "odds": 28.79,
+        "probability_pct": 3.3,
+        "odds": 28.86,
         "suspended": false
       },
       {
         "team": "NANISTATE",
-        "probability_pct": 2.6166666666666667,
-        "odds": 36.4,
+        "probability_pct": 2.6,
+        "odds": 36.63,
         "suspended": false
       },
       {
         "team": "ALASKAN BULL WORMS",
-        "probability_pct": 1.9333333333333333,
-        "odds": 49.26,
+        "probability_pct": 1.925,
+        "odds": 49.47,
         "suspended": false
       },
       {
         "team": "FROGBERT FOOTBALL",
-        "probability_pct": 1.575,
-        "odds": 60.47,
+        "probability_pct": 1.5583333333333333,
+        "odds": 61.12,
         "suspended": false
       },
       {
         "team": "THE WAINE TRAIN",
-        "probability_pct": 1.5083333333333333,
-        "odds": 63.14,
+        "probability_pct": 1.4916666666666667,
+        "odds": 63.85,
         "suspended": false
       },
       {
@@ -15368,9 +15368,21 @@
         "suspended": false
       },
       {
+        "team": "THE BEAU-CHAMPS",
+        "probability_pct": 0.45,
+        "odds": 211.64,
+        "suspended": false
+      },
+      {
         "team": "CONCEICAO",
         "probability_pct": 0.31666666666666665,
         "odds": 300.75,
+        "suspended": false
+      },
+      {
+        "team": "RUBY FC",
+        "probability_pct": 0.2916666666666667,
+        "odds": 326.53,
         "suspended": false
       },
       {
@@ -15381,14 +15393,8 @@
       },
       {
         "team": "DW ABOUT IT FC",
-        "probability_pct": 0.21666666666666667,
-        "odds": 439.56,
-        "suspended": false
-      },
-      {
-        "team": "THE BEAU-CHAMPS",
-        "probability_pct": 0.18333333333333332,
-        "odds": 519.48,
+        "probability_pct": 0.20833333333333334,
+        "odds": 457.14,
         "suspended": false
       },
       {
@@ -15453,7 +15459,7 @@
       },
       {
         "team": "DINKIN CRFC",
-        "probability_pct": 0.016666666666666666,
+        "probability_pct": 0.008333333333333333,
         "odds": 1001,
         "suspended": false
       },
@@ -15638,12 +15644,6 @@
         "suspended": false
       },
       {
-        "team": "RUBY FC",
-        "probability_pct": 0.08333333333333333,
-        "odds": 1001,
-        "suspended": false
-      },
-      {
         "team": "DADDY VALKANIS & SONS",
         "probability_pct": 0.0,
         "odds": 1001,
@@ -15659,44 +15659,44 @@
     "17": [
       {
         "team": "STAIRWAY TO EVANS",
-        "probability_pct": 23.391666666666666,
-        "odds": 4.07,
+        "probability_pct": 23.325,
+        "odds": 4.08,
         "suspended": false
       },
       {
         "team": "SILVERMAN'S XI",
-        "probability_pct": 11.008333333333333,
-        "odds": 8.65,
+        "probability_pct": 10.975,
+        "odds": 8.68,
         "suspended": false
       },
       {
         "team": "HARVEY FREKES",
-        "probability_pct": 10.408333333333333,
-        "odds": 9.15,
+        "probability_pct": 10.391666666666667,
+        "odds": 9.16,
         "suspended": false
       },
       {
         "team": "VICTORYRULES",
-        "probability_pct": 9.233333333333333,
-        "odds": 10.31,
+        "probability_pct": 9.2,
+        "odds": 10.35,
         "suspended": false
       },
       {
         "team": "KALLO FC",
-        "probability_pct": 7.516666666666667,
-        "odds": 12.67,
+        "probability_pct": 7.508333333333334,
+        "odds": 12.68,
         "suspended": false
       },
       {
         "team": "BC UNITED ZEBRAS",
-        "probability_pct": 6.808333333333334,
-        "odds": 13.99,
+        "probability_pct": 6.783333333333333,
+        "odds": 14.04,
         "suspended": false
       },
       {
         "team": "SAUCE FC",
-        "probability_pct": 6.05,
-        "odds": 15.74,
+        "probability_pct": 6.008333333333334,
+        "odds": 15.85,
         "suspended": false
       },
       {
@@ -15707,14 +15707,14 @@
       },
       {
         "team": "JARVIS ZEBRAS",
-        "probability_pct": 3.466666666666667,
-        "odds": 27.47,
+        "probability_pct": 3.45,
+        "odds": 27.61,
         "suspended": false
       },
       {
         "team": "THE GARUCCI-SHOW",
-        "probability_pct": 3.325,
-        "odds": 28.64,
+        "probability_pct": 3.3,
+        "odds": 28.86,
         "suspended": false
       },
       {
@@ -15725,8 +15725,8 @@
       },
       {
         "team": "NANISTATE",
-        "probability_pct": 2.85,
-        "odds": 33.42,
+        "probability_pct": 2.8333333333333335,
+        "odds": 33.61,
         "suspended": false
       },
       {
@@ -15743,8 +15743,8 @@
       },
       {
         "team": "THE WAINE TRAIN",
-        "probability_pct": 1.5333333333333334,
-        "odds": 62.11,
+        "probability_pct": 1.525,
+        "odds": 62.45,
         "suspended": false
       },
       {
@@ -15766,9 +15766,21 @@
         "suspended": false
       },
       {
+        "team": "THE BEAU-CHAMPS",
+        "probability_pct": 0.2833333333333333,
+        "odds": 336.13,
+        "suspended": false
+      },
+      {
         "team": "ALBANIAN BOARS",
         "probability_pct": 0.25833333333333336,
         "odds": 368.66,
+        "suspended": false
+      },
+      {
+        "team": "RUBY FC",
+        "probability_pct": 0.20833333333333334,
+        "odds": 457.14,
         "suspended": false
       },
       {
@@ -15787,12 +15799,6 @@
         "team": "LALAS LEVEN",
         "probability_pct": 0.14166666666666666,
         "odds": 672.27,
-        "suspended": false
-      },
-      {
-        "team": "THE BEAU-CHAMPS",
-        "probability_pct": 0.125,
-        "odds": 761.9,
         "suspended": false
       },
       {
@@ -16036,12 +16042,6 @@
         "suspended": false
       },
       {
-        "team": "RUBY FC",
-        "probability_pct": 0.075,
-        "odds": 1001,
-        "suspended": false
-      },
-      {
         "team": "DADDY VALKANIS & SONS",
         "probability_pct": 0.0,
         "odds": 1001,
@@ -16057,26 +16057,26 @@
     "18": [
       {
         "team": "STAIRWAY TO EVANS",
-        "probability_pct": 23.516666666666666,
-        "odds": 4.05,
+        "probability_pct": 23.466666666666665,
+        "odds": 4.06,
         "suspended": false
       },
       {
         "team": "SILVERMAN'S XI",
-        "probability_pct": 11.691666666666666,
-        "odds": 8.15,
+        "probability_pct": 11.65,
+        "odds": 8.17,
         "suspended": false
       },
       {
         "team": "HARVEY FREKES",
-        "probability_pct": 10.108333333333333,
-        "odds": 9.42,
+        "probability_pct": 10.083333333333334,
+        "odds": 9.45,
         "suspended": false
       },
       {
         "team": "VICTORYRULES",
-        "probability_pct": 9.225,
-        "odds": 10.32,
+        "probability_pct": 9.2,
+        "odds": 10.35,
         "suspended": false
       },
       {
@@ -16087,44 +16087,44 @@
       },
       {
         "team": "BC UNITED ZEBRAS",
-        "probability_pct": 7.016666666666667,
-        "odds": 13.57,
+        "probability_pct": 7.0,
+        "odds": 13.61,
         "suspended": false
       },
       {
         "team": "SAUCE FC",
-        "probability_pct": 6.208333333333333,
-        "odds": 15.34,
+        "probability_pct": 6.183333333333334,
+        "odds": 15.4,
         "suspended": false
       },
       {
         "team": "SPOONERS FC",
-        "probability_pct": 4.308333333333334,
-        "odds": 22.11,
+        "probability_pct": 4.3,
+        "odds": 22.15,
         "suspended": false
       },
       {
         "team": "JARVIS ZEBRAS",
-        "probability_pct": 3.466666666666667,
-        "odds": 27.47,
+        "probability_pct": 3.4583333333333335,
+        "odds": 27.54,
         "suspended": false
       },
       {
         "team": "THE DRONE POLICE",
-        "probability_pct": 2.966666666666667,
-        "odds": 32.1,
-        "suspended": false
-      },
-      {
-        "team": "THE GARUCCI-SHOW",
         "probability_pct": 2.9583333333333335,
         "odds": 32.19,
         "suspended": false
       },
       {
+        "team": "THE GARUCCI-SHOW",
+        "probability_pct": 2.95,
+        "odds": 32.28,
+        "suspended": false
+      },
+      {
         "team": "NANISTATE",
-        "probability_pct": 2.841666666666667,
-        "odds": 33.51,
+        "probability_pct": 2.825,
+        "odds": 33.71,
         "suspended": false
       },
       {
@@ -16141,14 +16141,14 @@
       },
       {
         "team": "FROGBERT FOOTBALL",
-        "probability_pct": 1.5833333333333333,
-        "odds": 60.15,
+        "probability_pct": 1.575,
+        "odds": 60.47,
         "suspended": false
       },
       {
         "team": "GIVE US WANG",
-        "probability_pct": 1.1,
-        "odds": 86.58,
+        "probability_pct": 1.0833333333333333,
+        "odds": 87.91,
         "suspended": false
       },
       {
@@ -16167,6 +16167,18 @@
         "team": "ALBANIAN BOARS",
         "probability_pct": 0.225,
         "odds": 423.28,
+        "suspended": false
+      },
+      {
+        "team": "THE BEAU-CHAMPS",
+        "probability_pct": 0.225,
+        "odds": 423.28,
+        "suspended": false
+      },
+      {
+        "team": "RUBY FC",
+        "probability_pct": 0.18333333333333332,
+        "odds": 519.48,
         "suspended": false
       },
       {
@@ -16404,12 +16416,6 @@
         "suspended": false
       },
       {
-        "team": "THE BEAU-CHAMPS",
-        "probability_pct": 0.09166666666666666,
-        "odds": 1001,
-        "suspended": false
-      },
-      {
         "team": "SILVO'S SQUAD",
         "probability_pct": 0.03333333333333333,
         "odds": 1001,
@@ -16434,12 +16440,6 @@
         "suspended": false
       },
       {
-        "team": "RUBY FC",
-        "probability_pct": 0.058333333333333334,
-        "odds": 1001,
-        "suspended": false
-      },
-      {
         "team": "DADDY VALKANIS & SONS",
         "probability_pct": 0.0,
         "odds": 1001,
@@ -16455,32 +16455,32 @@
     "19": [
       {
         "team": "STAIRWAY TO EVANS",
-        "probability_pct": 23.825,
+        "probability_pct": 23.791666666666668,
         "odds": 4.0,
         "suspended": false
       },
       {
         "team": "SILVERMAN'S XI",
-        "probability_pct": 11.983333333333333,
-        "odds": 7.95,
+        "probability_pct": 11.958333333333334,
+        "odds": 7.96,
         "suspended": false
       },
       {
         "team": "HARVEY FREKES",
-        "probability_pct": 10.325,
-        "odds": 9.22,
+        "probability_pct": 10.3,
+        "odds": 9.25,
         "suspended": false
       },
       {
         "team": "VICTORYRULES",
-        "probability_pct": 8.991666666666667,
-        "odds": 10.59,
+        "probability_pct": 8.958333333333334,
+        "odds": 10.63,
         "suspended": false
       },
       {
         "team": "BC UNITED ZEBRAS",
-        "probability_pct": 7.416666666666667,
-        "odds": 12.84,
+        "probability_pct": 7.391666666666667,
+        "odds": 12.88,
         "suspended": false
       },
       {
@@ -16491,20 +16491,20 @@
       },
       {
         "team": "SAUCE FC",
-        "probability_pct": 6.25,
-        "odds": 15.24,
+        "probability_pct": 6.241666666666666,
+        "odds": 15.26,
         "suspended": false
       },
       {
         "team": "SPOONERS FC",
-        "probability_pct": 4.133333333333334,
-        "odds": 23.04,
+        "probability_pct": 4.125,
+        "odds": 23.09,
         "suspended": false
       },
       {
         "team": "JARVIS ZEBRAS",
-        "probability_pct": 3.3833333333333333,
-        "odds": 28.15,
+        "probability_pct": 3.375,
+        "odds": 28.22,
         "suspended": false
       },
       {
@@ -16533,8 +16533,8 @@
       },
       {
         "team": "FROGBERT FOOTBALL",
-        "probability_pct": 1.7916666666666667,
-        "odds": 53.16,
+        "probability_pct": 1.7833333333333334,
+        "odds": 53.4,
         "suspended": false
       },
       {
@@ -16551,8 +16551,8 @@
       },
       {
         "team": "JUAN EL MAGICO FC",
-        "probability_pct": 0.9583333333333334,
-        "odds": 99.38,
+        "probability_pct": 0.95,
+        "odds": 100.25,
         "suspended": false
       },
       {
@@ -16568,6 +16568,12 @@
         "suspended": false
       },
       {
+        "team": "THE BEAU-CHAMPS",
+        "probability_pct": 0.18333333333333332,
+        "odds": 519.48,
+        "suspended": false
+      },
+      {
         "team": "ALBANIAN BOARS",
         "probability_pct": 0.15833333333333333,
         "odds": 601.5,
@@ -16577,6 +16583,12 @@
         "team": "CONCEICAO",
         "probability_pct": 0.15833333333333333,
         "odds": 601.5,
+        "suspended": false
+      },
+      {
+        "team": "RUBY FC",
+        "probability_pct": 0.125,
+        "odds": 761.9,
         "suspended": false
       },
       {
@@ -16802,12 +16814,6 @@
         "suspended": false
       },
       {
-        "team": "THE BEAU-CHAMPS",
-        "probability_pct": 0.06666666666666667,
-        "odds": 1001,
-        "suspended": false
-      },
-      {
         "team": "SILVO'S SQUAD",
         "probability_pct": 0.041666666666666664,
         "odds": 1001,
@@ -16832,12 +16838,6 @@
         "suspended": false
       },
       {
-        "team": "RUBY FC",
-        "probability_pct": 0.058333333333333334,
-        "odds": 1001,
-        "suspended": false
-      },
-      {
         "team": "DADDY VALKANIS & SONS",
         "probability_pct": 0.0,
         "odds": 1001,
@@ -16853,14 +16853,14 @@
     "20": [
       {
         "team": "STAIRWAY TO EVANS",
-        "probability_pct": 23.983333333333334,
-        "odds": 3.97,
+        "probability_pct": 23.958333333333332,
+        "odds": 3.98,
         "suspended": false
       },
       {
         "team": "SILVERMAN'S XI",
-        "probability_pct": 12.05,
-        "odds": 7.9,
+        "probability_pct": 12.025,
+        "odds": 7.92,
         "suspended": false
       },
       {
@@ -16871,32 +16871,32 @@
       },
       {
         "team": "VICTORYRULES",
-        "probability_pct": 9.166666666666666,
-        "odds": 10.39,
+        "probability_pct": 9.158333333333333,
+        "odds": 10.4,
         "suspended": false
       },
       {
         "team": "KALLO FC",
-        "probability_pct": 7.583333333333333,
-        "odds": 12.56,
-        "suspended": false
-      },
-      {
-        "team": "BC UNITED ZEBRAS",
         "probability_pct": 7.575,
         "odds": 12.57,
         "suspended": false
       },
       {
+        "team": "BC UNITED ZEBRAS",
+        "probability_pct": 7.566666666666666,
+        "odds": 12.59,
+        "suspended": false
+      },
+      {
         "team": "SAUCE FC",
-        "probability_pct": 6.383333333333334,
-        "odds": 14.92,
+        "probability_pct": 6.375,
+        "odds": 14.94,
         "suspended": false
       },
       {
         "team": "SPOONERS FC",
-        "probability_pct": 3.7583333333333333,
-        "odds": 25.34,
+        "probability_pct": 3.75,
+        "odds": 25.4,
         "suspended": false
       },
       {
@@ -16931,8 +16931,8 @@
       },
       {
         "team": "ALASKAN BULL WORMS",
-        "probability_pct": 1.675,
-        "odds": 56.86,
+        "probability_pct": 1.6583333333333334,
+        "odds": 57.43,
         "suspended": false
       },
       {
@@ -16943,14 +16943,14 @@
       },
       {
         "team": "GIVE US WANG",
-        "probability_pct": 0.9583333333333334,
-        "odds": 99.38,
+        "probability_pct": 0.95,
+        "odds": 100.25,
         "suspended": false
       },
       {
         "team": "JUAN EL MAGICO FC",
-        "probability_pct": 0.7833333333333333,
-        "odds": 121.58,
+        "probability_pct": 0.775,
+        "odds": 122.89,
         "suspended": false
       },
       {
@@ -16969,6 +16969,12 @@
         "team": "CONCEICAO",
         "probability_pct": 0.175,
         "odds": 544.22,
+        "suspended": false
+      },
+      {
+        "team": "THE BEAU-CHAMPS",
+        "probability_pct": 0.16666666666666666,
+        "odds": 571.43,
         "suspended": false
       },
       {
@@ -17200,12 +17206,6 @@
         "suspended": false
       },
       {
-        "team": "THE BEAU-CHAMPS",
-        "probability_pct": 0.08333333333333333,
-        "odds": 1001,
-        "suspended": false
-      },
-      {
         "team": "SILVO'S SQUAD",
         "probability_pct": 0.041666666666666664,
         "odds": 1001,
@@ -17231,7 +17231,7 @@
       },
       {
         "team": "RUBY FC",
-        "probability_pct": 0.041666666666666664,
+        "probability_pct": 0.08333333333333333,
         "odds": 1001,
         "suspended": false
       },
@@ -17251,20 +17251,20 @@
     "21": [
       {
         "team": "STAIRWAY TO EVANS",
-        "probability_pct": 24.891666666666666,
+        "probability_pct": 24.875,
         "odds": 3.83,
         "suspended": false
       },
       {
         "team": "SILVERMAN'S XI",
-        "probability_pct": 12.45,
+        "probability_pct": 12.441666666666666,
         "odds": 7.65,
         "suspended": false
       },
       {
         "team": "HARVEY FREKES",
-        "probability_pct": 10.208333333333334,
-        "odds": 9.33,
+        "probability_pct": 10.2,
+        "odds": 9.34,
         "suspended": false
       },
       {
@@ -17287,14 +17287,14 @@
       },
       {
         "team": "SAUCE FC",
-        "probability_pct": 6.525,
-        "odds": 14.6,
+        "probability_pct": 6.516666666666667,
+        "odds": 14.61,
         "suspended": false
       },
       {
         "team": "SPOONERS FC",
-        "probability_pct": 3.6416666666666666,
-        "odds": 26.15,
+        "probability_pct": 3.6333333333333333,
+        "odds": 26.21,
         "suspended": false
       },
       {
@@ -17305,8 +17305,8 @@
       },
       {
         "team": "NANISTATE",
-        "probability_pct": 2.75,
-        "odds": 34.63,
+        "probability_pct": 2.7416666666666667,
+        "odds": 34.74,
         "suspended": false
       },
       {
@@ -17317,8 +17317,8 @@
       },
       {
         "team": "ALASKAN BULL WORMS",
-        "probability_pct": 1.975,
-        "odds": 48.22,
+        "probability_pct": 1.9583333333333333,
+        "odds": 48.63,
         "suspended": false
       },
       {
@@ -17329,8 +17329,8 @@
       },
       {
         "team": "FROGBERT FOOTBALL",
-        "probability_pct": 1.6916666666666667,
-        "odds": 56.3,
+        "probability_pct": 1.6833333333333333,
+        "odds": 56.58,
         "suspended": false
       },
       {
@@ -17341,8 +17341,8 @@
       },
       {
         "team": "GIVE US WANG",
-        "probability_pct": 1.0333333333333334,
-        "odds": 92.17,
+        "probability_pct": 1.025,
+        "odds": 92.92,
         "suspended": false
       },
       {
@@ -17361,6 +17361,12 @@
         "team": "DW ABOUT IT FC",
         "probability_pct": 0.2,
         "odds": 476.19,
+        "suspended": false
+      },
+      {
+        "team": "THE BEAU-CHAMPS",
+        "probability_pct": 0.15,
+        "odds": 634.92,
         "suspended": false
       },
       {
@@ -17598,12 +17604,6 @@
         "suspended": false
       },
       {
-        "team": "THE BEAU-CHAMPS",
-        "probability_pct": 0.075,
-        "odds": 1001,
-        "suspended": false
-      },
-      {
         "team": "SILVO'S SQUAD",
         "probability_pct": 0.08333333333333333,
         "odds": 1001,
@@ -17629,7 +17629,7 @@
       },
       {
         "team": "RUBY FC",
-        "probability_pct": 0.03333333333333333,
+        "probability_pct": 0.05,
         "odds": 1001,
         "suspended": false
       },
@@ -17649,20 +17649,20 @@
     "22": [
       {
         "team": "STAIRWAY TO EVANS",
-        "probability_pct": 24.958333333333332,
+        "probability_pct": 24.933333333333334,
         "odds": 3.82,
         "suspended": false
       },
       {
         "team": "SILVERMAN'S XI",
-        "probability_pct": 12.875,
+        "probability_pct": 12.866666666666667,
         "odds": 7.4,
         "suspended": false
       },
       {
         "team": "HARVEY FREKES",
-        "probability_pct": 10.375,
-        "odds": 9.18,
+        "probability_pct": 10.366666666666667,
+        "odds": 9.19,
         "suspended": false
       },
       {
@@ -17679,14 +17679,14 @@
       },
       {
         "team": "BC UNITED ZEBRAS",
-        "probability_pct": 7.608333333333333,
-        "odds": 12.52,
+        "probability_pct": 7.591666666666667,
+        "odds": 12.55,
         "suspended": false
       },
       {
         "team": "SAUCE FC",
-        "probability_pct": 6.341666666666667,
-        "odds": 15.02,
+        "probability_pct": 6.333333333333333,
+        "odds": 15.04,
         "suspended": false
       },
       {
@@ -17703,8 +17703,8 @@
       },
       {
         "team": "NANISTATE",
-        "probability_pct": 2.875,
-        "odds": 33.13,
+        "probability_pct": 2.8666666666666667,
+        "odds": 33.22,
         "suspended": false
       },
       {
@@ -17715,8 +17715,8 @@
       },
       {
         "team": "ALASKAN BULL WORMS",
-        "probability_pct": 1.8666666666666667,
-        "odds": 51.02,
+        "probability_pct": 1.8583333333333334,
+        "odds": 51.25,
         "suspended": false
       },
       {
@@ -17739,14 +17739,14 @@
       },
       {
         "team": "GIVE US WANG",
-        "probability_pct": 0.9416666666666667,
-        "odds": 101.14,
+        "probability_pct": 0.9333333333333333,
+        "odds": 102.04,
         "suspended": false
       },
       {
         "team": "JUAN EL MAGICO FC",
-        "probability_pct": 0.7916666666666666,
-        "odds": 120.3,
+        "probability_pct": 0.7833333333333333,
+        "odds": 121.58,
         "suspended": false
       },
       {
@@ -17759,6 +17759,12 @@
         "team": "DW ABOUT IT FC",
         "probability_pct": 0.15833333333333333,
         "odds": 601.5,
+        "suspended": false
+      },
+      {
+        "team": "THE BEAU-CHAMPS",
+        "probability_pct": 0.14166666666666666,
+        "odds": 672.27,
         "suspended": false
       },
       {
@@ -17996,12 +18002,6 @@
         "suspended": false
       },
       {
-        "team": "THE BEAU-CHAMPS",
-        "probability_pct": 0.075,
-        "odds": 1001,
-        "suspended": false
-      },
-      {
         "team": "SILVO'S SQUAD",
         "probability_pct": 0.05,
         "odds": 1001,
@@ -18027,7 +18027,7 @@
       },
       {
         "team": "RUBY FC",
-        "probability_pct": 0.03333333333333333,
+        "probability_pct": 0.06666666666666667,
         "odds": 1001,
         "suspended": false
       },
@@ -18047,20 +18047,20 @@
     "23": [
       {
         "team": "STAIRWAY TO EVANS",
-        "probability_pct": 25.466666666666665,
+        "probability_pct": 25.441666666666666,
         "odds": 3.74,
         "suspended": false
       },
       {
         "team": "SILVERMAN'S XI",
-        "probability_pct": 13.125,
+        "probability_pct": 13.116666666666667,
         "odds": 7.26,
         "suspended": false
       },
       {
         "team": "HARVEY FREKES",
-        "probability_pct": 10.308333333333334,
-        "odds": 9.24,
+        "probability_pct": 10.3,
+        "odds": 9.25,
         "suspended": false
       },
       {
@@ -18071,14 +18071,14 @@
       },
       {
         "team": "BC UNITED ZEBRAS",
-        "probability_pct": 7.883333333333334,
-        "odds": 12.08,
+        "probability_pct": 7.875,
+        "odds": 12.09,
         "suspended": false
       },
       {
         "team": "KALLO FC",
-        "probability_pct": 7.658333333333333,
-        "odds": 12.44,
+        "probability_pct": 7.65,
+        "odds": 12.45,
         "suspended": false
       },
       {
@@ -18095,8 +18095,8 @@
       },
       {
         "team": "JARVIS ZEBRAS",
-        "probability_pct": 3.433333333333333,
-        "odds": 27.74,
+        "probability_pct": 3.425,
+        "odds": 27.81,
         "suspended": false
       },
       {
@@ -18143,12 +18143,18 @@
       },
       {
         "team": "JUAN EL MAGICO FC",
-        "probability_pct": 0.7166666666666667,
-        "odds": 132.89,
+        "probability_pct": 0.7083333333333334,
+        "odds": 134.45,
         "suspended": false
       },
       {
         "team": "DW ABOUT IT FC",
+        "probability_pct": 0.125,
+        "odds": 761.9,
+        "suspended": false
+      },
+      {
+        "team": "THE BEAU-CHAMPS",
         "probability_pct": 0.125,
         "odds": 761.9,
         "suspended": false
@@ -18394,12 +18400,6 @@
         "suspended": false
       },
       {
-        "team": "THE BEAU-CHAMPS",
-        "probability_pct": 0.08333333333333333,
-        "odds": 1001,
-        "suspended": false
-      },
-      {
         "team": "SILVO'S SQUAD",
         "probability_pct": 0.041666666666666664,
         "odds": 1001,
@@ -18425,7 +18425,7 @@
       },
       {
         "team": "RUBY FC",
-        "probability_pct": 0.05,
+        "probability_pct": 0.08333333333333333,
         "odds": 1001,
         "suspended": false
       },
@@ -18445,26 +18445,26 @@
     "24": [
       {
         "team": "STAIRWAY TO EVANS",
-        "probability_pct": 25.233333333333334,
-        "odds": 3.77,
+        "probability_pct": 25.225,
+        "odds": 3.78,
         "suspended": false
       },
       {
         "team": "SILVERMAN'S XI",
-        "probability_pct": 13.483333333333333,
-        "odds": 7.06,
+        "probability_pct": 13.45,
+        "odds": 7.08,
         "suspended": false
       },
       {
         "team": "HARVEY FREKES",
-        "probability_pct": 10.258333333333333,
-        "odds": 9.28,
+        "probability_pct": 10.241666666666667,
+        "odds": 9.3,
         "suspended": false
       },
       {
         "team": "KALLO FC",
-        "probability_pct": 8.008333333333333,
-        "odds": 11.89,
+        "probability_pct": 8.0,
+        "odds": 11.9,
         "suspended": false
       },
       {
@@ -18487,14 +18487,14 @@
       },
       {
         "team": "SPOONERS FC",
-        "probability_pct": 3.558333333333333,
-        "odds": 26.76,
+        "probability_pct": 3.55,
+        "odds": 26.83,
         "suspended": false
       },
       {
         "team": "JARVIS ZEBRAS",
-        "probability_pct": 3.308333333333333,
-        "odds": 28.79,
+        "probability_pct": 3.2916666666666665,
+        "odds": 28.93,
         "suspended": false
       },
       {
@@ -18541,8 +18541,8 @@
       },
       {
         "team": "JUAN EL MAGICO FC",
-        "probability_pct": 0.7416666666666667,
-        "odds": 128.41,
+        "probability_pct": 0.7333333333333333,
+        "odds": 129.87,
         "suspended": false
       },
       {
@@ -18555,6 +18555,12 @@
         "team": "ALBANIAN BOARS",
         "probability_pct": 0.10833333333333334,
         "odds": 879.12,
+        "suspended": false
+      },
+      {
+        "team": "THE BEAU-CHAMPS",
+        "probability_pct": 0.1,
+        "odds": 952.38,
         "suspended": false
       },
       {
@@ -18786,12 +18792,6 @@
         "suspended": false
       },
       {
-        "team": "THE BEAU-CHAMPS",
-        "probability_pct": 0.058333333333333334,
-        "odds": 1001,
-        "suspended": false
-      },
-      {
         "team": "SILVO'S SQUAD",
         "probability_pct": 0.041666666666666664,
         "odds": 1001,
@@ -18817,7 +18817,7 @@
       },
       {
         "team": "RUBY FC",
-        "probability_pct": 0.03333333333333333,
+        "probability_pct": 0.09166666666666666,
         "odds": 1001,
         "suspended": false
       },
@@ -18843,26 +18843,26 @@
     "25": [
       {
         "team": "STAIRWAY TO EVANS",
-        "probability_pct": 25.433333333333334,
-        "odds": 3.74,
+        "probability_pct": 25.408333333333335,
+        "odds": 3.75,
         "suspended": false
       },
       {
         "team": "SILVERMAN'S XI",
-        "probability_pct": 13.491666666666667,
+        "probability_pct": 13.483333333333333,
         "odds": 7.06,
         "suspended": false
       },
       {
         "team": "HARVEY FREKES",
-        "probability_pct": 10.316666666666666,
-        "odds": 9.23,
+        "probability_pct": 10.308333333333334,
+        "odds": 9.24,
         "suspended": false
       },
       {
         "team": "KALLO FC",
-        "probability_pct": 7.966666666666667,
-        "odds": 11.95,
+        "probability_pct": 7.958333333333333,
+        "odds": 11.97,
         "suspended": false
       },
       {
@@ -18879,8 +18879,8 @@
       },
       {
         "team": "SAUCE FC",
-        "probability_pct": 6.35,
-        "odds": 15.0,
+        "probability_pct": 6.341666666666667,
+        "odds": 15.02,
         "suspended": false
       },
       {
@@ -18903,8 +18903,8 @@
       },
       {
         "team": "THE DRONE POLICE",
-        "probability_pct": 2.058333333333333,
-        "odds": 46.27,
+        "probability_pct": 2.05,
+        "odds": 46.46,
         "suspended": false
       },
       {
@@ -18939,8 +18939,8 @@
       },
       {
         "team": "JUAN EL MAGICO FC",
-        "probability_pct": 0.7833333333333333,
-        "odds": 121.58,
+        "probability_pct": 0.775,
+        "odds": 122.89,
         "suspended": false
       },
       {
@@ -19185,7 +19185,7 @@
       },
       {
         "team": "THE BEAU-CHAMPS",
-        "probability_pct": 0.03333333333333333,
+        "probability_pct": 0.08333333333333333,
         "odds": 1001,
         "suspended": false
       },
@@ -19215,7 +19215,7 @@
       },
       {
         "team": "RUBY FC",
-        "probability_pct": 0.041666666666666664,
+        "probability_pct": 0.06666666666666667,
         "odds": 1001,
         "suspended": false
       },
@@ -19241,7 +19241,7 @@
     "26": [
       {
         "team": "STAIRWAY TO EVANS",
-        "probability_pct": 26.125,
+        "probability_pct": 26.116666666666667,
         "odds": 3.65,
         "suspended": false
       },
@@ -19259,8 +19259,8 @@
       },
       {
         "team": "BC UNITED ZEBRAS",
-        "probability_pct": 7.941666666666666,
-        "odds": 11.99,
+        "probability_pct": 7.933333333333334,
+        "odds": 12.0,
         "suspended": false
       },
       {
@@ -19271,8 +19271,8 @@
       },
       {
         "team": "KALLO FC",
-        "probability_pct": 7.825,
-        "odds": 12.17,
+        "probability_pct": 7.816666666666666,
+        "odds": 12.18,
         "suspended": false
       },
       {
@@ -19283,8 +19283,8 @@
       },
       {
         "team": "SPOONERS FC",
-        "probability_pct": 3.441666666666667,
-        "odds": 27.67,
+        "probability_pct": 3.433333333333333,
+        "odds": 27.74,
         "suspended": false
       },
       {
@@ -19583,7 +19583,7 @@
       },
       {
         "team": "THE BEAU-CHAMPS",
-        "probability_pct": 0.041666666666666664,
+        "probability_pct": 0.058333333333333334,
         "odds": 1001,
         "suspended": false
       },
@@ -19613,7 +19613,7 @@
       },
       {
         "team": "RUBY FC",
-        "probability_pct": 0.016666666666666666,
+        "probability_pct": 0.03333333333333333,
         "odds": 1001,
         "suspended": false
       },
