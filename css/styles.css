@@ -534,3 +534,18 @@ table.bb-table td{padding:8px;border-bottom:1px solid #333;vertical-align:top;co
 }
 .bb-empty-state{border-style:solid;}
 .bb-loading-state{border-style:dashed;}
+
+
+/* Shared section-heading rhythm for primary content sections. Keep the
+   treatment opt-in so competition-specific and compact headings retain
+   their own hierarchy and spacing. */
+.bb-section-heading{
+  margin:0 0 10px;
+  max-width:100%;
+  color:var(--bb-text);
+  font-size:clamp(20px, calc(20px + 0.45vw), 23px);
+  font-weight:700;
+  line-height:1.25;
+  overflow-wrap:anywhere;
+  text-wrap:pretty;
+}
