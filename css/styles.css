@@ -549,3 +549,7 @@ table.bb-table td{padding:8px;border-bottom:1px solid #333;vertical-align:top;co
   overflow-wrap:anywhere;
   text-wrap:pretty;
 }
+
+
+/* Consistent vertical rhythm for cards in stacked content flows. */
+.bb-card--spaced{margin-bottom:1rem;}
