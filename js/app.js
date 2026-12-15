@@ -2245,7 +2245,7 @@
     const round=rounds.find(r=>!isRoundBlocked(r)) ?? rounds[0] ?? null;
     const portalButton=`<button class="bb-btn ghost" data-cup-portal-all>Open FA Cup hub</button>`;
     if(round===null)return `<section style="margin:20px 0;">
-      <h3>FA Cup · Featured matches</h3>
+      <h3 class="bb-section-heading">FA Cup · Featured matches</h3>
       <div class="bb-card"><p>The next official draw is on its way. Featured matches will appear when the fixtures are entered.</p>${portalButton}</div>
     </section>`;
 
@@ -2304,7 +2304,7 @@
     }).join('');
 
     return `<section style="margin:20px 0;">
-      <h3>FA Cup · Featured matches</h3>
+      <h3 class="bb-section-heading">FA Cup · Featured matches</h3>
       <p style="color:#9a9a9a;">Round ${round} · ${esc(stage)}${isRoundBlocked(round)?' · Betting closed':''}</p>
       ${cards}${portalButton}
       <p style="font-size:13px;color:#9a9a9a;">${complete.length?'Roddy comparison uses published scores from rounds '+complete.join(', ')+'.':'Roddy comparison starts once a prior round has scores for every team.'} Historical meetings use Bilbbet’s recorded H2H history. Features are not boosted unless separately labelled.</p>
@@ -5668,7 +5668,7 @@
       TABS.map(t => `<div class="bb-tab ${state.adminSubTab===t.key?'active':''}" data-adminsubtab="${t.key}" style="font-size:clamp(18px, calc(18px + 0.4vw), 21px);padding:7px 12px;position:relative;">${t.label}${t.flag?' <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffdd00;margin-left:4px;"></span>':''}</div>`).join('') +
       '</div>';
 
-    const SEASON_HTML = `\n      <h3 style="margin-top:0;">Season progress</h3>
+    const SEASON_HTML = `\n      <h3 class="bb-section-heading">Season progress</h3>
       <div class="bb-card" style="margin-bottom:1.5rem;">
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
           <span style="font-size:clamp(18px, calc(18px + 0.4vw), 21px);color:#9a9a9a;">Next round to be played:</span>
