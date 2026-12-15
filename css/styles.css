@@ -45,6 +45,9 @@
 .bb-btn.ghost:hover:not(:disabled){background:var(--bb-card-bg-alt);}
 .bb-btn:focus-visible{outline:2px solid var(--bb-accent);outline-offset:3px;}
 .bb-btn:active:not(:disabled){transform:translateY(1px);}
+/* Compact, consistent sizing for the admin action controls. */
+.bb-btn--admin{padding:8px 14px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);}
+.bb-btn--admin-compact{padding:5px 10px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);}
 @media(prefers-reduced-motion:no-preference){
   .bb-btn{transition:background-color .12s ease,border-color .12s ease,transform .08s ease;}
 }
