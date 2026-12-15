@@ -5764,8 +5764,8 @@
           </label>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="bb-btn ghost" id="close-betting-btn" ${!state.roundBettingOpen?'disabled':''} style="padding:8px 14px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">Close betting now</button>
-          <button class="bb-btn" id="reopen-betting-btn" ${state.roundBettingOpen?'disabled':''} style="padding:8px 14px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">Reopen betting</button>
+          <button class="bb-btn ghost bb-btn--admin" id="close-betting-btn" ${!state.roundBettingOpen?'disabled':''}>Close betting now</button>
+          <button class="bb-btn bb-btn--admin" id="reopen-betting-btn" ${state.roundBettingOpen?'disabled':''}>Reopen betting</button>
         </div>
         <p style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#9a9a9a;margin:10px 0 6px;">"H2H only" affects this round's H2H, leading-at, and win/lose-the-round markets, leaving season-long futures bettable. "Entire betting markets" also locks division/Roddy/cup futures until reopened. Either way, the affected round's H2H fixture list is hidden (not just unclickable) while closed.</p>
         <div style="border-top:1px solid var(--bb-border);margin-top:12px;padding-top:12px;">
@@ -5783,8 +5783,8 @@
         <p style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#9a9a9a;margin:0 0 8px;">One fixture per line, home team and away team separated by a comma (or "vs"). Saved as a runtime override \u2014 no redeploy needed \u2014 and used for Round 1 Eliza Cup in place of the projected schedule. Paste the CSV export straight in once the sheet's filled out; a header line naming the columns is ignored.</p>
         <textarea class="bb-input" id="r1-fixture-import" rows="8" placeholder="Harvey Frekes, Jarvis Zebras&#10;Give Us Wang vs Kallo FC&#10;..." style="width:100%;font-family:monospace;margin-bottom:8px;">${esc(state.r1FixtureImportText||'')}</textarea>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <button class="bb-btn" id="import-r1-fixtures-btn" style="padding:8px 14px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">Import fixtures</button>
-          <button class="bb-btn ghost" id="clear-r1-fixtures-btn" style="padding:8px 14px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">Clear override</button>
+          <button class="bb-btn bb-btn--admin" id="import-r1-fixtures-btn">Import fixtures</button>
+          <button class="bb-btn ghost bb-btn--admin" id="clear-r1-fixtures-btn">Clear override</button>
           <span style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#9a9a9a;">${(state.r1FixtureOverride && state.r1FixtureOverride.length) ? state.r1FixtureOverride.length + ' fixture(s) currently imported' : 'No override \u2014 using projected schedule'}</span>
         </div>
       </div>
@@ -5797,7 +5797,7 @@
         <p style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#9a9a9a;margin:0 0 10px;">
           Published per-division fixture confirmations govern the official schedule. This legacy fallback is only for fixtures without a published confirmation; it does not need switching on every round. Custom Matchup is unaffected.
         </p>
-        <button class="bb-btn ${state.h2hRealScheduleConfirmed?'ghost':''}" id="toggle-h2h-schedule-confirmed-btn" style="padding:8px 14px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">${state.h2hRealScheduleConfirmed?'Revert to interim market':'Mark real schedule as confirmed'}</button>
+        <button class="bb-btn ${state.h2hRealScheduleConfirmed?'ghost':''} bb-btn--admin" id="toggle-h2h-schedule-confirmed-btn">${state.h2hRealScheduleConfirmed?'Revert to interim market':'Mark real schedule as confirmed'}</button>
       </div>
       <h3>Election betting</h3>
       <div class="bb-card" style="margin-bottom:1.5rem;">
@@ -5808,7 +5808,7 @@
         <p style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#9a9a9a;margin:0 0 10px;">
           Separate from the round-betting open/close toggle above \u2014 these are unrelated markets, so closing one never affects the other.
         </p>
-        <button class="bb-btn ${state.electionBettingOpen?'':'ghost'}" id="toggle-election-betting-btn" style="padding:8px 14px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">${state.electionBettingOpen?'Close election betting':'Reopen election betting'}</button>
+        <button class="bb-btn ${state.electionBettingOpen?'':'ghost'} bb-btn--admin" id="toggle-election-betting-btn">${state.electionBettingOpen?'Close election betting':'Reopen election betting'}</button>
       </div>
       </details>
       <details id="admin-simulation-reminder" style="margin-bottom:16px;" ${state.oddsRefreshRequested?'open':''}>
@@ -5820,7 +5820,7 @@
         </p>
         ${state.oddsRefreshRequested
           ? `<div style="display:flex;align-items:center;gap:10px;"><span class="bb-pill" style="background:#4a3a10;color:#ffdd00;">Requested</span><button class="bb-btn ghost" id="clear-odds-refresh-btn" style="padding:6px 12px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">Clear</button></div>`
-          : `<button class="bb-btn ghost" id="request-odds-refresh-btn" style="padding:8px 14px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">Flag odds as needing a refresh</button>`}
+          : `<button class="bb-btn ghost bb-btn--admin" id="request-odds-refresh-btn">Flag odds as needing a refresh</button>`}
       </div>
       </details>
 `;
@@ -5852,10 +5852,10 @@
             <div style="display:flex;gap:6px;align-items:flex-end;margin-top:8px;flex-wrap:wrap;">
               <div style="flex:1;min-width:140px;">${teamSearchInput('cup-team-a-'+idSafe(comp), '', 'Team A\u2026')}</div>
               <div style="flex:1;min-width:140px;">${teamSearchInput('cup-team-b-'+idSafe(comp), '', 'Team B\u2026')}</div>
-              <button class="bb-btn" data-add-cupfixture="${esc(comp)}" style="padding:8px 14px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">Add</button>
+              <button class="bb-btn bb-btn--admin" data-add-cupfixture="${esc(comp)}">Add</button>
               <div style="min-width:90px;"><label style="display:block;font-size:clamp(16px, calc(16px + 0.4vw), 19px);color:#9a9a9a;">Round</label><input class="bb-input" type="number" min="1" max="26" step="1" id="cup-round-${idSafe(comp)}" value="${esc(state.currentRound)}" style="width:90px;"/></div>
-              ${(state.cupFixtures[comp]||[]).length ? `<button class="bb-btn ghost" data-clear-cupround="${esc(comp)}" style="padding:8px 14px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">Remove all for this round</button>` : ''}
-              ${(state.cupFixtures[comp]||[]).length ? `<button class="bb-btn ghost" data-clear-cupfixtures="${esc(comp)}" style="padding:8px 14px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">Clear all</button>` : ''}
+              ${(state.cupFixtures[comp]||[]).length ? `<button class="bb-btn ghost bb-btn--admin" data-clear-cupround="${esc(comp)}">Remove all for this round</button>` : ''}
+              ${(state.cupFixtures[comp]||[]).length ? `<button class="bb-btn ghost bb-btn--admin" data-clear-cupfixtures="${esc(comp)}">Clear all</button>` : ''}
             </div>
             <details style="margin-top:10px;"><summary style="cursor:pointer;color:#9a9a9a;">Bulk add fixtures for one round</summary>
               <p style="font-size:clamp(16px, calc(16px + 0.4vw), 19px);color:#9a9a9a;margin:6px 0;">Uses the Round box above. One fixture per line, written <em>Team A v Team B</em>. Every team name must match a real team, or nothing is added.</p>
@@ -5886,8 +5886,8 @@
               </div>
               <div style="flex:1;min-width:140px;">${teamSearchInput('playoff-team-a-'+idSafe(div), '', 'Team A\u2026')}</div>
               <div style="flex:1;min-width:140px;">${teamSearchInput('playoff-team-b-'+idSafe(div), '', 'Team B\u2026')}</div>
-              <button class="bb-btn" data-add-playofffixture="${esc(div)}" style="padding:8px 14px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">Add</button>
-              ${(state.playoffFixtures[div]||[]).length ? `<button class="bb-btn ghost" data-clear-playofffixtures="${esc(div)}" style="padding:8px 14px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">Clear all</button>` : ''}
+              <button class="bb-btn bb-btn--admin" data-add-playofffixture="${esc(div)}">Add</button>
+              ${(state.playoffFixtures[div]||[]).length ? `<button class="bb-btn ghost bb-btn--admin" data-clear-playofffixtures="${esc(div)}">Clear all</button>` : ''}
             </div>
           </div>`).join('')}
         <p style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#9a9a9a;margin-top:4px;">Rounds 24-26 are the playoff weeks for Division 2/3 (no regular H2H fixtures those weeks) -- set matchups here once the bracket's known.</p>
@@ -6059,8 +6059,8 @@
               <div style="font-size:clamp(18px, calc(18px + 0.4vw), 21px);margin-bottom:6px;">${esc(s.text)} <span style="color:#8a8a8a;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">(from ${esc(s.submittedBy)})</span></div>
               <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
                 <input class="bb-input" id="suggestion-price-${s.id}" type="number" step="0.01" min="1.01" placeholder="Odds to set" style="width:110px;padding:5px 8px;"/>
-                <button class="bb-btn" data-approve-suggestion="${s.id}" style="padding:5px 10px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">Approve &amp; add</button>
-                <button class="bb-btn ghost" data-reject-suggestion="${s.id}" style="padding:5px 10px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">Reject</button>
+                <button class="bb-btn bb-btn--admin-compact" data-approve-suggestion="${s.id}">Approve &amp; add</button>
+                <button class="bb-btn ghost bb-btn--admin-compact" data-reject-suggestion="${s.id}">Reject</button>
               </div>
             </div>`).join('');
         })()}
@@ -6070,7 +6070,7 @@
       ${!pending.length ? '<p style="color:#9a9a9a;font-size:clamp(18px, calc(18px + 0.4vw), 21px);">Nothing waiting on approval.</p>' : `
       <div class="bb-card" style="padding:0;overflow:hidden;margin-bottom:1.5rem;">
         ${pending.length > 1 ? `<div style="padding:10px 14px;border-bottom:1px solid #3d3d3d;">
-          <button class="bb-btn ghost" id="approve-all-btn" style="padding:5px 10px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">Approve all ${pending.length}</button>
+          <button class="bb-btn ghost bb-btn--admin-compact" id="approve-all-btn">Approve all ${pending.length}</button>
         </div>` : ''}
         ${pending.map((u,i) => {
           const carry = u.dormantCarry || 0;
@@ -6079,8 +6079,8 @@
           <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;${i<pending.length-1?'border-bottom:1px solid #3d3d3d;':''}">
             <span>${esc(u.username)} ${carry ? `<span style="color:#9a9a9a;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">(carry: ${fmt(carry)})</span>` : ''}</span>
             <span style="display:flex;gap:6px;">
-              <button class="bb-btn" data-regstatus="${esc(u.username)}|APPROVED" style="padding:5px 10px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">Approve (fund ${fmt(totalOnApproval)})</button>
-              <button class="bb-btn ghost" data-regstatus="${esc(u.username)}|REJECTED" style="padding:5px 10px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">Reject</button>
+              <button class="bb-btn bb-btn--admin-compact" data-regstatus="${esc(u.username)}|APPROVED">Approve (fund ${fmt(totalOnApproval)})</button>
+              <button class="bb-btn ghost bb-btn--admin-compact" data-regstatus="${esc(u.username)}|REJECTED">Reject</button>
             </span>
           </div>`;
         }).join('')}
@@ -6102,13 +6102,13 @@
                 <td>${fmt(u.balance)}</td>
                 <td style="display:flex;gap:6px;align-items:center;">
                   <input class="bb-input" type="number" placeholder="+/- clams" id="adj-${esc(u.username)}" style="width:110px;padding:5px 8px;"/>
-                  <button class="bb-btn ghost" data-adjust-user="${esc(u.username)}" style="padding:5px 10px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">Apply</button>
+                  <button class="bb-btn ghost bb-btn--admin-compact" data-adjust-user="${esc(u.username)}">Apply</button>
                 </td>
                 <td style="display:flex;gap:4px;flex-wrap:wrap;">
                   ${u.isAdmin || u.status==='RESET' ? '' : (u.status==='KICKED'
-                    ? `<button class="bb-btn ghost" data-regstatus="${esc(u.username)}|APPROVED" style="padding:5px 10px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">Unkick</button>`
-                    : `<button class="bb-btn ghost" data-kick-user="${esc(u.username)}" style="padding:5px 10px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">Kick</button>`)}
-                  ${u.isAdmin || u.status==='RESET' ? '' : `<button class="bb-btn ghost" data-reset-registration="${esc(u.username)}" style="padding:5px 10px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">Reset PIN</button>`}
+                    ? `<button class="bb-btn ghost bb-btn--admin-compact" data-regstatus="${esc(u.username)}|APPROVED">Unkick</button>`
+                    : `<button class="bb-btn ghost bb-btn--admin-compact" data-kick-user="${esc(u.username)}">Kick</button>`)}
+                  ${u.isAdmin || u.status==='RESET' ? '' : `<button class="bb-btn ghost bb-btn--admin-compact" data-reset-registration="${esc(u.username)}">Reset PIN</button>`}
                   ${u.isAdmin ? '' : `<button class="bb-btn ghost" data-delete-account="${esc(u.username)}" style="padding:5px 10px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:var(--bb-danger);border-color:var(--bb-danger);">Delete</button>`}
                 </td>
               </tr>`).join('')}
