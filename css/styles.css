@@ -511,3 +511,26 @@ table.bb-table td{padding:8px;border-bottom:1px solid #333;vertical-align:top;co
   .bb-tabs-row{display:none !important;}
   .bb-tabs-mobile{display:block;}
 }
+
+
+/* Consistent empty and loading messages. Keep them quiet and readable on
+   the existing dark cards without changing the content or state logic. */
+.bb-empty-state,
+.bb-loading-state{
+  box-sizing:border-box;
+  display:block;
+  width:100%;
+  max-width:100%;
+  margin:8px 0;
+  padding:12px 14px;
+  border:1px dashed var(--bb-border-light);
+  border-radius:8px;
+  background:var(--bb-card-bg);
+  color:var(--bb-text-muted);
+  font-size:clamp(17px, calc(17px + 0.35vw), 20px);
+  line-height:1.4;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+.bb-empty-state{border-style:solid;}
+.bb-loading-state{border-style:dashed;}
