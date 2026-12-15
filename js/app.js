@@ -2881,7 +2881,7 @@
             ${FEEDBACK_OPTIONS.map(opt => `<option value="${esc(opt)}" ${state.feedbackCategory===opt?'selected':''}>${esc(opt)}</option>`).join('')}
             <option value="OTHER" ${isOther?'selected':''}>Other (tell us yourself)</option>
           </select>
-          ${isOther ? `<textarea id="feedback-other-text" placeholder="Go on, let it out." style="width:100%;min-height:90px;background:#2a2a2a;border:1px solid #3d3d3d;border-radius:6px;color:#eee;padding:8px;font-size:clamp(18px, calc(18px + 0.4vw), 21px);box-sizing:border-box;margin-bottom:10px;">${esc(state.feedbackOtherText)}</textarea>` : ''}
+          ${isOther ? `<textarea class="bb-input" id="feedback-other-text" placeholder="Go on, let it out." style="min-height:90px;margin-bottom:10px;">${esc(state.feedbackOtherText)}</textarea>` : ''}
           <button class="bb-btn" id="submit-feedback-btn" style="width:100%;">File complaint</button>
         </div>
       </div>`;
