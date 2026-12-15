@@ -2401,9 +2401,9 @@
       ${renderPointProjection(state.currentRound)}
       <h3 style="margin-top:0;">Boosty Boys · Featured fixtures</h3>
       ${fixtureCards}
-      <h3>Featured futures</h3>
+      <h3 class="bb-section-heading">Featured futures</h3>
       ${futureCards}
-      <h3>Mr Median Special</h3>
+      <h3 class="bb-section-heading">Mr Median Special</h3>
       ${(() => {
         const specials = state.homeMedianSpecialsRound === state.currentRound ? state.homeMedianSpecialsData : null;
         if(specials === null) return `<div class="bb-card" style="text-align:center;padding:1.5rem;color:#9a9a9a;">Loading Mr Median specials&hellip;</div>`;
@@ -4727,7 +4727,7 @@
   }
   function renderPublicBetLedger(){
     const f=state.publicBetsFilters,select=(name,items)=>`<label>${esc(name)}<select class="bb-select" name="${name.toLowerCase()}" style="display:block;min-width:125px;">${items.map(([value,label])=>`<option value="${esc(value)}" ${String(f[name.toLowerCase()])===String(value)?'selected':''}>${esc(label)}</option>`).join('')}</select></label>`;
-    let html=`<h3>Betting Ledger</h3><p style="color:var(--bb-text-muted);">Everyone’s bets, with the odds accepted when placed. Public viewing only. Manage your own bets in My Bets.</p>
+    let html=`<h3 class="bb-section-heading">Betting Ledger</h3><p style="color:var(--bb-text-muted);">Everyone’s bets, with the odds accepted when placed. Public viewing only. Manage your own bets in My Bets.</p>
       <form id="public-bets-filters" class="bb-card" style="display:flex;gap:10px;align-items:end;flex-wrap:wrap;">
       <label>Punter<input class="bb-input" name="punter" value="${esc(f.punter)}" placeholder="Search punter" style="display:block;max-width:200px;"></label>
       ${select('Status',[['ALL','All statuses'],['PENDING','Pending'],['WON','Won'],['LOST','Lost'],['VOID','Void'],['CASHED_OUT','Cashed out']])}
@@ -5474,7 +5474,7 @@
   function renderSpecialsTab(){
     if((curtainDown() || partialRelease()) && state.specialsSubTab !== 'novelty') state.specialsSubTab = 'novelty';
     if(state.novelty === null) return '<p style="color:#9a9a9a;">Loading&hellip;</p>';
-    let html = '<h3 style="margin-top:0;">Specials</h3>' + specialsSubTabBar();
+    let html = '<h3 class="bb-section-heading">Specials</h3>' + specialsSubTabBar();
 
     if(state.specialsSubTab === 'streaks')return html+renderStreakSpecials();
     if(state.specialsSubTab === 'round'){
@@ -5611,7 +5611,7 @@
           </div>`).join('')}
         </div>`;
     }
-    return '<h3 style="margin-top:0;">Site stats</h3>' +
+    return '<h3 class="bb-section-heading">Site stats</h3>' +
       `<div class="bb-card" style="margin-bottom:1.25rem;display:flex;gap:20px;flex-wrap:wrap;">
         <div><div style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#9a9a9a;">Total clams wagered</div><div style="font-size:clamp(21px, calc(21px + 0.4vw), 24px);font-weight:600;">${fmt(s.totalWagered)}</div></div>
         <div><div style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#9a9a9a;">Bets placed</div><div style="font-size:clamp(21px, calc(21px + 0.4vw), 24px);font-weight:600;">${s.totalBets}</div></div>
