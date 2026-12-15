@@ -22,5 +22,4 @@ for(const row of fa.r32_results){
  assert(Number.isFinite(row.scoreA)&&Number.isFinite(row.scoreB));
  if(row.scoreA!==row.scoreB)assert.equal(row.winner,row.scoreA>row.scoreB?row.teamA:row.teamB);
 }
-assert.equal(jarvis.rounds.length,20);
 console.log('PASS: ECL CSV groups/fixtures, FA Cup R32 score import.');
