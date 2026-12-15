@@ -1834,7 +1834,7 @@
     }).filter(Boolean);
     if(!rows.length)return '';
     const note=proj.byes.length?proj.byes.join(' and ')+' on a bye.':proj.doubles.length?proj.doubles.join(' and ')+' have a double gameweek.':'Standard round: every A-League club plays once.';
-    return `<div class="bb-card" style="margin-bottom:1rem;">
+    return `<div class="bb-card bb-card--spaced" style="">
       <h3 style="margin:0 0 8px;">Round ${Number(round)} projected scores by division</h3>
       ${rows.join('')}
       <p style="color:#9a9a9a;margin:12px 0 0;">${esc(note)} Each projection uses that division’s own average from complete prior rounds (minimum three), not an overall competition median. These are score guides, not betting lines.</p>
@@ -3194,7 +3194,7 @@
   function renderLeadingAtMarket(scopeKey){
     // scopeKey is a division name, or 'RODDY' for the open-field standings
     const round = state.leadingAtRound;
-    const picker = `<div class="bb-card" style="margin-bottom:1rem;display:flex;align-items:center;gap:10px;">
+    const picker = `<div class="bb-card bb-card--spaced" style="display:flex;align-items:center;gap:10px;">
         <span style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#9a9a9a;">Round</span>
         <select class="bb-select" id="leadingat-round" style="width:170px;">${roundOptions(state.leadingAtRound)}</select>
       </div>
@@ -3548,7 +3548,7 @@
         <span>${esc(label)} <span style="color:#9a9a9a;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">(${pct.toFixed(1)}%)</span></span>
         <span class="bb-odds">${formatOdds(odds)}</span></div>`;
     }
-    return `<div class="bb-card" style="margin-bottom:1rem;">
+    return `<div class="bb-card bb-card--spaced" style="">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
         <span class="bb-pill" style="background:#4a3a10;color:#ffdd00;">Round ${m.round}</span>
       </div>
@@ -3950,7 +3950,7 @@
     // here is always the read-only, locked view -- isRoundBlocked already
     // guarantees that).
     const lastPlayedForBrowse = state.currentRound - 1;
-    const roundBrowser = lastPlayedForBrowse >= 1 ? `<div class="bb-card" style="margin-bottom:1rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    const roundBrowser = lastPlayedForBrowse >= 1 ? `<div class="bb-card bb-card--spaced" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <span style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#9a9a9a;">Viewing</span>
         <select class="bb-select" id="tipping-view-round" style="width:170px;">
           <option value="" ${!viewingPast?'selected':''}>This week (Round ${state.currentRound})</option>
@@ -3988,13 +3988,13 @@
     const medianCap = medianTier ? mrMedianPickCap(mrMedianTier(medianTier)) : 0;
     const medianCount = medianTier ? mrMedianTeamCount(mrMedianTier(medianTier)) : 0;
     const mrMedianNote = medianTier
-      ? `<div class="bb-card" style="margin-bottom:1rem;padding:12px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);line-height:1.6;color:#cfcfcf;">
+      ? `<div class="bb-card bb-card--spaced" style="padding:12px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);line-height:1.6;color:#cfcfcf;">
           <strong style="color:#eee;">What's "Mr Median"?</strong> Round 1 tips use this tier's median while Eliza's draw is provisional and Div 2/3 have no regular fixtures. The median is the middle score across all ${medianCount} teams${activeSection.divs.length > 1 ? ' in the combined tier' : ''} once everyone's score is in. Tick teams you expect to score <em>above</em> it, up to ${medianCap} picks. Correctly picking every team above the median earns the perfect-round reward; a tie at the median can reduce that number.
         </div>`
       : '';
 
     if(locked){
-      const rewardBanner = state.tippingRewardBanner ? `<div class="bb-card" style="margin-bottom:1rem;background:#3a3320;display:flex;justify-content:space-between;align-items:center;">
+      const rewardBanner = state.tippingRewardBanner ? `<div class="bb-card bb-card--spaced" style="background:#3a3320;display:flex;justify-content:space-between;align-items:center;">
           <span style="font-size:clamp(18px, calc(18px + 0.4vw), 21px);">${esc(state.tippingRewardBanner)}</span>
           <span id="dismiss-reward-banner" style="cursor:pointer;color:#9a9a9a;padding:10px;margin:-10px;display:inline-block;">&times;</span>
         </div>` : '';
@@ -4007,7 +4007,7 @@
         const [div, idxStr] = key.split('|');
         (byDiv[div] = byDiv[div] || []).push({ idx: parseInt(idxStr,10), ...state.tippingData.picks[key] });
       }
-      const readOnly = Object.entries(byDiv).map(([div, picks]) => `<div class="bb-card" style="margin-bottom:1rem;">
+      const readOnly = Object.entries(byDiv).map(([div, picks]) => `<div class="bb-card bb-card--spaced" style="">
           <strong style="font-size:clamp(18px, calc(18px + 0.4vw), 21px);">${esc(div.replace(' (D1)',''))}</strong>
           <div style="margin-top:6px;">${picks.map(p => `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #333333;font-size:clamp(18px, calc(18px + 0.4vw), 21px);">
               <span>${teamLogo(p.team,18)}${esc(p.team)}</span><span style="color:#ffdd00;font-weight:600;">${formatOdds(p.odds)}</span>
@@ -4015,9 +4015,9 @@
         </div>`).join('');
       loadPerfectRoundStatus(round, activeSection); // async -- fires off the check, re-renders itself if it turns out to be a hit
       const perfectBadge = (state.user && !state.user.isAdmin && state.perfectRoundStatus[state.user.username.toLowerCase() + '|' + round + '|' + activeSection.key])
-        ? `<div class="bb-card" style="margin-bottom:1rem;background:#2a3a20;text-align:center;padding:10px;font-size:clamp(18px, calc(18px + 0.4vw), 21px);color:#8fc98f;">\u2705 Perfect round in ${esc(activeSection.label)} for Round ${round}!</div>`
+        ? `<div class="bb-card bb-card--spaced" style="background:#2a3a20;text-align:center;padding:10px;font-size:clamp(18px, calc(18px + 0.4vw), 21px);color:#8fc98f;">\u2705 Perfect round in ${esc(activeSection.label)} for Round ${round}!</div>`
         : '';
-      return subTabs + intro + roundBrowser + sectionBar + mrMedianNote + rewardBanner + perfectBadge + `<div class="bb-card" style="text-align:center;padding:1rem;color:#9a9a9a;margin-bottom:1rem;">\u{1F512} ${adminParticipationBlocked()?'Admin account — read-only':viewingPast?`Round ${round} is over`:`Tipping is closed for Round ${round}`} \u2014 here's what you confirmed:</div>` + readOnly + renderAllTipstersTable(round, activeSection);
+      return subTabs + intro + roundBrowser + sectionBar + mrMedianNote + rewardBanner + perfectBadge + `<div class="bb-card bb-card--spaced" style="text-align:center;padding:1rem;color:#9a9a9a;">\u{1F512} ${adminParticipationBlocked()?'Admin account — read-only':viewingPast?`Round ${round} is over`:`Tipping is closed for Round ${round}`} \u2014 here's what you confirmed:</div>` + readOnly + renderAllTipstersTable(round, activeSection);
     }
 
     const divsWithFixtures = activeSection.divs.filter(d => divisionFixtureCount(d, round) > 0);
@@ -4029,7 +4029,7 @@
       const noFixtureNotice = waitingForDraw
         ? 'Division tips will open when the official fixture draw is published. Any earlier provisional tips must be checked and confirmed again.'
         : 'No ' + activeSection.label + ' fixtures scheduled this round.';
-      const confirmBar = `<div class="bb-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:1rem;">
+      const confirmBar = `<div class="bb-card bb-card--spaced" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
           <span style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#9a9a9a;">${pendingCount} tip${pendingCount!==1?'s':''} selected across all sections${dirty?' \u2014 not yet saved':''}</span>
           <button class="bb-btn" id="confirm-tips-btn" ${dirty?'':'disabled'}>Confirm tips</button>
         </div>`;
@@ -4072,7 +4072,7 @@
         </div>`;
       }).join('');
       const doneStored = divisionTipsCompleted(div, round);
-      return `<div class="bb-card" style="margin-bottom:1rem;">
+      return `<div class="bb-card bb-card--spaced" style="">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
           <strong style="font-size:clamp(18px, calc(18px + 0.4vw), 21px);">${esc(div.replace(' (D1)',''))}</strong>
           <span style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#9a9a9a;">${doneStored}/${fixtures.length} confirmed</span>
@@ -4085,7 +4085,7 @@
     // combined -- e.g. both 2A and 2B together for the Div 2 sub-tab), only
     // offered once every fixture in the section has a confirmed tip.
     const sectionStatus = sectionTipsStatus(activeSection.divs, round);
-    const sectionMultiCard = sectionStatus.allConfirmed ? `<div class="bb-card" style="margin-bottom:1rem;background:#3a3320;">
+    const sectionMultiCard = sectionStatus.allConfirmed ? `<div class="bb-card bb-card--spaced" style="background:#3a3320;">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <span style="font-size:clamp(18px, calc(18px + 0.4vw), 21px);">\u{1F3AF} Perfect round for ${esc(activeSection.label)} \u2014 ${sectionStatus.confirmedCount} legs</span>
           <span style="font-size:clamp(21px, calc(21px + 0.4vw), 24px);font-weight:800;color:#ffdd00;">${sectionStatus.combinedOdds.toFixed(2)}</span>
@@ -4093,7 +4093,7 @@
         <button class="bb-btn" data-make-multi="${esc(activeSection.key)}" data-multi-stake="10" style="width:100%;margin-top:10px;">Bet this multi \u2014 10 clams</button>
       </div>` : '';
 
-    const confirmBar = `<div class="bb-card" style="position:sticky;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:1rem;">
+    const confirmBar = `<div class="bb-card bb-card--spaced" style="position:sticky;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:10px;">
         <span style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#9a9a9a;">${pendingCount} tip${pendingCount!==1?'s':''} selected across all sections${dirty?' \u2014 not yet saved':''}</span>
         <button class="bb-btn" id="confirm-tips-btn" ${dirty?'':'disabled'}>Confirm tips</button>
       </div>`;
@@ -4179,13 +4179,13 @@
           </div>`;
       }).filter(Boolean);
       const ownPicks = rows.length
-        ? `<div class="bb-card" style="margin-bottom:1rem;"><strong style="font-size:clamp(18px, calc(18px + 0.4vw), 21px);">Your picks</strong>${rows.join('')}</div>`
-        : `<div class="bb-card" style="text-align:center;padding:2rem 1rem;color:#9a9a9a;margin-bottom:1rem;">You didn't confirm any pre-season picks.</div>`;
+        ? `<div class="bb-card bb-card--spaced" style=""><strong style="font-size:clamp(18px, calc(18px + 0.4vw), 21px);">Your picks</strong>${rows.join('')}</div>`
+        : `<div class="bb-card bb-card--spaced" style="text-align:center;padding:2rem 1rem;color:#9a9a9a;">You didn't confirm any pre-season picks.</div>`;
       return intro + adminResultsSection + ownPicks + renderAllPreseasonPicks();
     }
 
     const dirty = JSON.stringify(state.preseasonPending) !== JSON.stringify(state.preseasonData.picks);
-    const group = (title, slots) => `<div class="bb-card" style="margin-bottom:1rem;">
+    const group = (title, slots) => `<div class="bb-card bb-card--spaced" style="">
         <strong style="font-size:clamp(18px, calc(18px + 0.4vw), 21px);display:block;margin-bottom:8px;">${esc(title)}</strong>
         ${slots.map(slot => {
           const options = preseasonSlotOptions(slot);
@@ -4220,7 +4220,7 @@
     const relegations = PRESEASON_SLOTS.filter(s => (!partialRelease() || s.divs?.every(availableDivision)) && s.key.startsWith('relegated|'));
     const promotions = PRESEASON_SLOTS.filter(s => (!partialRelease() || s.divs?.every(availableDivision)) && s.key.startsWith('promoted|'));
 
-    const confirmBar = `<div class="bb-card" style="position:sticky;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:1rem;">
+    const confirmBar = `<div class="bb-card bb-card--spaced" style="position:sticky;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:10px;">
         <span style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#9a9a9a;">${Object.values(state.preseasonPending).flat().length} pick${Object.values(state.preseasonPending).flat().length!==1?'s':''} selected${dirty?' \u2014 not yet saved':''}</span>
         <button class="bb-btn" id="confirm-preseason-btn" ${dirty?'':'disabled'}>Confirm picks</button>
       </div>`;
@@ -4237,7 +4237,7 @@
   // same options list (preseasonSlotOptions) so the two stay in sync
   // automatically as teams/odds data changes.
   function renderPreseasonAdminResults(){
-    return `<div class="bb-card" style="margin-bottom:1rem;border:1px solid #ffdd00;">
+    return `<div class="bb-card bb-card--spaced" style="border:1px solid #ffdd00;">
         <strong style="font-size:clamp(18px, calc(18px + 0.4vw), 21px);display:block;margin-bottom:8px;color:#ffdd00;">Admin: record final results</strong>
         <p style="font-size:clamp(16px, calc(16px + 0.4vw), 19px);color:#9a9a9a;margin-bottom:10px;">What actually happened, not a prediction -- this is what every punter's pre-season picks get scored against.</p>
         ${PRESEASON_SLOTS.filter(slot => !partialRelease() || slot.divs?.every(availableDivision)).map(slot => {
@@ -4290,7 +4290,7 @@
   }
 
   function prizeCard(title, amount, body, example){
-    return `<div class="bb-card" style="margin-bottom:1rem;">
+    return `<div class="bb-card bb-card--spaced" style="">
         <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
           <strong style="font-size:clamp(19px, calc(19px + 0.4vw), 22px);">${esc(title)}</strong>
           <span style="color:#ffdd00;font-weight:700;font-size:clamp(19px, calc(19px + 0.4vw), 22px);">${esc(amount)}</span>
@@ -4392,7 +4392,7 @@
       return kindBar + rewardNote + sectionTabs + table;
     }
     const viewRound = state.tippingLeaderboardRound || lastPlayed;
-    const controls = `<div class="bb-card" style="margin-bottom:1rem;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+    const controls = `<div class="bb-card bb-card--spaced" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
         <div style="display:flex;gap:4px;">
           <div class="bb-tab ${state.tippingLeaderboardMode==='WEEKLY'?'active':''}" data-tipping-lb-mode="WEEKLY" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:5px 10px;">Weekly</div>
           <div class="bb-tab ${state.tippingLeaderboardMode==='OVERALL'?'active':''}" data-tipping-lb-mode="OVERALL" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:5px 10px;">Overall</div>
@@ -4427,7 +4427,7 @@
       };
       const rows = LEADERBOARD_SORT_COLS.map(c => [c.label, findYou(c.key)]).filter(r => r[1] !== null);
       if(rows.length){
-        yourStanding = `<div class="bb-card" style="margin-bottom:1rem;border-color:#4a4a2a;">
+        yourStanding = `<div class="bb-card bb-card--spaced" style="border-color:#4a4a2a;">
             <strong style="font-size:clamp(18px, calc(18px + 0.4vw), 21px);color:#eee;">Your standing in this view</strong>
             <div style="margin-top:6px;">
               ${rows.map(([label, r]) => `<div style="display:flex;justify-content:space-between;padding:4px 0;font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#cfcfcf;">
@@ -4553,12 +4553,12 @@
     if(state.user && state.user.isAdmin && state.h2hSubTab === 'DIVISION 3A' && div3PoolPreviewTeams().length)
       return h2hSubTabBar() + renderDiv3PoolPreview(true);
     const stripe = divisionHeaderBanner(state.h2hSubTab);
-    const roundBar = `<div class="bb-card" style="margin-bottom:1rem;display:flex;align-items:center;gap:10px;">
+    const roundBar = `<div class="bb-card bb-card--spaced" style="display:flex;align-items:center;gap:10px;">
       <span style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#9a9a9a;">Round</span>
       <select class="bb-select" id="h2h-round" style="width:140px;">${roundOptions(state.h2hRound)}</select>
     </div>` + renderPointProjection(state.h2hRound);
     if(state.h2hSubTab === 'CUSTOM MATCHUP'){
-      return stripe + roundBar + h2hSubTabBar() + `<div class="bb-card" style="margin-bottom:1rem;">
+      return stripe + roundBar + h2hSubTabBar() + `<div class="bb-card bb-card--spaced" style="">
         <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;">
           <div style="flex:1;min-width:180px;"><span style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#9a9a9a;display:block;margin-bottom:4px;">Team A</span>
             ${teamSearchInput('team-a', state.teamA)}</div>
@@ -4568,7 +4568,7 @@
         </div>
         ${state.teamA && state.teamB && state.teamA===state.teamB ? '<p style="color:#c0604f;font-size:clamp(18px, calc(18px + 0.4vw), 21px);margin:8px 0 0;">Pick two different teams.</p>' : ''}
         ${(state.teamA && !ALL_TEAMS.includes(state.teamA)) || (state.teamB && !ALL_TEAMS.includes(state.teamB)) ? '<p style="color:#c0604f;font-size:clamp(18px, calc(18px + 0.4vw), 21px);margin:8px 0 0;">No match for that team name \u2014 pick one from the suggestions as you type.</p>' : ''}
-      </div><div class="bb-card" style="margin-bottom:1rem;">
+      </div><div class="bb-card bb-card--spaced" style="">
         <button class="bb-btn ghost" id="export-custom-h2h-csv" ${state.h2hCsvJob?'disabled':''}>${state.h2hCsvJob?'Preparing CSV…':'Download all matchup odds (CSV)'}</button>
         ${state.h2hCsvJob?'<button class="bb-btn ghost" id="cancel-h2h-csv" style="margin-left:8px;">Cancel</button>':''}
         <p style="color:#9a9a9a;font-size:14px;">Row club to win against the column club, for the selected round. CSV headings use club abbreviations; download the key below to match full names. Ordinary decimal win odds, without boosts; a draw is a separate outcome. Published prices are used where available, otherwise current model previews. Self-matchups are blank; unavailable markets are labelled. This is not a record of historical accepted odds.</p>
@@ -4754,14 +4754,14 @@
   }
   function renderMyBetsTab(){
     if(!state.user) return '<p style="color:#9a9a9a;">Log in to see your bets.</p>';
-    const prefsCard = `<div class="bb-card" style="margin-bottom:1rem;">
+    const prefsCard = `<div class="bb-card bb-card--spaced" style="">
         <h4 style="margin:0 0 8px;color:#9a9a9a;">Your preferences</h4>
         <label style="display:flex;align-items:flex-start;gap:8px;font-size:clamp(18px, calc(18px + 0.4vw), 21px);cursor:pointer;">
           <input type="checkbox" id="tip-reminder-toggle" ${state.user.tipReminderEnabled?'checked':''} style="margin-top:2px;"/>
           <span>Flag it for me on the Tipping tab if I haven't submitted my tips for the week.</span>
         </label>
       </div>`;
-    const txCard = `<div class="bb-card" style="margin-bottom:1rem;">
+    const txCard = `<div class="bb-card bb-card--spaced" style="">
         <div data-toggle-tx-history style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;">
           <h4 style="margin:0;color:#9a9a9a;">Balance history</h4>
           <span style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#9a9a9a;">${state.txHistoryExpanded?'Hide \u25B4':'Show \u25BE'}</span>
@@ -4770,7 +4770,7 @@
       </div>`;
     const h = state.user.historicalRecord;
     const careerBox = (h && h.totalBets > 0) ? `
-      <div class="bb-card" style="margin-bottom:1rem;">
+      <div class="bb-card bb-card--spaced" style="">
         <div style="font-size:clamp(18px, calc(18px + 0.4vw), 21px);font-weight:600;margin-bottom:8px;">Career record (carried over from previous seasons)</div>
         <div style="display:flex;gap:20px;flex-wrap:wrap;">
           <div><div style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#9a9a9a;">Bets</div><div style="font-size:clamp(21px, calc(21px + 0.4vw), 24px);font-weight:600;">${h.totalBets}</div></div>
@@ -4781,7 +4781,7 @@
         </div>
       </div>` : '';
     const legacyBox = (state.user.legacyBestBets && state.user.legacyBestBets.length) ? `
-      <div class="bb-card" style="margin-bottom:1rem;">
+      <div class="bb-card bb-card--spaced" style="">
         <div style="font-size:clamp(18px, calc(18px + 0.4vw), 21px);font-weight:600;margin-bottom:8px;">All-time best bets</div>
         ${state.user.legacyBestBets.map((b,i) => `
           <div style="padding:6px 0;${i<state.user.legacyBestBets.length-1?'border-bottom:1px solid #2a2a2a;':''}">
@@ -4804,7 +4804,7 @@
       return s;   // PENDING and VOID both net to 0 -- VOID refunds the stake, nothing gained or lost
     }, 0);
     return prefsCard + txCard + careerBox + legacyBox + `
-      <div class="bb-card" style="margin-bottom:1rem;display:flex;gap:20px;flex-wrap:wrap;">
+      <div class="bb-card bb-card--spaced" style="display:flex;gap:20px;flex-wrap:wrap;">
         <div><div style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#9a9a9a;">Pending</div><div style="font-size:clamp(21px, calc(21px + 0.4vw), 24px);font-weight:600;">${pending}</div></div>
         <div><div style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#9a9a9a;">Won</div><div style="font-size:clamp(21px, calc(21px + 0.4vw), 24px);font-weight:600;color:#4a9166;">${won}</div></div>
         <div><div style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#9a9a9a;">Lost</div><div style="font-size:clamp(21px, calc(21px + 0.4vw), 24px);font-weight:600;color:#a3402f;">${lost}</div></div>
@@ -4893,7 +4893,7 @@
   function renderTeamSearchPanel(){
     if(!state.teamSearchOpen) return '';
     const matched = matchTeamName(state.teamSearchQuery);
-    return `<div class="bb-card" style="margin-bottom:1rem;">
+    return `<div class="bb-card bb-card--spaced" style="">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
         <strong style="font-size:clamp(18px, calc(18px + 0.4vw), 21px);">Find a team's markets</strong>
         <span id="close-team-search" style="cursor:pointer;color:#9a9a9a;font-size:clamp(21px, calc(21px + 0.4vw), 24px);line-height:1;padding:10px;margin:-10px;display:inline-block;">&times;</span>
@@ -4960,7 +4960,7 @@
       (groups[letter] = groups[letter] || []).push(t);
     });
     const letters = Object.keys(groups).sort();
-    return `<div class="bb-card" style="margin-bottom:1rem;">
+    return `<div class="bb-card bb-card--spaced" style="">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
           <strong style="font-size:clamp(19px, calc(19px + 0.4vw), 22px);">All teams</strong>
           <span id="close-team-directory" style="cursor:pointer;color:var(--bb-text-muted);font-size:clamp(21px, calc(21px + 0.4vw), 24px);line-height:1;padding:10px;margin:-10px;display:inline-block;">&times;</span>
@@ -4997,7 +4997,7 @@
     const tabs = `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:1rem;">
         ${TEAM_PROFILE_SUBTABS.map(s => `<div class="bb-tab ${state.teamProfileSubTab===s.key?'active':''}" data-team-profile-subtab="${s.key}" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);padding:6px 10px;">${esc(s.label)}</div>`).join('')}
       </div>`;
-    const header = `<div class="bb-card" style="margin-bottom:1rem;display:flex;align-items:center;gap:12px;">
+    const header = `<div class="bb-card bb-card--spaced" style="display:flex;align-items:center;gap:12px;">
         <button class="bb-btn ghost" id="team-profile-back" style="padding:6px 10px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">&larr;</button>
         ${teamLogo(teamName, 44)}
         <div>
