@@ -110,6 +110,12 @@
   border-color:#40536a;
 }
 .bb-card{background:var(--bb-card-bg);border:1px solid var(--bb-border);border-radius:12px;padding:16px 18px;}
+
+/* Opt-in vertical rhythm for simple content cards. Keep complex cards,
+   tables, market rows, and modal layouts on their existing component spacing. */
+.bb-card--content>h3{margin:0 0 10px;line-height:1.3;}
+.bb-card--content>h3+p{margin:0 0 12px;line-height:1.5;}
+.bb-card--content>p:last-child{margin-bottom:0;}
 .bb-tab{padding:8px 14px;border-radius:8px;font-size:clamp(18px, calc(18px + 0.4vw), 21px);font-weight:500;cursor:pointer;border:1px solid transparent;color:var(--bb-text-muted);}
 .bb-tab.active{background:var(--bb-accent);color:var(--bb-accent-text);border-color:var(--bb-accent);font-weight:600;}
 .bb-tab:hover:not(.active){background:var(--bb-card-bg-alt);color:var(--bb-text);}

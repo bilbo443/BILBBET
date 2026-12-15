@@ -1834,10 +1834,10 @@
     }).filter(Boolean);
     if(!rows.length)return '';
     const note=proj.byes.length?proj.byes.join(' and ')+' on a bye.':proj.doubles.length?proj.doubles.join(' and ')+' have a double gameweek.':'Standard round: every A-League club plays once.';
-    return `<div class="bb-card bb-card--spaced">
-      <h3 style="margin:0 0 8px;">Round ${Number(round)} projected scores by division</h3>
+    return `<div class="bb-card bb-card--spaced bb-card--content">
+      <h3>Round ${Number(round)} projected scores by division</h3>
       ${rows.join('')}
-      <p style="color:#9a9a9a;margin:12px 0 0;">${esc(note)} Each projection uses that division’s own average from complete prior rounds (minimum three), not an overall competition median. These are score guides, not betting lines.</p>
+      <p style="color:#9a9a9a;">${esc(note)} Each projection uses that division’s own average from complete prior rounds (minimum three), not an overall competition median. These are score guides, not betting lines.</p>
     </div>`;
   }
 
@@ -2317,7 +2317,7 @@
     return q ? {...p,odds:Number(q.odds),baseOdds:Number(q.baseOdds || p.baseOdds)} : p;
   }
   function renderStreakHomeCard(){
-    return '<div class="bb-card" style="background:#152132;border:1px solid #40566c;margin-bottom:16px;padding:16px;"><h3 style="margin:0 0 6px;">Unbeaten &amp; Winless</h3><p style="color:#bac7d4;margin:0 0 12px;">Who breaks their streak next? Pick the round of a first league win or loss.</p><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="bb-btn" data-open-streak="WIN">First Win · winless teams</button><button class="bb-btn ghost" data-open-streak="LOSS">First Loss · unbeaten teams</button></div></div>';
+    return '<div class="bb-card bb-card--content" style="background:#152132;border:1px solid #40566c;margin-bottom:16px;padding:16px;"><h3>Unbeaten &amp; Winless</h3><p style="color:#bac7d4;">Who breaks their streak next? Pick the round of a first league win or loss.</p><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="bb-btn" data-open-streak="WIN">First Win · winless teams</button><button class="bb-btn ghost" data-open-streak="LOSS">First Loss · unbeaten teams</button></div></div>';
   }
   async function openStreakSpecials(kind){
     if(!['WIN','LOSS'].includes(kind))return;
