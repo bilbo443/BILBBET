@@ -1766,9 +1766,9 @@
     render();
   }
   function pickValueSide(m, roundTag, division, extra){
-    const aIsDog = m.aWinPct === m.bWinPct ? randomHomeIndex(2)===0 : m.aWinPct < m.bWinPct;
+    const aIsDog = randomHomeIndex(2)===0; // featured side is random: favourite, tight or outsider
     const dogPct = aIsDog ? m.aWinPct : m.bWinPct;
-    if(dogPct < 20) return null; // too much of a long-shot to read as genuine value
+    if(dogPct < 5) return null; // skip only near-hopeless sides
     const team = aIsDog ? m.teamA : m.teamB;
     const opp = aIsDog ? m.teamB : m.teamA;
     const side = aIsDog ? 'res-a' : 'res-b';
@@ -8429,20 +8429,16 @@
       if(entries.some(e=>!Number.isFinite(e.base)||e.base<=1))throw new Error('Missing ordinary price for '+key);
       const ordinary=entries.reduce((sum,e)=>sum+1/e.base,0);
       if(ordinary<1.001)throw new Error('Ordinary prices fail market coverage check: '+key);
-      const wanted=entries.map(e=>e.list.some(q=>q.featured)?1/e.base-1/(e.base*FEATURED_BOOST_MULTIPLIER):0);
-      const reduction=wanted.reduce((sum,v)=>sum+v,0);
-      const factor=reduction?Math.max(0,Math.min(1,(ordinary-1.01)/reduction)):0;
-      entries.forEach((entry,i)=>{
-        const price=1/(1/entry.base-wanted[i]*factor);
-        const capped=Math.max(1.005,Math.floor(price*100+1e-8)/100);
+      // Featured picks get a flat FEATURED_BOOST_MULTIPLIER on the ordinary price (house decision:
+      // margin is not a constraint on promotional boosts); everything else stays at the ordinary price.
+      entries.forEach(entry=>{
+        const boosted=Math.round(entry.base*FEATURED_BOOST_MULTIPLIER*100)/100;
         for(const q of entry.list){
           q.baseOdds=entry.base;
-          q.odds=q.featured?Math.max(entry.base,capped):entry.base;
+          q.odds=q.featured?Math.max(entry.base,boosted):entry.base;
           q.prices=[...new Set([entry.base,q.odds])];
         }
       });
-      const total=entries.reduce((sum,e)=>sum+1/Math.max(...e.list.map(q=>Math.max(...q.prices))),0);
-      if(total<1)throw new Error('Market coverage check failed: '+key);
     }
   }
 
