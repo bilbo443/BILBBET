@@ -21,7 +21,7 @@ assert.equal(candidates.join(''),'ABCD','Input array is never sorted or mutated'
 const selections=[];
 for(word=0;word<4;word++)selections.push(ctx.computeFeaturedFixtures()[0].team);
 assert.equal(new Set(selections).size,4,'Eligible candidates can all be drawn; no closest-price preference');
-assert(!selections.includes('A0')&&!selections.includes('A1'),'Existing 20% minimum remains');
+word=0;assert.equal(ctx.pickValueSide({teamA:'Long A',teamB:'Long B',aWinPct:3,bWinPct:97},'R6','D',{}),null,'Only near-hopeless (<5%) sides are skipped');word=1;assert.equal(ctx.pickValueSide({teamA:'Long A',teamB:'Long B',aWinPct:3,bWinPct:97},'R6','D',{}).team,'Long B');
 assert(ctx.computeFeaturedFixtures()[0].selectionMethod==='uniform-eligible-v1');
 const even={teamA:'Even A',teamB:'Even B',aWinPct:49,bWinPct:49};
 word=0;assert.equal(ctx.pickValueSide(even,'R6','D',{}).team,'Even A');
