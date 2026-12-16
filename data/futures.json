@@ -6490,13 +6490,13 @@
       },
       {
         "team": "SAUCE FC",
-        "probability_pct": 54.98611111111111,
+        "probability_pct": 54.986111111111114,
         "odds": 1.73,
         "suspended": false
       },
       {
         "team": "BC UNITED ZEBRAS",
-        "probability_pct": 54.61111111111111,
+        "probability_pct": 54.611111111111114,
         "odds": 1.74,
         "suspended": false
       },
@@ -6526,7 +6526,7 @@
       },
       {
         "team": "FULLY SCICLUNA",
-        "probability_pct": 36.06666666666667,
+        "probability_pct": 36.06666666666666,
         "odds": 2.64,
         "suspended": false
       },
@@ -6570,7 +6570,7 @@
       },
       {
         "team": "BC UNITED ZEBRAS",
-        "probability_pct": 38.300000000000004,
+        "probability_pct": 38.3,
         "odds": 2.49,
         "suspended": false
       },
@@ -6626,7 +6626,7 @@
       },
       {
         "team": "VICTORYRULES",
-        "probability_pct": 20.74722222222222,
+        "probability_pct": 20.747222222222224,
         "odds": 4.59,
         "suspended": false
       },
@@ -6656,7 +6656,7 @@
       },
       {
         "team": "JARVIS ZEBRAS",
-        "probability_pct": 15.991666666666667,
+        "probability_pct": 15.991666666666665,
         "odds": 5.96,
         "suspended": false
       },
@@ -6674,7 +6674,7 @@
       },
       {
         "team": "AFC BIG RED PORT",
-        "probability_pct": 7.780555555555556,
+        "probability_pct": 7.780555555555555,
         "odds": 12.24,
         "suspended": false
       },
@@ -6694,7 +6694,7 @@
       },
       {
         "team": "HARVEY FREKES",
-        "probability_pct": 11.683333333333332,
+        "probability_pct": 11.683333333333335,
         "odds": 8.15,
         "suspended": false
       },
@@ -6730,7 +6730,7 @@
       },
       {
         "team": "JARVIS ZEBRAS",
-        "probability_pct": 7.991666666666667,
+        "probability_pct": 7.991666666666666,
         "odds": 11.92,
         "suspended": false
       },
@@ -6767,7 +6767,7 @@
   },
   "futures_refresh": {
     "version": 1,
-    "generated_at": "2026-12-15T22:55:43.764808+00:00",
+    "generated_at": "2026-12-16T12:52:36.347016+00:00",
     "coverage": [
       "DIVISION 2A",
       "DIVISION 2B",
