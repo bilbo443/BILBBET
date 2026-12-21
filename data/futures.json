@@ -128,7 +128,7 @@
         },
         {
           "team": "SAUCE FC",
-          "odds": 5,
+          "odds": 5.0,
           "suspended": false
         },
         {
@@ -411,7 +411,7 @@
         },
         {
           "team": "VICTORYRULES",
-          "odds": 18,
+          "odds": 18.0,
           "suspended": false
         },
         {
@@ -3139,25 +3139,25 @@
       },
       {
         "team": "TOP KUOLITY",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "INTER MILANOVIC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "VICTORY",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "3DOGS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
@@ -3169,7 +3169,7 @@
       },
       {
         "team": "LALAS LEVEN",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
@@ -3181,7 +3181,7 @@
       },
       {
         "team": "X2 STRANGE",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
@@ -3193,13 +3193,13 @@
       },
       {
         "team": "CARNEGIE DACHSHUNDS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "ROTORUA UNITED",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
@@ -3211,187 +3211,187 @@
       },
       {
         "team": "CASUAL APPROACH",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "JUSTICEFORMOON FC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "RIO'S RHINOS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "RICKY DIACO FC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "DEER PARK UNITED",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "FULLY SCICLUNA",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "BALLERS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "TBCFC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "GARRY WALLAH UNITED",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "BORATVERYNICE",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "BREXIT LADS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "PAW PATROL UNITED",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "LOAVES & FISHES",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "GOT WOUD?",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "PAYNE IN THE NECK FC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "GALUCTASARY",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "SK STURM MELBOURNE",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "PAIN IN DIAS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "QUINTASENTIAL FC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "SABITEURS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "E/MELB SUCCULENT CHINESE MEAL",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "FOR VUCK'S SAKE FC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "MONGREL GARDEN",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "MACCA'S STARS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "AARONGURDWOODREICH",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "SYDNEY OLEEE",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "THE BEAU-CHAMPS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "SILVO'S SQUAD",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "GARNCELONA",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "SHAQNADO 2: RETURN OF THE SHAQ",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "DRUMMOYNE TERRIERS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
@@ -3403,19 +3403,19 @@
       },
       {
         "team": "DADDY VALKANIS & SONS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "KRANSKY FC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "CONCEICAO",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       }
@@ -3573,19 +3573,19 @@
       },
       {
         "team": "INTER MILANOVIC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "VICTORY",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "3DOGS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
@@ -3597,7 +3597,7 @@
       },
       {
         "team": "X2 STRANGE",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
@@ -3609,151 +3609,151 @@
       },
       {
         "team": "ROTORUA UNITED",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "CASUAL APPROACH",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "JUSTICEFORMOON FC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "RIO'S RHINOS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "RICKY DIACO FC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "DEER PARK UNITED",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "FULLY SCICLUNA",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "BALLERS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "TBCFC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "GARRY WALLAH UNITED",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "BORATVERYNICE",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "BREXIT LADS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "PAW PATROL UNITED",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "LOAVES & FISHES",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "GOT WOUD?",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "PAYNE IN THE NECK FC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "GALUCTASARY",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "SK STURM MELBOURNE",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "PAIN IN DIAS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "QUINTASENTIAL FC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "SABITEURS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "E/MELB SUCCULENT CHINESE MEAL",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "FOR VUCK'S SAKE FC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "MONGREL GARDEN",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "MACCA'S STARS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
@@ -3765,7 +3765,7 @@
       },
       {
         "team": "SYDNEY OLEEE",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
@@ -3783,31 +3783,31 @@
       },
       {
         "team": "GARNCELONA",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "SHAQNADO 2: RETURN OF THE SHAQ",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "DRUMMOYNE TERRIERS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "DADDY VALKANIS & SONS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "KRANSKY FC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
@@ -3995,25 +3995,25 @@
       },
       {
         "team": "INTER MILANOVIC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "VICTORY",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "3DOGS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "X2 STRANGE",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
@@ -4025,37 +4025,37 @@
       },
       {
         "team": "ROTORUA UNITED",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "CASUAL APPROACH",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "JUSTICEFORMOON FC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "RIO'S RHINOS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "RICKY DIACO FC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "DEER PARK UNITED",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
@@ -4067,109 +4067,109 @@
       },
       {
         "team": "BALLERS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "TBCFC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "GARRY WALLAH UNITED",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "BORATVERYNICE",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "BREXIT LADS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "PAW PATROL UNITED",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "LOAVES & FISHES",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "GOT WOUD?",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "PAYNE IN THE NECK FC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "GALUCTASARY",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "SK STURM MELBOURNE",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "PAIN IN DIAS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "QUINTASENTIAL FC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "SABITEURS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "E/MELB SUCCULENT CHINESE MEAL",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "FOR VUCK'S SAKE FC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "MONGREL GARDEN",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "MACCA'S STARS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
@@ -4181,19 +4181,19 @@
       },
       {
         "team": "SYDNEY OLEEE",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "GARNCELONA",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "SHAQNADO 2: RETURN OF THE SHAQ",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
@@ -4205,13 +4205,13 @@
       },
       {
         "team": "DADDY VALKANIS & SONS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "KRANSKY FC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       }
@@ -4411,13 +4411,13 @@
       },
       {
         "team": "INTER MILANOVIC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "VICTORY",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
@@ -4429,7 +4429,7 @@
       },
       {
         "team": "X2 STRANGE",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
@@ -4441,7 +4441,7 @@
       },
       {
         "team": "CASUAL APPROACH",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
@@ -4453,31 +4453,31 @@
       },
       {
         "team": "RIO'S RHINOS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "RICKY DIACO FC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "DEER PARK UNITED",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "TBCFC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "GARRY WALLAH UNITED",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
@@ -4489,13 +4489,13 @@
       },
       {
         "team": "BREXIT LADS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "PAW PATROL UNITED",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
@@ -4507,73 +4507,73 @@
       },
       {
         "team": "GOT WOUD?",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "PAYNE IN THE NECK FC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "GALUCTASARY",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "SK STURM MELBOURNE",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "PAIN IN DIAS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "QUINTASENTIAL FC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "SABITEURS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "E/MELB SUCCULENT CHINESE MEAL",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "FOR VUCK'S SAKE FC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "MONGREL GARDEN",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "MACCA'S STARS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "SYDNEY OLEEE",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
@@ -4585,7 +4585,7 @@
       },
       {
         "team": "SHAQNADO 2: RETURN OF THE SHAQ",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
@@ -4597,13 +4597,13 @@
       },
       {
         "team": "DADDY VALKANIS & SONS",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
       {
         "team": "KRANSKY FC",
-        "probability_pct": 0,
+        "probability_pct": 0.0,
         "odds": 1001,
         "suspended": false
       },
@@ -4725,19 +4725,19 @@
       },
       {
         "team": "INTER MILANOVIC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "VICTORY",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "3DOGS",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
@@ -4761,7 +4761,7 @@
       },
       {
         "team": "X2 STRANGE",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
@@ -4779,7 +4779,7 @@
       },
       {
         "team": "ROTORUA UNITED",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
@@ -4791,31 +4791,31 @@
       },
       {
         "team": "CASUAL APPROACH",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "JUSTICEFORMOON FC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "RIO'S RHINOS",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "RICKY DIACO FC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "DEER PARK UNITED",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
@@ -4827,7 +4827,7 @@
       },
       {
         "team": "FULLY SCICLUNA",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
@@ -4839,109 +4839,109 @@
       },
       {
         "team": "BALLERS",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "TBCFC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "GARRY WALLAH UNITED",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "BORATVERYNICE",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "BREXIT LADS",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "PAW PATROL UNITED",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "LOAVES & FISHES",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "GOT WOUD?",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "PAYNE IN THE NECK FC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "GALUCTASARY",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "SK STURM MELBOURNE",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "PAIN IN DIAS",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "QUINTASENTIAL FC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "SABITEURS",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "E/MELB SUCCULENT CHINESE MEAL",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "FOR VUCK'S SAKE FC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "MONGREL GARDEN",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "MACCA'S STARS",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
@@ -4953,7 +4953,7 @@
       },
       {
         "team": "SYDNEY OLEEE",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
@@ -4971,19 +4971,19 @@
       },
       {
         "team": "GARNCELONA",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "SHAQNADO 2: RETURN OF THE SHAQ",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "DRUMMOYNE TERRIERS",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
@@ -4995,13 +4995,13 @@
       },
       {
         "team": "DADDY VALKANIS & SONS",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "KRANSKY FC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
@@ -5135,19 +5135,19 @@
       },
       {
         "team": "INTER MILANOVIC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "VICTORY",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "3DOGS",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
@@ -5171,7 +5171,7 @@
       },
       {
         "team": "X2 STRANGE",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
@@ -5189,7 +5189,7 @@
       },
       {
         "team": "ROTORUA UNITED",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
@@ -5201,31 +5201,31 @@
       },
       {
         "team": "CASUAL APPROACH",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "JUSTICEFORMOON FC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "RIO'S RHINOS",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "RICKY DIACO FC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "DEER PARK UNITED",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
@@ -5237,109 +5237,109 @@
       },
       {
         "team": "BALLERS",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "TBCFC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "GARRY WALLAH UNITED",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "BORATVERYNICE",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "BREXIT LADS",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "PAW PATROL UNITED",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "LOAVES & FISHES",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "GOT WOUD?",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "PAYNE IN THE NECK FC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "GALUCTASARY",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "SK STURM MELBOURNE",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "PAIN IN DIAS",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "QUINTASENTIAL FC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "SABITEURS",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "E/MELB SUCCULENT CHINESE MEAL",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "FOR VUCK'S SAKE FC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "MONGREL GARDEN",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "MACCA'S STARS",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
@@ -5351,7 +5351,7 @@
       },
       {
         "team": "SYDNEY OLEEE",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
@@ -5369,13 +5369,13 @@
       },
       {
         "team": "GARNCELONA",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "SHAQNADO 2: RETURN OF THE SHAQ",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
@@ -5393,13 +5393,13 @@
       },
       {
         "team": "DADDY VALKANIS & SONS",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "KRANSKY FC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
@@ -5545,13 +5545,13 @@
       },
       {
         "team": "INTER MILANOVIC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "VICTORY",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
@@ -5575,7 +5575,7 @@
       },
       {
         "team": "X2 STRANGE",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
@@ -5599,7 +5599,7 @@
       },
       {
         "team": "CASUAL APPROACH",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
@@ -5611,19 +5611,19 @@
       },
       {
         "team": "RIO'S RHINOS",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "RICKY DIACO FC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "DEER PARK UNITED",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
@@ -5641,13 +5641,13 @@
       },
       {
         "team": "TBCFC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "GARRY WALLAH UNITED",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
@@ -5659,13 +5659,13 @@
       },
       {
         "team": "BREXIT LADS",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "PAW PATROL UNITED",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
@@ -5677,67 +5677,67 @@
       },
       {
         "team": "GOT WOUD?",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "PAYNE IN THE NECK FC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "GALUCTASARY",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "SK STURM MELBOURNE",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "PAIN IN DIAS",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "QUINTASENTIAL FC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "SABITEURS",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "E/MELB SUCCULENT CHINESE MEAL",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "FOR VUCK'S SAKE FC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "MONGREL GARDEN",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "MACCA'S STARS",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
@@ -5749,7 +5749,7 @@
       },
       {
         "team": "SYDNEY OLEEE",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
@@ -5773,7 +5773,7 @@
       },
       {
         "team": "SHAQNADO 2: RETURN OF THE SHAQ",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
@@ -5791,13 +5791,13 @@
       },
       {
         "team": "DADDY VALKANIS & SONS",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "KRANSKY FC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
@@ -5835,97 +5835,97 @@
     "reach_r32_pct": [
       {
         "team": "KALLO FC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "SAUCE FC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "GIVE US WANG",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "NANISTATE",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "FROGBERT FOOTBALL",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "HARVEY FREKES",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "VICTORYRULES",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "ALBANIAN BOARS",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "GARRY WALLAH UNITED",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "LOAVES & FISHES",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "PAYNE IN THE NECK FC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "QUINTASENTIAL FC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "AARONGURDWOODREICH",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "THE BEAU-CHAMPS",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "GARNCELONA",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "CONCEICAO",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       }
@@ -5933,97 +5933,97 @@
     "reach_r16_pct": [
       {
         "team": "KALLO FC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "SAUCE FC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "GIVE US WANG",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "NANISTATE",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "FROGBERT FOOTBALL",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "HARVEY FREKES",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "VICTORYRULES",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "ALBANIAN BOARS",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "GARRY WALLAH UNITED",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "LOAVES & FISHES",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "PAYNE IN THE NECK FC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "QUINTASENTIAL FC",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "AARONGURDWOODREICH",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "THE BEAU-CHAMPS",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "GARNCELONA",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       },
       {
         "team": "CONCEICAO",
-        "probability_pct": 100,
+        "probability_pct": 100.0,
         "odds": 1001,
         "suspended": true
       }
@@ -6517,7 +6517,7 @@
       },
       {
         "team": "HARVEY FREKES",
-        "probability_pct": 40,
+        "probability_pct": 40.0,
         "odds": 2.38,
         "suspended": false
       },
@@ -6775,14 +6775,14 @@
           null
         ],
         [
-          57,
-          60,
-          72,
-          88,
-          98,
-          104,
-          126,
-          108,
+          57.0,
+          60.0,
+          72.0,
+          88.0,
+          98.0,
+          104.0,
+          126.0,
+          108.0,
           null,
           null,
           null,
@@ -6834,14 +6834,14 @@
           null
         ],
         [
-          66,
-          77,
-          88,
-          85,
-          80,
-          82,
-          68,
-          132,
+          66.0,
+          77.0,
+          88.0,
+          85.0,
+          80.0,
+          82.0,
+          68.0,
+          132.0,
           null,
           null,
           null,
@@ -6893,14 +6893,14 @@
           null
         ],
         [
-          89,
-          80,
-          77,
-          71,
-          85,
-          66,
-          96,
-          138,
+          89.0,
+          80.0,
+          77.0,
+          71.0,
+          85.0,
+          66.0,
+          96.0,
+          138.0,
           null,
           null,
           null,
@@ -6952,14 +6952,14 @@
           null
         ],
         [
-          69,
-          65,
-          93,
-          77,
-          103,
-          96,
-          117,
-          125,
+          69.0,
+          65.0,
+          93.0,
+          77.0,
+          103.0,
+          96.0,
+          117.0,
+          125.0,
           null,
           null,
           null,
@@ -7011,14 +7011,14 @@
           null
         ],
         [
-          74,
-          75,
-          84,
-          81,
-          94,
-          81,
-          130,
-          128,
+          74.0,
+          75.0,
+          84.0,
+          81.0,
+          94.0,
+          81.0,
+          130.0,
+          128.0,
           null,
           null,
           null,
@@ -7070,14 +7070,14 @@
           null
         ],
         [
-          75,
-          64,
-          75,
-          67,
-          95,
-          93,
-          129,
-          121,
+          75.0,
+          64.0,
+          75.0,
+          67.0,
+          95.0,
+          93.0,
+          129.0,
+          121.0,
           null,
           null,
           null,
@@ -7129,14 +7129,14 @@
           null
         ],
         [
-          90,
-          76,
-          93,
-          78,
-          87,
-          71,
-          131,
-          115,
+          90.0,
+          76.0,
+          93.0,
+          78.0,
+          87.0,
+          71.0,
+          131.0,
+          115.0,
           null,
           null,
           null,
@@ -7188,14 +7188,14 @@
           null
         ],
         [
-          75,
-          61,
-          79,
-          78,
-          128,
-          85,
-          101,
-          122,
+          75.0,
+          61.0,
+          79.0,
+          78.0,
+          128.0,
+          85.0,
+          101.0,
+          122.0,
           null,
           null,
           null,
@@ -7247,14 +7247,14 @@
           null
         ],
         [
-          62,
-          66,
-          64,
-          80,
-          121,
-          94,
-          76,
-          93,
+          62.0,
+          66.0,
+          64.0,
+          80.0,
+          121.0,
+          94.0,
+          76.0,
+          93.0,
           null,
           null,
           null,
@@ -7306,14 +7306,14 @@
           null
         ],
         [
-          64,
-          53,
-          56,
-          88,
-          61,
-          75,
-          75,
-          77,
+          64.0,
+          53.0,
+          56.0,
+          88.0,
+          61.0,
+          75.0,
+          75.0,
+          77.0,
           null,
           null,
           null,
@@ -7365,14 +7365,14 @@
           null
         ],
         [
-          95,
-          66,
-          83,
-          62,
-          82,
-          83,
-          108,
-          88,
+          95.0,
+          66.0,
+          83.0,
+          62.0,
+          82.0,
+          83.0,
+          108.0,
+          88.0,
           null,
           null,
           null,
@@ -7424,14 +7424,14 @@
           null
         ],
         [
-          81,
-          71,
-          64,
-          77,
-          98,
-          96,
-          79,
-          99,
+          81.0,
+          71.0,
+          64.0,
+          77.0,
+          98.0,
+          96.0,
+          79.0,
+          99.0,
           null,
           null,
           null,
@@ -7483,14 +7483,14 @@
           null
         ],
         [
-          80,
-          68,
-          90,
-          92,
-          108,
-          93,
-          106,
-          113,
+          80.0,
+          68.0,
+          90.0,
+          92.0,
+          108.0,
+          93.0,
+          106.0,
+          113.0,
           null,
           null,
           null,
@@ -7542,14 +7542,14 @@
           null
         ],
         [
-          61,
-          60,
-          74,
-          92,
-          67,
-          75,
-          100,
-          75,
+          61.0,
+          60.0,
+          74.0,
+          92.0,
+          67.0,
+          75.0,
+          100.0,
+          75.0,
           null,
           null,
           null,
@@ -7601,14 +7601,14 @@
           null
         ],
         [
-          69,
-          80,
-          73,
-          68,
-          93,
-          88,
-          104,
-          106,
+          69.0,
+          80.0,
+          73.0,
+          68.0,
+          93.0,
+          88.0,
+          104.0,
+          106.0,
           null,
           null,
           null,
@@ -7660,14 +7660,14 @@
           null
         ],
         [
-          69,
-          66,
-          64,
-          78,
-          89,
-          87,
-          123,
-          118,
+          69.0,
+          66.0,
+          64.0,
+          78.0,
+          89.0,
+          87.0,
+          123.0,
+          118.0,
           null,
           null,
           null,
@@ -7719,14 +7719,14 @@
           null
         ],
         [
-          86,
-          75,
-          79,
-          69,
-          94,
-          83,
-          117,
-          107,
+          86.0,
+          75.0,
+          79.0,
+          69.0,
+          94.0,
+          83.0,
+          117.0,
+          107.0,
           null,
           null,
           null,
@@ -7778,14 +7778,14 @@
           null
         ],
         [
-          82,
-          59,
-          84,
-          81,
-          78,
-          86,
-          126,
-          129,
+          82.0,
+          59.0,
+          84.0,
+          81.0,
+          78.0,
+          86.0,
+          126.0,
+          129.0,
           null,
           null,
           null,
@@ -7837,14 +7837,14 @@
           null
         ],
         [
-          34,
-          54,
-          96,
-          82,
-          97,
-          84,
-          76,
-          92,
+          34.0,
+          54.0,
+          96.0,
+          82.0,
+          97.0,
+          84.0,
+          76.0,
+          92.0,
           null,
           null,
           null,
@@ -7896,14 +7896,14 @@
           null
         ],
         [
-          59,
-          70,
-          81,
-          97,
-          110,
-          51,
-          76,
-          64,
+          59.0,
+          70.0,
+          81.0,
+          97.0,
+          110.0,
+          51.0,
+          76.0,
+          64.0,
           null,
           null,
           null,
@@ -7955,14 +7955,14 @@
           null
         ],
         [
-          79,
-          69,
-          92,
-          83,
-          84,
-          88,
-          114,
-          82,
+          79.0,
+          69.0,
+          92.0,
+          83.0,
+          84.0,
+          88.0,
+          114.0,
+          82.0,
           null,
           null,
           null,
@@ -8014,14 +8014,14 @@
           null
         ],
         [
-          54,
-          50,
-          83,
-          79,
-          113,
-          58,
-          130,
-          104,
+          54.0,
+          50.0,
+          83.0,
+          79.0,
+          113.0,
+          58.0,
+          130.0,
+          104.0,
           null,
           null,
           null,
@@ -8073,14 +8073,14 @@
           null
         ],
         [
-          50,
-          34,
-          67,
-          90,
-          78,
-          60,
-          56,
-          51,
+          50.0,
+          34.0,
+          67.0,
+          90.0,
+          78.0,
+          60.0,
+          56.0,
+          51.0,
           null,
           null,
           null,
@@ -8132,14 +8132,14 @@
           null
         ],
         [
-          66,
-          74,
-          77,
-          83,
-          89,
-          75,
-          126,
-          113,
+          66.0,
+          74.0,
+          77.0,
+          83.0,
+          89.0,
+          75.0,
+          126.0,
+          113.0,
           null,
           null,
           null,
@@ -8191,14 +8191,14 @@
           null
         ],
         [
-          59,
-          73,
-          80,
-          72,
-          94,
-          53,
-          108,
-          81,
+          59.0,
+          73.0,
+          80.0,
+          72.0,
+          94.0,
+          53.0,
+          108.0,
+          81.0,
           null,
           null,
           null,
@@ -8250,14 +8250,14 @@
           null
         ],
         [
-          83,
-          80,
-          91,
-          83,
-          82,
-          80,
-          121,
-          118,
+          83.0,
+          80.0,
+          91.0,
+          83.0,
+          82.0,
+          80.0,
+          121.0,
+          118.0,
           null,
           null,
           null,
@@ -8309,14 +8309,14 @@
           null
         ],
         [
-          64,
-          74,
-          73,
-          63,
-          79,
-          62,
-          46,
-          67,
+          64.0,
+          74.0,
+          73.0,
+          63.0,
+          79.0,
+          62.0,
+          46.0,
+          67.0,
           null,
           null,
           null,
@@ -8368,14 +8368,14 @@
           null
         ],
         [
-          89,
-          77,
-          95,
-          82,
-          73,
-          86,
-          140,
-          115,
+          89.0,
+          77.0,
+          95.0,
+          82.0,
+          73.0,
+          86.0,
+          140.0,
+          115.0,
           null,
           null,
           null,
@@ -8427,14 +8427,14 @@
           null
         ],
         [
-          64,
-          52,
-          76,
-          68,
-          90,
-          64,
-          90,
-          91,
+          64.0,
+          52.0,
+          76.0,
+          68.0,
+          90.0,
+          64.0,
+          90.0,
+          91.0,
           null,
           null,
           null,
@@ -8486,14 +8486,14 @@
           null
         ],
         [
-          72,
-          70,
-          86,
-          82,
-          97,
-          80,
-          135,
-          98,
+          72.0,
+          70.0,
+          86.0,
+          82.0,
+          97.0,
+          80.0,
+          135.0,
+          98.0,
           null,
           null,
           null,
@@ -8545,14 +8545,14 @@
           null
         ],
         [
-          66,
-          67,
-          107,
-          73,
-          104,
-          87,
-          125,
-          100,
+          66.0,
+          67.0,
+          107.0,
+          73.0,
+          104.0,
+          87.0,
+          125.0,
+          100.0,
           null,
           null,
           null,
@@ -8604,14 +8604,14 @@
           null
         ],
         [
-          58,
-          80,
-          85,
-          77,
-          79,
-          85,
-          124,
-          121,
+          58.0,
+          80.0,
+          85.0,
+          77.0,
+          79.0,
+          85.0,
+          124.0,
+          121.0,
           null,
           null,
           null,
@@ -8663,14 +8663,14 @@
           null
         ],
         [
-          85,
-          79,
-          90,
-          98,
-          99,
-          86,
-          96,
-          105,
+          85.0,
+          79.0,
+          90.0,
+          98.0,
+          99.0,
+          86.0,
+          96.0,
+          105.0,
           null,
           null,
           null,
@@ -8722,14 +8722,14 @@
           null
         ],
         [
-          59,
-          57,
-          92,
-          74,
-          104,
-          60,
-          89,
-          96,
+          59.0,
+          57.0,
+          92.0,
+          74.0,
+          104.0,
+          60.0,
+          89.0,
+          96.0,
           null,
           null,
           null,
@@ -8781,14 +8781,14 @@
           null
         ],
         [
-          71,
-          83,
-          89,
-          83,
-          66,
-          105,
-          88,
-          86,
+          71.0,
+          83.0,
+          89.0,
+          83.0,
+          66.0,
+          105.0,
+          88.0,
+          86.0,
           null,
           null,
           null,
@@ -8840,14 +8840,14 @@
           null
         ],
         [
-          75,
-          75,
-          63,
-          83,
-          88,
-          51,
-          130,
-          97,
+          75.0,
+          75.0,
+          63.0,
+          83.0,
+          88.0,
+          51.0,
+          130.0,
+          97.0,
           null,
           null,
           null,
@@ -8899,14 +8899,14 @@
           null
         ],
         [
-          70,
-          44,
-          64,
-          50,
-          39,
-          58,
-          49,
-          46,
+          70.0,
+          44.0,
+          64.0,
+          50.0,
+          39.0,
+          58.0,
+          49.0,
+          46.0,
           null,
           null,
           null,
@@ -8958,14 +8958,14 @@
           null
         ],
         [
-          94,
-          77,
-          92,
-          82,
-          108,
-          95,
-          96,
-          117,
+          94.0,
+          77.0,
+          92.0,
+          82.0,
+          108.0,
+          95.0,
+          96.0,
+          117.0,
           null,
           null,
           null,
@@ -9017,14 +9017,14 @@
           null
         ],
         [
-          42,
-          51,
-          83,
-          47,
-          88,
-          83,
-          83,
-          111,
+          42.0,
+          51.0,
+          83.0,
+          47.0,
+          88.0,
+          83.0,
+          83.0,
+          111.0,
           null,
           null,
           null,
@@ -9076,14 +9076,14 @@
           null
         ],
         [
-          75,
-          73,
-          97,
-          77,
-          80,
-          86,
-          139,
-          126,
+          75.0,
+          73.0,
+          97.0,
+          77.0,
+          80.0,
+          86.0,
+          139.0,
+          126.0,
           null,
           null,
           null,
@@ -9135,14 +9135,14 @@
           null
         ],
         [
-          61,
-          74,
-          104,
-          75,
-          69,
-          73,
-          60,
-          107,
+          61.0,
+          74.0,
+          104.0,
+          75.0,
+          69.0,
+          73.0,
+          60.0,
+          107.0,
           null,
           null,
           null,
@@ -9194,14 +9194,14 @@
           null
         ],
         [
-          34,
-          56,
-          99,
-          87,
-          69,
-          79,
-          123,
-          77,
+          34.0,
+          56.0,
+          99.0,
+          87.0,
+          69.0,
+          79.0,
+          123.0,
+          77.0,
           null,
           null,
           null,
@@ -9253,14 +9253,14 @@
           null
         ],
         [
-          47,
-          70,
-          87,
-          85,
-          46,
-          62,
-          82,
-          43,
+          47.0,
+          70.0,
+          87.0,
+          85.0,
+          46.0,
+          62.0,
+          82.0,
+          43.0,
           null,
           null,
           null,
@@ -9312,14 +9312,14 @@
           null
         ],
         [
-          61,
-          78,
-          79,
-          76,
-          58,
-          80,
-          91,
-          95,
+          61.0,
+          78.0,
+          79.0,
+          76.0,
+          58.0,
+          80.0,
+          91.0,
+          95.0,
           null,
           null,
           null,
@@ -9371,14 +9371,14 @@
           null
         ],
         [
-          76,
-          54,
-          105,
-          79,
-          83,
-          80,
-          63,
-          70,
+          76.0,
+          54.0,
+          105.0,
+          79.0,
+          83.0,
+          80.0,
+          63.0,
+          70.0,
           null,
           null,
           null,
@@ -9430,14 +9430,14 @@
           null
         ],
         [
-          78,
-          56,
-          83,
-          75,
-          93,
-          81,
-          96,
-          80,
+          78.0,
+          56.0,
+          83.0,
+          75.0,
+          93.0,
+          81.0,
+          96.0,
+          80.0,
           null,
           null,
           null,
@@ -9489,14 +9489,14 @@
           null
         ],
         [
-          83,
-          68,
-          72,
-          63,
-          100,
-          92,
-          107,
-          126,
+          83.0,
+          68.0,
+          72.0,
+          63.0,
+          100.0,
+          92.0,
+          107.0,
+          126.0,
           null,
           null,
           null,
@@ -9548,14 +9548,14 @@
           null
         ],
         [
-          57,
-          61,
-          91,
-          70,
-          115,
-          96,
-          146,
-          105,
+          57.0,
+          61.0,
+          91.0,
+          70.0,
+          115.0,
+          96.0,
+          146.0,
+          105.0,
           null,
           null,
           null,
@@ -9607,14 +9607,14 @@
           null
         ],
         [
-          54,
-          62,
-          107,
-          77,
-          73,
-          53,
-          108,
-          63,
+          54.0,
+          62.0,
+          107.0,
+          77.0,
+          73.0,
+          53.0,
+          108.0,
+          63.0,
           null,
           null,
           null,
@@ -9666,14 +9666,14 @@
           null
         ],
         [
-          74,
-          65,
-          95,
-          83,
-          84,
-          91,
-          141,
-          109,
+          74.0,
+          65.0,
+          95.0,
+          83.0,
+          84.0,
+          91.0,
+          141.0,
+          109.0,
           null,
           null,
           null,
@@ -9725,14 +9725,14 @@
           null
         ],
         [
-          57,
-          59,
-          66,
-          56,
-          42,
-          57,
-          44,
-          52,
+          57.0,
+          59.0,
+          66.0,
+          56.0,
+          42.0,
+          57.0,
+          44.0,
+          52.0,
           null,
           null,
           null,
@@ -9784,14 +9784,14 @@
           null
         ],
         [
-          80,
-          76,
-          85,
-          76,
-          109,
-          92,
-          121,
-          127,
+          80.0,
+          76.0,
+          85.0,
+          76.0,
+          109.0,
+          92.0,
+          121.0,
+          127.0,
           null,
           null,
           null,
@@ -9843,14 +9843,14 @@
           null
         ],
         [
-          90,
-          73,
-          83,
-          70,
-          88,
-          81,
-          117,
-          107,
+          90.0,
+          73.0,
+          83.0,
+          70.0,
+          88.0,
+          81.0,
+          117.0,
+          107.0,
           null,
           null,
           null,
@@ -9902,14 +9902,14 @@
           null
         ],
         [
-          74,
-          71,
-          70,
-          81,
-          107,
-          88,
-          84,
-          71,
+          74.0,
+          71.0,
+          70.0,
+          81.0,
+          107.0,
+          88.0,
+          84.0,
+          71.0,
           null,
           null,
           null,
@@ -9961,14 +9961,14 @@
           null
         ],
         [
-          81,
-          72,
-          81,
-          86,
-          98,
-          104,
-          120,
-          122,
+          81.0,
+          72.0,
+          81.0,
+          86.0,
+          98.0,
+          104.0,
+          120.0,
+          122.0,
           null,
           null,
           null,
@@ -10020,14 +10020,14 @@
           null
         ],
         [
-          67,
-          60,
-          87,
-          91,
-          95,
-          115,
-          139,
-          119,
+          67.0,
+          60.0,
+          87.0,
+          91.0,
+          95.0,
+          115.0,
+          139.0,
+          119.0,
           null,
           null,
           null,
@@ -10079,14 +10079,14 @@
           null
         ],
         [
-          66,
-          74,
-          65,
-          86,
-          52,
-          73,
-          52,
-          60,
+          66.0,
+          74.0,
+          65.0,
+          86.0,
+          52.0,
+          73.0,
+          52.0,
+          60.0,
           null,
           null,
           null,
@@ -10138,14 +10138,14 @@
           null
         ],
         [
-          47,
-          58,
-          55,
-          66,
-          65,
-          75,
-          70,
-          35,
+          47.0,
+          58.0,
+          55.0,
+          66.0,
+          65.0,
+          75.0,
+          70.0,
+          35.0,
           null,
           null,
           null,
@@ -10197,14 +10197,14 @@
           null
         ],
         [
-          78,
-          70,
-          97,
-          91,
-          74,
-          100,
-          133,
-          106,
+          78.0,
+          70.0,
+          97.0,
+          91.0,
+          74.0,
+          100.0,
+          133.0,
+          106.0,
           null,
           null,
           null,
@@ -10256,14 +10256,14 @@
           null
         ],
         [
-          86,
-          73,
-          78,
-          93,
-          91,
-          92,
-          130,
-          129,
+          86.0,
+          73.0,
+          78.0,
+          93.0,
+          91.0,
+          92.0,
+          130.0,
+          129.0,
           null,
           null,
           null,
@@ -10315,14 +10315,14 @@
           null
         ],
         [
-          61,
-          67,
-          114,
-          84,
-          112,
-          97,
-          127,
-          128,
+          61.0,
+          67.0,
+          114.0,
+          84.0,
+          112.0,
+          97.0,
+          127.0,
+          128.0,
           null,
           null,
           null,
@@ -10374,14 +10374,14 @@
           null
         ],
         [
-          74,
-          60,
-          97,
-          89,
-          94,
-          89,
-          111,
-          115,
+          74.0,
+          60.0,
+          97.0,
+          89.0,
+          94.0,
+          89.0,
+          111.0,
+          115.0,
           null,
           null,
           null,
@@ -10433,14 +10433,14 @@
           null
         ],
         [
-          97,
-          61,
-          77,
-          101,
-          79,
-          92,
-          123,
-          106,
+          97.0,
+          61.0,
+          77.0,
+          101.0,
+          79.0,
+          92.0,
+          123.0,
+          106.0,
           null,
           null,
           null,
@@ -10492,14 +10492,14 @@
           null
         ],
         [
-          97,
-          70,
-          88,
-          86,
-          69,
-          69,
-          75,
-          68,
+          97.0,
+          70.0,
+          88.0,
+          86.0,
+          69.0,
+          69.0,
+          75.0,
+          68.0,
           null,
           null,
           null,
@@ -10551,14 +10551,14 @@
           null
         ],
         [
-          69,
-          75,
-          88,
-          89,
-          104,
-          95,
-          130,
-          73,
+          69.0,
+          75.0,
+          88.0,
+          89.0,
+          104.0,
+          95.0,
+          130.0,
+          73.0,
           null,
           null,
           null,
@@ -10610,14 +10610,14 @@
           null
         ],
         [
-          68,
-          66,
-          78,
-          93,
-          63,
-          77,
-          82,
-          72,
+          68.0,
+          66.0,
+          78.0,
+          93.0,
+          63.0,
+          77.0,
+          82.0,
+          72.0,
           null,
           null,
           null,
