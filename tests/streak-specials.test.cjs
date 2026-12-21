@@ -37,7 +37,7 @@ for(const m of markets){
  assert(out.every(row=>ctx.getPickRound(row.id)===5),'All outcomes lock in offering round, not chosen round');
  assert(out.filter(row=>!row.price.suspended).reduce((sum,row)=>sum+1/row.price.odds,0)>=1,'A complete round book cannot guarantee profit');
 }
-assert(ctx.renderStreakSpecials().includes('Awaiting publication'));
+assert(ctx.renderStreakSpecials().includes('Awaiting prices'));
 console.log('CURRENT ELIGIBLE STREAKS',markets.map(m=>m.team+': first '+m.kind.toLowerCase()).join('; '));
 console.log('PASS: draws, first-event timing, survival/no-event probabilities, score completeness, 5% books, ID/basis lockouts and unpublished-state UI.');
 vm.runInContext(part('  function parsePick(','  function chainOf('),ctx);

@@ -1317,7 +1317,7 @@
   async function saveUser(u){
     if(state.user&&!state.user.isAdmin){
       const fresh=await getUser(u.username);
-      if(!fresh)throw new Error('Sign in again to save your preferences.');
+      if(!fresh)throw new Error('Log in again to save your preferences.');
       u={...fresh,tipReminderEnabled:u.tipReminderEnabled,welcomeSeen:u.welcomeSeen};
     }
     return await sset('bilbbet2_user:'+u.username.toLowerCase(),u);
@@ -2974,7 +2974,7 @@
               <button type="button" class="bb-btn" id="confirm-register-submit" ${state.tosAgreed?'':'disabled'}>Confirm &amp; register</button>
               <button type="button" class="bb-btn ghost" id="back-from-register">Back</button>
             ` : `
-              <button type="submit" class="bb-btn" id="login-submit" style="margin-top:4px;">${state.pinRecovery && !state.adminLoginMode ? 'Save my PIN and sign in' : 'Log in'}</button>
+              <button type="submit" class="bb-btn" id="login-submit" style="margin-top:4px;">${state.pinRecovery && !state.adminLoginMode ? 'Save my PIN and log in' : 'Log in'}</button>
               ${!state.adminLoginMode ? `<button type="button" class="bb-btn ghost" id="pin-recovery-toggle">${state.pinRecovery ? 'Back to normal login' : 'Have a replacement PIN? Choose your own'}</button>` : ''}
               ${!state.pinRecovery ? `<button type="button" class="bb-btn ghost" id="register-submit">First time? Create account</button>` : ''}
             `}
@@ -4675,7 +4675,7 @@
         }
       };
       if(typeof dialog.showModal==='function') dialog.showModal();
-      else{dialog.remove();clearInterval(timer);alert('Please use a browser that supports cash-out confirmations.');}
+      else{dialog.remove();clearInterval(timer);alert('Please use a browser that supports cash out confirmations.');}
     }catch(error){alert(error.message);}
     finally{cashoutBusy=false;}
   }
@@ -5434,7 +5434,7 @@
           return {id,round,label:q?.label||label,price:{odds:Number(q?.odds),suspended:q?.bettable===false}};
         });
         const rowHtml=row=>{
-          const price=!collectingTrustedPrices&&!trustedPrices.has(row.id)?'<span style="color:#aebdca;font-size:14px;">Awaiting publication</span>':priceOnlyButton(row.id,row.label,row.price);
+          const price=!collectingTrustedPrices&&!trustedPrices.has(row.id)?'<span style="color:#aebdca;font-size:14px;">Awaiting prices</span>':priceOnlyButton(row.id,row.label,row.price);
           const days=market.teamId==='002'&&row.round!==null?d1DroughtDays(DATA.roster_rules?.d1_drought_history?.['002'],ROUND_DATES[row.round]):null;
           const roundLabel=row.round===null?'No '+kind.toLowerCase()+' this season':'Round '+row.round+(days?' ('+days.min+')':'');
           const dayHint=days?' title="Projected days without a D1 win at this round’s scheduled start, counted from the end of the recorded last-win window ('+esc(DATA.roster_rules.d1_drought_history['002'].last_win_window_end)+')."':'';
@@ -6622,7 +6622,7 @@
         ${['A','B','C'].map(g=>`<h4>Group ${g}</h4>`+BilbbetEcl.slots(state.eclGroups[g]||[],pot1).map((t,i)=>`<div style="padding:6px 0;display:flex;gap:8px;align-items:center;"><strong>${g}${i+1}</strong><span style="flex:1;">${t?teamLogo(t,22)+' '+esc(t):'Awaiting draw'}</span>${t?`<button class="bb-btn ghost" data-remove-eclteam="${g}|${esc(t)}" ${eclDrawSaving?'disabled':''}>Correct</button>`:''}</div>`).join('')).join('')}
         ${next?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;"><select class="bb-select" id="ecl-group-pick"><option value="">Select drawn team…</option>${eligible.map(t=>`<option value="${esc(t.name)}">${esc(t.name)}</option>`).join('')}</select><button class="bb-btn" data-assign-eclgroup="${next[0]}" ${eclDrawSaving?'disabled':''}>Commit to ${next}</button></div>`:''}
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;"><button class="bb-btn ghost" id="retry-ecl-publication" ${eclDrawSaving?'disabled':''}>Retry / refresh group prices</button><button class="bb-btn ghost" id="clear-ecl-groups-btn" ${eclDrawSaving?'disabled':''}>Clear draw</button>${!next?'<button class="bb-btn" id="export-ecl-draw">Download confirmed draw for futures refresh</button>':''}</div>
-        <p style="color:var(--bb-text-muted);">3 points for a win, 1 for a draw; fantasy points scored break table ties. The top two qualify from each group, with the best two qualifiers earning semifinal byes. Official GW8 match fixtures are entered separately.</p></div>`;
+        <p style="color:var(--bb-text-muted);">3 points for a win, 1 for a draw; fantasy points scored break table ties. The top two qualify from each group, with the best two qualifiers earning semifinal byes. Official Round 8 match fixtures are entered separately.</p></div>`;
     }catch(error){return '<p role="alert">ECL draw needs review: '+esc(error.message)+'</p>';}
   }
   function eclPlacesLine(row){
@@ -6638,10 +6638,10 @@
     try{
       const fingerprint=eclGroupFingerprint(group),quotes=teams.map(t=>trustedPrices.get('ECLGROUP|'+group+'|'+t));
       const ready=quotes.every(q=>q&&q.eclModelVersion===BilbbetEcl.VERSION&&q.eclFingerprint===fingerprint);
-      if(!collectingTrustedPrices&&!ready)return html+'<p>Group complete · awaiting price publication.</p></div>';
+      if(!collectingTrustedPrices&&!ready)return html+'<p>Group complete · awaiting prices.</p></div>';
       const rows=collectingTrustedPrices?eclGroupProjection(group):quotes.map(q=>({team:q.team,odds:q.odds,suspended:q.bettable===false}));
       let places=new Map();try{places=new Map(eclGroupProjection(group).map(r=>[r.team,r]));}catch(error){}
-      html+='<p style="margin:4px 0;"><strong>Market: Group '+esc(group)+' winner</strong> — each price is the team finishing 1st after all three matchdays (GW8, GW10, GW13).</p><p style="color:var(--bb-text-muted);margin:0 0 8px;font-size:0.9em;">Top two in each group reach the knockout stage. Small print under each team shows the model chance of each finishing place; the Reach Knockout Stage futures are the same top-two chance.</p>';
+      html+='<p style="margin:4px 0;"><strong>Market: Group '+esc(group)+' winner</strong> — each price is the team finishing 1st after all three matchdays (Round 8, 10, 13).</p><p style="color:var(--bb-text-muted);margin:0 0 8px;font-size:0.9em;">Top two in each group reach the knockout stage. Small print under each team shows the model chance of each finishing place; the Reach Knockout Stage futures are the same top-two chance.</p>';
       for(const row of rows.sort((a,b)=>(a.odds??Infinity)-(b.odds??Infinity))){
         const id='ECLGROUP|'+group+'|'+row.team,blocked=row.suspended||isPickBlocked(id);
         html+=`<div class="bb-outcome ${state.slip.some(s=>s.id===id)?'selected':''}" ${blocked?'aria-disabled="true"':`data-pick="${esc(id)}" data-label="${esc(row.team+' to win ECL Group '+group)}" data-odds="${row.odds}"`} style="${blocked?'opacity:0.6;':''}"><span>${teamLogo(row.team,24)} ${esc(row.team)}${eclPlacesLine(places.get(row.team))}</span><strong>${row.suspended?'Suspended':formatOdds(row.odds)}${blocked&&!row.suspended?' · closed':''}</strong></div>`;
@@ -6650,7 +6650,7 @@
     }catch(error){return html+'<p role="alert">Prices need review: '+esc(error.message)+'</p></div>';}
   }
   function renderEclGroups(){
-    return '<h3>ECL live draw</h3><p>GW8, GW10 and GW13 · top two from each group qualify · two semifinal byes.</p><p><button class="bb-btn ghost" id="download-ecl-model">Download ECL calculator data</button><br><small>Latest published model inputs · timestamped JSON for the standalone draw sheet. <a href="sheets/BilbbetEcl.gs.txt" download="BilbbetEcl.gs">Download sheet installer</a></small></p>'+(state.eclDrawReadError?'<p role="status">Could not refresh the live draw. Showing the last published view; retrying automatically.</p>':'')+['A','B','C'].map(renderEclGroupBox).join('');
+    return '<h3>ECL live draw</h3><p>Rounds 8, 10 and 13 · top two from each group qualify · two semifinal byes.</p><p><button class="bb-btn ghost" id="download-ecl-model">Download ECL calculator data</button><br><small>Latest published model inputs · timestamped JSON for the standalone draw sheet. <a href="sheets/BilbbetEcl.gs.txt" download="BilbbetEcl.gs">Download sheet installer</a></small></p>'+(state.eclDrawReadError?'<p role="status">Could not refresh the live draw. Showing the last published view; retrying automatically.</p>':'')+['A','B','C'].map(renderEclGroupBox).join('');
   }
   async function buildEclModelDownload(){
     // Fetch published inputs rather than exporting a potentially old browser session.
@@ -7260,7 +7260,7 @@
         body = stripe + futuresSubTabBar() + futuresPriceToggle() + cupMarketTabs('ecl_labels') + sectionRibbon() +
           (state.futureMarketTab === 'fixtures' ? renderCupFixtures('ECL') :
            state.futureMarketTab === 'groups' ? renderEclGroups() :
-            `<p style="color:#9a9a9a;font-size:clamp(17px, calc(17px + 0.4vw), 20px);margin-bottom:10px;">${Object.values(state.eclGroups).flat().some(Boolean)?'Overall ECL futures stay paused until regenerated from the confirmed draw; completed groups publish their own winner prices immediately.':'12 confirmed ECL entrants. Pre-draw forecasts respect one Pot 1 and three Pot 2 teams per group. Matchdays: GW8, GW10 and GW13; six teams qualify, with two semifinal byes.'}</p>` +
+            `<p style="color:#9a9a9a;font-size:clamp(17px, calc(17px + 0.4vw), 20px);margin-bottom:10px;">${Object.values(state.eclGroups).flat().some(Boolean)?'Overall ECL futures stay paused until regenerated from the confirmed draw; completed groups publish their own winner prices immediately.':'12 confirmed ECL entrants. Pre-draw forecasts respect one Pot 1 and three Pot 2 teams per group. Matchdays: Rounds 8, 10 and 13; six teams qualify, with two semifinal byes.'}</p>` +
             `<div id="outcomes-list">${cupOutcomesList('ecl_markets', state.futureMarketTab)}</div>`);
       } else {
         body = stripe + futuresSubTabBar() + futuresPriceToggle() + futuresMarketTabs() + (state.futureMarketTab === 'leading_at'
@@ -8728,7 +8728,7 @@
       try{await syncRewardContext();}
       catch(error){
         console.error('Reward results sync failed:',error);
-        alert('The change was saved, but tipping rewards are waiting for results to sync. Sign in as admin again to retry. '+error.message);
+        alert('The change was saved, but tipping rewards are waiting for results to sync. Log in as admin again to retry. '+error.message);
         return;
       }
       try{await syncTrustedPrices();}
@@ -10033,7 +10033,7 @@
       dialog.querySelector('[data-receipt-bets]').focus();
     }else{
       dialog.remove();
-      alert('BET PLACED SUCCESSFULLY. '+summary.count+' bet(s) accepted. Stake: '+fmt(summary.stake)+' clams. Check My Bets. Do not submit again.');
+      alert('Bet placed successfully. '+summary.count+' bet(s) accepted. Stake: '+fmt(summary.stake)+' clams. Check My Bets. Do not submit again.');
     }
   }
 
