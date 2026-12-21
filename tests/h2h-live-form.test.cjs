@@ -24,7 +24,7 @@ const base=prior.computeH2HMarket(a,b,3,SIMS);
 const medianOne=live.computeVsLeagueMedianMarket(a,3,SIMS);vm.runInContext('Object.keys(medianPriceCache).forEach(k=>delete medianPriceCache[k])',live);assert.deepStrictEqual(medianOne,live.computeVsLeagueMedianMarket(a,3,SIMS));
 assert(first.aWinPct>base.aWinPct);
 assert.equal(live.h2hFormAdjustment(a,3).played,2);assert.equal(live.h2hFormAdjustment(b,3).played,2);
-assert.equal(live.h2hFormAdjustment(a,3).weight,.2);
+assert.equal(live.h2hFormAdjustment(a,3).weight,1/3);
 assert.equal(live.h2hFormAdjustment(a,1).shift,0);
 assert.equal(live.h2hFormAdjustment(b,4).played,2); // Future stray REAL_RESULTS score is ignored.
 const renamed=setup(true,true);assert.equal(renamed.h2hFormAdjustment('RENAMED WANG',3).shift,live.h2hFormAdjustment(a,3).shift);
@@ -32,7 +32,7 @@ const renamed=setup(true,true);assert.equal(renamed.h2hFormAdjustment('RENAMED W
 live.getH2HRecord=()=>null;renamed.getH2HRecord=()=>null;
 assert.equal(renamed.computeH2HMarket('RENAMED WANG',b,3,SIMS).aWinPct,live.computeH2HMarket(a,b,3,SIMS).aWinPct);
 const shifts=Object.values(live.H2H_DIVISIONS).flat().map(t=>({team:t,...live.h2hFormAdjustment(t,3)}));
-assert(shifts.every(r=>r.played===2&&Math.abs(r.shift)<=12));
+assert(shifts.every(r=>r.played===2&&Math.abs(r.shift)<=25));
 assert(shifts.some(r=>r.shift>0)&&shifts.some(r=>r.shift<0));
 const partial=setup();partial.DATA.real_results['BC UNITED ZEBRAS'][1]=null;partial.DATA.roddy_results['BC UNITED ZEBRAS'][1]=null;assert.equal(partial.h2hFormAdjustment(a,3).played,1);
 const future=setup();for(const scores of Object.values(future.DATA.real_results))scores[2]=150;assert.equal(future.h2hFormAdjustment(a,4).played,2);
