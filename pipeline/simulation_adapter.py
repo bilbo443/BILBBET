@@ -180,10 +180,11 @@ def shrink_values_toward_pool(values, pool, shrink):
 
 
 # One "recent form" rule shared by every market (futures, FA Cup, ECL, specials)
-# and mirrored by the browser's H2H model (js/app.js h2hFormAdjustment):
-# weight = rounds played / (rounds played + 8); the adjustment is capped at +/-12.
-FORM_PRIOR_ROUNDS = 8
-FORM_SHIFT_CAP = 12.0
+# and mirrored by the browser's H2H model (js/app.js h2hFormAdjustment).
+# Four equivalent prior rounds let live performance matter sooner; the wider
+# +/-25 point cap allows a sustained breakout to move the forecast meaningfully.
+FORM_PRIOR_ROUNDS = 4
+FORM_SHIFT_CAP = 25.0
 
 
 def form_weight(rounds_played):
