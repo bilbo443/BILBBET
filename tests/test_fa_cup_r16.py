@@ -28,7 +28,8 @@ class ConfirmedRoundOf16Tests(unittest.TestCase):
         self.assertEqual(len(draw['r16_matches']), 8)
         slots = [t for pair in draw['r16_matches'] for t in pair]
         self.assertEqual(len(set(slots)), 16)
-        self.assertEqual(draw['r16_placeholders'], {'REPLAY WINNER': ['JUSTICEFORMOON FC', 'NANISTATE']})
+        self.assertEqual(draw['r16_placeholders'], {})  # replay resolved: Nanistate won in Round 8
+        self.assertIn(['NANISTATE', 'GARNCELONA'], draw['r16_matches'])
 
     def test_confirmed_pairs_are_played_as_drawn(self):
         cup = self.run_model(self.official)
@@ -36,17 +37,12 @@ class ConfirmedRoundOf16Tests(unittest.TestCase):
         for a, b in self.official['r16_matches']:
             if a in qf and b in qf:
                 self.assertAlmostEqual(qf[a] + qf[b], 100.0, places=6)
-        # The replay tie feeds exactly one Round of 16 slot.
-        self.assertAlmostEqual(qf['GARNCELONA'] + qf['JUSTICEFORMOON FC'] + qf['NANISTATE'], 100.0, places=6)
+        self.assertNotIn('JUSTICEFORMOON FC', qf)  # knocked out in the replay
         self.assertAlmostEqual(sum(cup['reach_qf_pct'].values()), 800.0, places=6)
 
     def test_bad_draw_is_rejected(self):
         bad = copy.deepcopy(self.official)
         bad['r16_matches'][0][0] = 'KALLO FC'  # entrant appears twice
-        with self.assertRaises(ValueError):
-            self.run_model(bad)
-        bad = copy.deepcopy(self.official)
-        bad['r16_placeholders']['REPLAY WINNER'] = ['SAUCE FC', 'CONCEICAO']
         with self.assertRaises(ValueError):
             self.run_model(bad)
 

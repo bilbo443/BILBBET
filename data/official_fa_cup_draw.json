@@ -274,12 +274,17 @@
         77,
         77
       ],
-      "status": "AWAITING_REPLAY"
+      "status": "PLAYED",
+      "replay_score": [
+        121,
+        126
+      ],
+      "winner": "NANISTATE"
     }
   ],
   "r32_winners": [
     "FROGBERT FOOTBALL",
-    null,
+    "NANISTATE",
     "KALLO FC",
     "PAYNE IN THE NECK FC",
     "SAUCE FC",
@@ -295,8 +300,8 @@
     "GARNCELONA",
     "LOAVES & FISHES"
   ],
-  "r32_results_final": false,
-  "r32_results_note": "15 ties decided; JusticeForMoon FC and Nanistate drew 77-77 and require the scheduled Round 8 replay.",
+  "r32_results_final": true,
+  "r32_results_note": "All 16 ties decided; JusticeForMoon FC and Nanistate drew 77-77 and Nanistate won the Round 8 replay 126-121.",
   "r16_draw_confirmed": true,
   "r16_confirmed_on": "2026-12-09",
   "round_of_16_round": 9,
@@ -314,7 +319,7 @@
       "GARRY WALLAH UNITED"
     ],
     [
-      "REPLAY WINNER",
+      "NANISTATE",
       "GARNCELONA"
     ],
     [
@@ -334,13 +339,8 @@
       "GIVE US WANG"
     ]
   ],
-  "r16_placeholders": {
-    "REPLAY WINNER": [
-      "JUSTICEFORMOON FC",
-      "NANISTATE"
-    ]
-  },
-  "r16_note": "Round of 16 draw confirmed 9 December 2026 for Round 9. REPLAY WINNER is the winner of the JusticeForMoon FC v Nanistate Round of 32 replay (Round 8).",
+  "r16_placeholders": {},
+  "r16_note": "Round of 16 draw confirmed 9 December 2026 for Round 9. Nanistate won the JusticeForMoon FC v Nanistate Round of 32 replay (Round 8, 126-121) and play Garncelona.",
   "r32_results": [
     {
       "teamA": "BC UNITED ZEBRAS",
@@ -354,8 +354,12 @@
       "teamB": "NANISTATE",
       "scoreA": 77,
       "scoreB": 77,
-      "winner": null,
-      "status": "AWAITING_REPLAY"
+      "winner": "NANISTATE",
+      "status": "REPLAY_PLAYED",
+      "replay_score": [
+        121,
+        126
+      ]
     },
     {
       "teamA": "THE DRONE POLICE",
