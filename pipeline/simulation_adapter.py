@@ -321,6 +321,8 @@ def simulate_division_futures(new_divs, team_coeffs, scale, history, extracted_r
                 'bottom_half_pct': round(100 * counts[size-half:].sum() / n_sim, 2),
                 'wooden_spoon_pct': round(100 * counts[-1] / n_sim, 2),
             }
+            survival_n = 4 if is_eliza else 3
+            row['survival_pct'] = round(100 * counts[:size - survival_n].sum() / n_sim, 2)
             if is_eliza or not is_div3:
                 relegation_n = 4 if is_eliza else 3
                 row['relegation_pct'] = round(100 * counts[size - relegation_n:].sum() / n_sim, 2)
@@ -351,7 +353,8 @@ def stable_division_rows(rows, floor_pct=0.5):
             if key in ('division', 'team'):
                 continue
             size = len(group)
-            target = 100.0 * (3 if key in ('top3_pct', 'bottom3_pct') else
+            target = 100.0 * (size - (4 if div.startswith('ELIZA') else 3) if key == 'survival_pct' else
+                3 if key in ('top3_pct', 'bottom3_pct') else
                 size // 2 if key in ('top_half_pct', 'bottom_half_pct') else
                 4 if key == 'relegation_pct' and div.startswith('ELIZA') else
                 3 if key == 'relegation_pct' else 1)
