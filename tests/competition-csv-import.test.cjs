@@ -16,8 +16,8 @@ for(const [round,groups] of Object.entries(ecl.group_fixtures)){
 }
 assert.equal(fa.r32_results.length,16);
 const decided=fa.r32_results.filter(x=>x.winner);
-assert.equal(decided.length,15);
-assert.equal(fa.r32_results.filter(x=>x.status==='AWAITING_REPLAY').length,1);
+assert.equal(decided.length,16);
+assert.equal(fa.r32_results.filter(x=>x.status==='AWAITING_REPLAY').length,0);
 for(const row of fa.r32_results){
  assert(Number.isFinite(row.scoreA)&&Number.isFinite(row.scoreB));
  if(row.scoreA!==row.scoreB)assert.equal(row.winner,row.scoreA>row.scoreB?row.teamA:row.teamB);

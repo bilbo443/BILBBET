@@ -2,306 +2,286 @@
   "charity": [
     {
       "team": "GARNCELONA",
-      "odds": 7.48,
-      "suspended": false
-    },
-    {
-      "team": "GARRY WALLAH UNITED",
-      "odds": 18.26,
-      "suspended": false
-    },
-    {
-      "team": "HARVEY FREKES",
-      "odds": 20.08,
-      "suspended": false
-    },
-    {
-      "team": "BORATVERYNICE",
-      "odds": 20.38,
-      "suspended": false
-    },
-    {
-      "team": "ROTORUA UNITED",
-      "odds": 25.06,
-      "suspended": false
-    },
-    {
-      "team": "PAYNE IN THE NECK FC",
-      "odds": 29.82,
-      "suspended": false
-    },
-    {
-      "team": "AFC BIG RED PORT",
-      "odds": 29.98,
-      "suspended": false
-    },
-    {
-      "team": "SILVERMAN'S XI",
-      "odds": 30.2,
-      "suspended": false
-    },
-    {
-      "team": "RICKY DIACO FC",
-      "odds": 30.59,
-      "suspended": false
-    },
-    {
-      "team": "FULLY SCICLUNA",
-      "odds": 33.77,
-      "suspended": false
-    },
-    {
-      "team": "DADDY VALKANIS & SONS",
-      "odds": 36.63,
-      "suspended": false
-    },
-    {
-      "team": "THE WAINE TRAIN",
-      "odds": 36.87,
-      "suspended": false
-    },
-    {
-      "team": "DW ABOUT IT FC",
-      "odds": 38.56,
-      "suspended": false
-    },
-    {
-      "team": "LALAS LEVEN",
-      "odds": 38.61,
-      "suspended": false
-    },
-    {
-      "team": "GIVE US WANG",
-      "odds": 39.3,
-      "suspended": false
-    },
-    {
-      "team": "BC UNITED ZEBRAS",
-      "odds": 42.39,
-      "suspended": false
-    },
-    {
-      "team": "NANISTATE",
-      "odds": 44.09,
-      "suspended": false
-    },
-    {
-      "team": "AARONGURDWOODREICH",
-      "odds": 44.09,
-      "suspended": false
-    },
-    {
-      "team": "ALASKAN BULL WORMS",
-      "odds": 44.71,
-      "suspended": false
-    },
-    {
-      "team": "DRUMMOYNE TERRIERS",
-      "odds": 46.76,
-      "suspended": false
-    },
-    {
-      "team": "JUAN EL MAGICO FC",
-      "odds": 48.76,
-      "suspended": false
-    },
-    {
-      "team": "PAW PATROL UNITED",
-      "odds": 48.84,
+      "odds": 5.84,
       "suspended": false
     },
     {
       "team": "PAIN IN DIAS",
-      "odds": 56.02,
+      "odds": 16.11,
       "suspended": false
     },
     {
-      "team": "TOP KUOLITY",
-      "odds": 57.37,
+      "team": "NANISTATE",
+      "odds": 17.22,
       "suspended": false
     },
     {
-      "team": "THE GARUCCI-SHOW",
-      "odds": 59.77,
+      "team": "LALAS LEVEN",
+      "odds": 17.25,
+      "suspended": false
+    },
+    {
+      "team": "DRUMMOYNE TERRIERS",
+      "odds": 17.85,
+      "suspended": false
+    },
+    {
+      "team": "GARRY WALLAH UNITED",
+      "odds": 18.82,
+      "suspended": false
+    },
+    {
+      "team": "FULLY SCICLUNA",
+      "odds": 19.24,
+      "suspended": false
+    },
+    {
+      "team": "AFC BIG RED PORT",
+      "odds": 19.46,
+      "suspended": false
+    },
+    {
+      "team": "BC UNITED ZEBRAS",
+      "odds": 19.57,
+      "suspended": false
+    },
+    {
+      "team": "HARVEY FREKES",
+      "odds": 29.49,
       "suspended": false
     },
     {
       "team": "JUSTICEFORMOON FC",
-      "odds": 63.21,
-      "suspended": false
-    },
-    {
-      "team": "SILVO'S SQUAD",
-      "odds": 68.19,
-      "suspended": false
-    },
-    {
-      "team": "MANCHESTHAIR UTD",
-      "odds": 74.02,
-      "suspended": false
-    },
-    {
-      "team": "MONGREL GARDEN",
-      "odds": 77.43,
-      "suspended": false
-    },
-    {
-      "team": "CASUAL APPROACH",
-      "odds": 90.42,
-      "suspended": false
-    },
-    {
-      "team": "CONCEICAO",
-      "odds": 97.18,
-      "suspended": false
-    },
-    {
-      "team": "E/MELB SUCCULENT CHINESE MEAL",
-      "odds": 102.04,
-      "suspended": false
-    },
-    {
-      "team": "SK STURM MELBOURNE",
-      "odds": 112.49,
-      "suspended": false
-    },
-    {
-      "team": "BIG MAC FC",
-      "odds": 115.67,
-      "suspended": false
-    },
-    {
-      "team": "ALBANIAN BOARS",
-      "odds": 121.07,
-      "suspended": false
-    },
-    {
-      "team": "FROGBERT FOOTBALL",
-      "odds": 123.15,
-      "suspended": false
-    },
-    {
-      "team": "BALLERS",
-      "odds": 134.77,
-      "suspended": false
-    },
-    {
-      "team": "FOR VUCK'S SAKE FC",
-      "odds": 139.37,
-      "suspended": false
-    },
-    {
-      "team": "CARNEGIE DACHSHUNDS",
-      "odds": 151.98,
+      "odds": 40.07,
       "suspended": false
     },
     {
       "team": "SPOONERS FC",
-      "odds": 153.61,
+      "odds": 42.71,
       "suspended": false
     },
     {
-      "team": "DEER PARK UNITED",
-      "odds": 158.73,
+      "team": "BORATVERYNICE",
+      "odds": 46.53,
       "suspended": false
     },
     {
-      "team": "SAUCE FC",
-      "odds": 169.06,
+      "team": "TOP KUOLITY",
+      "odds": 50.66,
       "suspended": false
     },
     {
-      "team": "KRANSKY FC",
-      "odds": 174.22,
+      "team": "PAYNE IN THE NECK FC",
+      "odds": 53.11,
       "suspended": false
     },
     {
-      "team": "STAIRWAY TO EVANS",
-      "odds": 178.57,
+      "team": "GIVE US WANG",
+      "odds": 55.16,
+      "suspended": false
+    },
+    {
+      "team": "SILVERMAN'S XI",
+      "odds": 55.8,
+      "suspended": false
+    },
+    {
+      "team": "RICKY DIACO FC",
+      "odds": 57.84,
+      "suspended": false
+    },
+    {
+      "team": "ROTORUA UNITED",
+      "odds": 64.35,
+      "suspended": false
+    },
+    {
+      "team": "AARONGURDWOODREICH",
+      "odds": 64.64,
+      "suspended": false
+    },
+    {
+      "team": "THE WAINE TRAIN",
+      "odds": 75.99,
+      "suspended": false
+    },
+    {
+      "team": "SK STURM MELBOURNE",
+      "odds": 81.87,
+      "suspended": false
+    },
+    {
+      "team": "DW ABOUT IT FC",
+      "odds": 85.03,
+      "suspended": false
+    },
+    {
+      "team": "DADDY VALKANIS & SONS",
+      "odds": 89.01,
       "suspended": false
     },
     {
       "team": "3DOGS",
-      "odds": 180.83,
+      "odds": 90.99,
+      "suspended": false
+    },
+    {
+      "team": "PAW PATROL UNITED",
+      "odds": 105.04,
       "suspended": false
     },
     {
       "team": "RIO'S RHINOS",
-      "odds": 185.53,
+      "odds": 108.23,
       "suspended": false
     },
     {
-      "team": "VICTORYRULES",
-      "odds": 216.45,
+      "team": "E/MELB SUCCULENT CHINESE MEAL",
+      "odds": 109.47,
       "suspended": false
     },
     {
       "team": "THE BEAU-CHAMPS",
-      "odds": 259.74,
+      "odds": 109.89,
       "suspended": false
     },
     {
-      "team": "LOAVES & FISHES",
-      "odds": 310.56,
+      "team": "ALASKAN BULL WORMS",
+      "odds": 121.58,
       "suspended": false
     },
     {
-      "team": "RUBY FC",
-      "odds": 310.56,
+      "team": "MANCHESTHAIR UTD",
+      "odds": 126.42,
       "suspended": false
     },
     {
-      "team": "KALLO FC",
-      "odds": 357.14,
+      "team": "JUAN EL MAGICO FC",
+      "odds": 128.7,
       "suspended": false
     },
     {
-      "team": "SABITEURS",
-      "odds": 420.17,
+      "team": "BIG MAC FC",
+      "odds": 132.89,
       "suspended": false
     },
     {
-      "team": "SYDNEY OLEEE",
-      "odds": 420.17,
+      "team": "THE GARUCCI-SHOW",
+      "odds": 148.04,
       "suspended": false
     },
     {
-      "team": "DINKIN CRFC",
-      "odds": 432.9,
-      "suspended": false
-    },
-    {
-      "team": "TBCFC",
-      "odds": 446.43,
-      "suspended": false
-    },
-    {
-      "team": "INTER MILANOVIC",
-      "odds": 460.83,
-      "suspended": false
-    },
-    {
-      "team": "VICTORY",
-      "odds": 460.83,
+      "team": "MONGREL GARDEN",
+      "odds": 148.04,
       "suspended": false
     },
     {
       "team": "MACCA'S STARS",
-      "odds": 492.61,
+      "odds": 149.59,
       "suspended": false
     },
     {
-      "team": "THE DRONE POLICE",
+      "team": "CASUAL APPROACH",
+      "odds": 153.61,
+      "suspended": false
+    },
+    {
+      "team": "CONCEICAO",
+      "odds": 166.11,
+      "suspended": false
+    },
+    {
+      "team": "FROGBERT FOOTBALL",
+      "odds": 178.57,
+      "suspended": false
+    },
+    {
+      "team": "SILVO'S SQUAD",
+      "odds": 255.1,
+      "suspended": false
+    },
+    {
+      "team": "STAIRWAY TO EVANS",
+      "odds": 259.74,
+      "suspended": false
+    },
+    {
+      "team": "VICTORY",
+      "odds": 269.54,
+      "suspended": false
+    },
+    {
+      "team": "DEER PARK UNITED",
+      "odds": 269.54,
+      "suspended": false
+    },
+    {
+      "team": "FOR VUCK'S SAKE FC",
+      "odds": 280.11,
+      "suspended": false
+    },
+    {
+      "team": "BALLERS",
+      "odds": 340.14,
+      "suspended": false
+    },
+    {
+      "team": "SABITEURS",
+      "odds": 396.83,
+      "suspended": false
+    },
+    {
+      "team": "SAUCE FC",
+      "odds": 420.17,
+      "suspended": false
+    },
+    {
+      "team": "BREXIT LADS",
+      "odds": 446.43,
+      "suspended": false
+    },
+    {
+      "team": "ALBANIAN BOARS",
+      "odds": 510.2,
+      "suspended": false
+    },
+    {
+      "team": "VICTORYRULES",
+      "odds": 680.27,
+      "suspended": false
+    },
+    {
+      "team": "LOAVES & FISHES",
+      "odds": 680.27,
+      "suspended": false
+    },
+    {
+      "team": "RUBY FC",
+      "odds": 680.27,
+      "suspended": false
+    },
+    {
+      "team": "SHAQNADO 2: RETURN OF THE SHAQ",
+      "odds": 714.29,
+      "suspended": false
+    },
+    {
+      "team": "KALLO FC",
       "odds": 751.88,
       "suspended": false
     },
     {
-      "team": "GALUCTASARY",
-      "odds": 952.38,
+      "team": "DINKIN CRFC",
+      "odds": 793.65,
       "suspended": false
     },
     {
       "team": "JARVIS ZEBRAS",
+      "odds": 1001,
+      "suspended": false
+    },
+    {
+      "team": "INTER MILANOVIC",
       "odds": 1001,
       "suspended": false
     },
@@ -311,7 +291,17 @@
       "suspended": false
     },
     {
-      "team": "BREXIT LADS",
+      "team": "CARNEGIE DACHSHUNDS",
+      "odds": 1001,
+      "suspended": false
+    },
+    {
+      "team": "THE DRONE POLICE",
+      "odds": 1001,
+      "suspended": false
+    },
+    {
+      "team": "TBCFC",
       "odds": 1001,
       "suspended": false
     },
@@ -321,330 +311,335 @@
       "suspended": false
     },
     {
+      "team": "GALUCTASARY",
+      "odds": 1001,
+      "suspended": false
+    },
+    {
       "team": "QUINTASENTIAL FC",
       "odds": 1001,
       "suspended": false
     },
     {
-      "team": "SHAQNADO 2: RETURN OF THE SHAQ",
+      "team": "SYDNEY OLEEE",
+      "odds": 1001,
+      "suspended": false
+    },
+    {
+      "team": "KRANSKY FC",
       "odds": 1001,
       "suspended": false
     }
   ],
   "philanthropy": [
     {
-      "team": "QUINTASENTIAL FC",
-      "odds": 12.41,
-      "suspended": false
-    },
-    {
       "team": "X2 STRANGE",
-      "odds": 15.36,
-      "suspended": false
-    },
-    {
-      "team": "SHAQNADO 2: RETURN OF THE SHAQ",
-      "odds": 17.35,
-      "suspended": false
-    },
-    {
-      "team": "JARVIS ZEBRAS",
-      "odds": 17.88,
-      "suspended": false
-    },
-    {
-      "team": "GOT WOUD?",
-      "odds": 22.55,
+      "odds": 14.1,
       "suspended": false
     },
     {
       "team": "DINKIN CRFC",
-      "odds": 24.13,
+      "odds": 17.2,
+      "suspended": false
+    },
+    {
+      "team": "JARVIS ZEBRAS",
+      "odds": 18.2,
+      "suspended": false
+    },
+    {
+      "team": "GOT WOUD?",
+      "odds": 18.58,
       "suspended": false
     },
     {
       "team": "KALLO FC",
-      "odds": 31.12,
-      "suspended": false
-    },
-    {
-      "team": "THE DRONE POLICE",
-      "odds": 34.18,
-      "suspended": false
-    },
-    {
-      "team": "MACCA'S STARS",
-      "odds": 34.89,
-      "suspended": false
-    },
-    {
-      "team": "BREXIT LADS",
-      "odds": 35.45,
-      "suspended": false
-    },
-    {
-      "team": "RIO'S RHINOS",
-      "odds": 36.4,
-      "suspended": false
-    },
-    {
-      "team": "SYDNEY OLEEE",
-      "odds": 37.84,
-      "suspended": false
-    },
-    {
-      "team": "VICTORY",
-      "odds": 37.89,
-      "suspended": false
-    },
-    {
-      "team": "DEER PARK UNITED",
-      "odds": 39.57,
+      "odds": 20.96,
       "suspended": false
     },
     {
       "team": "GALUCTASARY",
-      "odds": 39.68,
-      "suspended": false
-    },
-    {
-      "team": "SAUCE FC",
-      "odds": 39.85,
-      "suspended": false
-    },
-    {
-      "team": "INTER MILANOVIC",
-      "odds": 45.93,
-      "suspended": false
-    },
-    {
-      "team": "SPOONERS FC",
-      "odds": 48.18,
-      "suspended": false
-    },
-    {
-      "team": "VICTORYRULES",
-      "odds": 49.09,
-      "suspended": false
-    },
-    {
-      "team": "THE BEAU-CHAMPS",
-      "odds": 50.13,
-      "suspended": false
-    },
-    {
-      "team": "RUBY FC",
-      "odds": 54.84,
-      "suspended": false
-    },
-    {
-      "team": "FROGBERT FOOTBALL",
-      "odds": 55.59,
-      "suspended": false
-    },
-    {
-      "team": "BIG MAC FC",
-      "odds": 56.92,
-      "suspended": false
-    },
-    {
-      "team": "BALLERS",
-      "odds": 56.92,
-      "suspended": false
-    },
-    {
-      "team": "STAIRWAY TO EVANS",
-      "odds": 60.28,
+      "odds": 21.4,
       "suspended": false
     },
     {
       "team": "TBCFC",
-      "odds": 67.7,
+      "odds": 22.39,
       "suspended": false
     },
     {
       "team": "KRANSKY FC",
-      "odds": 67.7,
+      "odds": 23.15,
       "suspended": false
     },
     {
-      "team": "FOR VUCK'S SAKE FC",
-      "odds": 71.43,
+      "team": "SYDNEY OLEEE",
+      "odds": 25.37,
       "suspended": false
     },
     {
-      "team": "3DOGS",
-      "odds": 78.49,
+      "team": "QUINTASENTIAL FC",
+      "odds": 27.5,
+      "suspended": false
+    },
+    {
+      "team": "INTER MILANOVIC",
+      "odds": 31.12,
+      "suspended": false
+    },
+    {
+      "team": "VICTORYRULES",
+      "odds": 31.4,
+      "suspended": false
+    },
+    {
+      "team": "RUBY FC",
+      "odds": 32.69,
+      "suspended": false
+    },
+    {
+      "team": "BALLERS",
+      "odds": 34.38,
+      "suspended": false
+    },
+    {
+      "team": "SAUCE FC",
+      "odds": 35.54,
       "suspended": false
     },
     {
       "team": "CARNEGIE DACHSHUNDS",
-      "odds": 87.37,
+      "odds": 39.35,
       "suspended": false
     },
     {
-      "team": "SABITEURS",
-      "odds": 89.85,
+      "team": "DEER PARK UNITED",
+      "odds": 40.13,
       "suspended": false
     },
     {
-      "team": "CASUAL APPROACH",
-      "odds": 95.88,
+      "team": "SHAQNADO 2: RETURN OF THE SHAQ",
+      "odds": 44.64,
       "suspended": false
     },
     {
-      "team": "LOAVES & FISHES",
-      "odds": 98.86,
+      "team": "THE DRONE POLICE",
+      "odds": 47.46,
       "suspended": false
     },
     {
-      "team": "CONCEICAO",
-      "odds": 100.96,
+      "team": "RIO'S RHINOS",
+      "odds": 61.71,
       "suspended": false
     },
     {
-      "team": "JUSTICEFORMOON FC",
-      "odds": 103.52,
+      "team": "FOR VUCK'S SAKE FC",
+      "odds": 62.38,
       "suspended": false
     },
     {
-      "team": "ALBANIAN BOARS",
-      "odds": 121.58,
+      "team": "STAIRWAY TO EVANS",
+      "odds": 62.52,
       "suspended": false
     },
     {
       "team": "JUAN EL MAGICO FC",
-      "odds": 125.31,
+      "odds": 62.52,
       "suspended": false
     },
     {
-      "team": "THE GARUCCI-SHOW",
-      "odds": 132.28,
+      "team": "FROGBERT FOOTBALL",
+      "odds": 65.38,
       "suspended": false
     },
     {
-      "team": "TOP KUOLITY",
-      "odds": 134.77,
-      "suspended": false
-    },
-    {
-      "team": "MONGREL GARDEN",
-      "odds": 136.71,
-      "suspended": false
-    },
-    {
-      "team": "GIVE US WANG",
-      "odds": 141.44,
-      "suspended": false
-    },
-    {
-      "team": "MANCHESTHAIR UTD",
-      "odds": 141.44,
-      "suspended": false
-    },
-    {
-      "team": "ALASKAN BULL WORMS",
-      "odds": 142.86,
-      "suspended": false
-    },
-    {
-      "team": "NANISTATE",
-      "odds": 145.03,
+      "team": "ALBANIAN BOARS",
+      "odds": 65.53,
       "suspended": false
     },
     {
       "team": "SILVO'S SQUAD",
-      "odds": 148.81,
+      "odds": 70.37,
       "suspended": false
     },
     {
-      "team": "FULLY SCICLUNA",
-      "odds": 160.51,
+      "team": "THE GARUCCI-SHOW",
+      "odds": 75.39,
       "suspended": false
     },
     {
-      "team": "DRUMMOYNE TERRIERS",
-      "odds": 164.2,
+      "team": "CASUAL APPROACH",
+      "odds": 86.32,
+      "suspended": false
+    },
+    {
+      "team": "CONCEICAO",
+      "odds": 86.58,
+      "suspended": false
+    },
+    {
+      "team": "LOAVES & FISHES",
+      "odds": 92.76,
+      "suspended": false
+    },
+    {
+      "team": "ALASKAN BULL WORMS",
+      "odds": 93.68,
+      "suspended": false
+    },
+    {
+      "team": "BREXIT LADS",
+      "odds": 96.2,
+      "suspended": false
+    },
+    {
+      "team": "BIG MAC FC",
+      "odds": 104.28,
+      "suspended": false
+    },
+    {
+      "team": "VICTORY",
+      "odds": 114.29,
+      "suspended": false
+    },
+    {
+      "team": "MACCA'S STARS",
+      "odds": 115.21,
+      "suspended": false
+    },
+    {
+      "team": "SABITEURS",
+      "odds": 122.62,
       "suspended": false
     },
     {
       "team": "RICKY DIACO FC",
-      "odds": 166.11,
+      "odds": 129.87,
       "suspended": false
     },
     {
-      "team": "BC UNITED ZEBRAS",
-      "odds": 174.22,
-      "suspended": false
-    },
-    {
-      "team": "DW ABOUT IT FC",
-      "odds": 216.45,
+      "team": "MONGREL GARDEN",
+      "odds": 132.28,
       "suspended": false
     },
     {
       "team": "DADDY VALKANIS & SONS",
-      "odds": 219.78,
+      "odds": 141.44,
+      "suspended": false
+    },
+    {
+      "team": "DW ABOUT IT FC",
+      "odds": 146.52,
+      "suspended": false
+    },
+    {
+      "team": "THE BEAU-CHAMPS",
+      "odds": 153.61,
+      "suspended": false
+    },
+    {
+      "team": "MANCHESTHAIR UTD",
+      "odds": 190.48,
       "suspended": false
     },
     {
       "team": "SILVERMAN'S XI",
-      "odds": 264.55,
+      "odds": 193.05,
       "suspended": false
     },
     {
-      "team": "E/MELB SUCCULENT CHINESE MEAL",
-      "odds": 277.39,
+      "team": "SPOONERS FC",
+      "odds": 201.21,
       "suspended": false
     },
     {
-      "team": "AFC BIG RED PORT",
-      "odds": 297.62,
+      "team": "JUSTICEFORMOON FC",
+      "odds": 223.21,
       "suspended": false
     },
     {
-      "team": "HARVEY FREKES",
-      "odds": 317.46,
+      "team": "TOP KUOLITY",
+      "odds": 226.76,
       "suspended": false
     },
     {
-      "team": "SK STURM MELBOURNE",
-      "odds": 321.03,
+      "team": "3DOGS",
+      "odds": 238.1,
       "suspended": false
     },
     {
-      "team": "AARONGURDWOODREICH",
-      "odds": 340.14,
-      "suspended": false
-    },
-    {
-      "team": "LALAS LEVEN",
-      "odds": 348.43,
-      "suspended": false
-    },
-    {
-      "team": "THE WAINE TRAIN",
-      "odds": 366.3,
+      "team": "GIVE US WANG",
+      "odds": 267.02,
       "suspended": false
     },
     {
       "team": "ROTORUA UNITED",
-      "odds": 366.3,
+      "odds": 317.46,
+      "suspended": false
+    },
+    {
+      "team": "FULLY SCICLUNA",
+      "odds": 324.68,
+      "suspended": false
+    },
+    {
+      "team": "AARONGURDWOODREICH",
+      "odds": 324.68,
+      "suspended": false
+    },
+    {
+      "team": "THE WAINE TRAIN",
+      "odds": 375.94,
+      "suspended": false
+    },
+    {
+      "team": "E/MELB SUCCULENT CHINESE MEAL",
+      "odds": 420.17,
+      "suspended": false
+    },
+    {
+      "team": "HARVEY FREKES",
+      "odds": 446.43,
       "suspended": false
     },
     {
       "team": "PAW PATROL UNITED",
-      "odds": 714.29,
+      "odds": 571.43,
       "suspended": false
     },
     {
       "team": "PAYNE IN THE NECK FC",
+      "odds": 595.24,
+      "suspended": false
+    },
+    {
+      "team": "NANISTATE",
+      "odds": 649.35,
+      "suspended": false
+    },
+    {
+      "team": "SK STURM MELBOURNE",
       "odds": 714.29,
       "suspended": false
     },
     {
-      "team": "PAIN IN DIAS",
-      "odds": 840.34,
+      "team": "DRUMMOYNE TERRIERS",
+      "odds": 751.88,
+      "suspended": false
+    },
+    {
+      "team": "BC UNITED ZEBRAS",
+      "odds": 952.38,
+      "suspended": false
+    },
+    {
+      "team": "LALAS LEVEN",
+      "odds": 1001,
+      "suspended": false
+    },
+    {
+      "team": "AFC BIG RED PORT",
+      "odds": 1001,
       "suspended": false
     },
     {
@@ -654,6 +649,11 @@
     },
     {
       "team": "BORATVERYNICE",
+      "odds": 1001,
+      "suspended": false
+    },
+    {
+      "team": "PAIN IN DIAS",
       "odds": 1001,
       "suspended": false
     },
@@ -664,7 +664,7 @@
     }
   ],
   "refresh": {
-    "scores_hash": "f6afd1ac5b10cd9a",
+    "scores_hash": "7ba791716018d162",
     "input_hashes": {
       "coefficients": "2b13d65a94aceb15",
       "strength_tiers": "4df76406b17f320f",
