@@ -1437,9 +1437,10 @@
     const prior = tierH2HSamplers[team]?.mean ??
       (info?.own ? info.w*info.own.mean+(1-info.w)*info.baseline.mean : info?.baseline.mean);
     const mean = played.length ? played.reduce((sum,v)=>sum+v,0)/played.length : prior;
-    // Eight equivalent prior rounds: two results receive 20% weight.
-    const weight = played.length/(played.length+8);
-    const shift = Number.isFinite(prior) ? Math.max(-12,Math.min(12,weight*(mean-prior))) : 0;
+    // Four equivalent prior rounds: two results receive 33.3% weight.
+    // Keep this in sync with FORM_PRIOR_ROUNDS / FORM_SHIFT_CAP in Python.
+    const weight = played.length/(played.length+4);
+    const shift = Number.isFinite(prior) ? Math.max(-25,Math.min(25,weight*(mean-prior))) : 0;
     return h2hFormCache[key] = {played:played.length,mean,prior,weight,shift};
   }
   function sampleTeam(team, n, random, round){
