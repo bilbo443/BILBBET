@@ -5026,6 +5026,8 @@
       ['Top 3 finish', oddsFor('top3_pct')],
       !isEliza ? ['Promotion', oddsFor('promotion_pct')] : null,
       ['Survive division', oddsFor('survival_pct')],
+      (isEliza || !isDiv3) ? ['Relegation', oddsFor('relegation_pct')] : null,
+      isDiv3 ? ['Bottom 3 finish', oddsFor('bottom3_pct')] : null,
       ['Wooden spoon', oddsFor('wooden_spoon_pct')],
     ].filter(Boolean).filter(([,v]) => v !== null);
     const oddsHtml = `<div class="bb-card" style="margin-bottom:10px;">
