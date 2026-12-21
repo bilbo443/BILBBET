@@ -3155,6 +3155,7 @@
     else if(['top_half_pct','miss_top_half_pct','bottom_half_pct'].includes(key)){target=Math.floor(n/2);negative=key!=='top_half_pct';}
     else if(key==='bottom3_pct'){target=n-3;negative=true;}
     else if(key==='relegation_pct'){target=n-(div==='ELIZA CUP (D1)'?4:3);negative=true;}
+    else if(key==='survival_pct'){target=n-(div.startsWith('ELIZA')?4:3);}
     else if(key==='wooden_spoon_pct'){target=n-1;negative=true;}
     else return '';
     const rows=divisionPointsBounds(div);if(!rows)return '';
@@ -3167,7 +3168,8 @@
       Object.entries(FUTURES.market_labels).filter(([key]) =>
         (key !== 'promotion_pct' || state.futuresSubTab !== 'ELIZA CUP (D1)') &&
         (key !== 'relegation_pct' || !DIV3_TABS.includes(state.futuresSubTab)) &&
-        (key !== 'bottom3_pct' || DIV3_TABS.includes(state.futuresSubTab))
+        (key !== 'bottom3_pct' || DIV3_TABS.includes(state.futuresSubTab)) &&
+        (key !== 'survival_pct' || Array.isArray(FUTURES.divisions[state.futuresSubTab]?.[key]))
       ).map(([key,label]) =>
         `<div class="bb-tab ${state.futureMarketTab===key?'active':''}" data-marketkey="${key}">${esc(label)}</div>`
       ).join('') +
@@ -5024,6 +5026,7 @@
       ['Win division', oddsFor('win_div_pct')],
       ['Top 3 finish', oddsFor('top3_pct')],
       !isEliza ? ['Promotion', oddsFor('promotion_pct')] : null,
+      ['Survive division', oddsFor('survival_pct')],
       (isEliza || !isDiv3) ? ['Relegation', oddsFor('relegation_pct')] : null,
       isDiv3 ? ['Bottom 3 finish', oddsFor('bottom3_pct')] : null,
       ['Wooden spoon', oddsFor('wooden_spoon_pct')],
@@ -7390,6 +7393,10 @@
         return size ? Math.floor(size / 2) : null; // unknown division size -- don't block on a guess
       }
       case 'relegation_pct': return div.startsWith('ELIZA') ? 4 : 3;
+      case 'survival_pct': {
+        const size = (H2H_DIVISIONS[div] || []).length;
+        return size ? size - (div.startsWith('ELIZA') ? 4 : 3) : null;
+      }
       case 'promotion_pct': return div.startsWith('DIVISION 3') ? 6 : 4;
       default: return null; // not a fixed-places market, or already handled elsewhere
     }

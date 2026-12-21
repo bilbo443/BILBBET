@@ -219,12 +219,14 @@ relevant range:
 | `top3_pct` | Finished in the top 3 |
 | `top_half_pct` | Finished in the top half (division size / 2, rounded down) |
 | `bottom_half_pct` | Finished in the bottom half |
+| `survival_pct` | Finished outside the bottom 4 (Eliza Cup) or bottom 3 (Divisions 2 and 3) |
 | `relegation_pct` | Finished in the bottom 4 (Eliza Cup) or bottom 3 (Division 2) |
 | `wooden_spoon_pct` | Finished last |
 
 (Division 3's `bottom3_pct` follows the identical "bottom N positions"
 logic as `relegation_pct`, just without an actual relegation destination
-below it.)
+below it. The `survival_pct` market is its complement: finishing above the
+bottom three.)
 
 The coefficient driving each team's shift here is specifically the
 `eliza` value, with an additional **relegation-risk penalty** subtracted

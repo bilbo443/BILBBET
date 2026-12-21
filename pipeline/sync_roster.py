@@ -420,6 +420,7 @@ def sync_futures_divisions(new_roster, team_coeffs, scale, history, data_dir, dr
         'miss_top_half_pct': len(new_roster[div])-len(new_roster[div])//2,
         'top_half_pct': len(new_roster[div]) // 2, 'bottom_half_pct': len(new_roster[div]) // 2,
         'wooden_spoon_pct': 1,
+        'survival_pct': len(new_roster[div]) - (4 if div.startswith('ELIZA') else 3),
         **({'bottom3_pct': 3} if div.startswith('DIVISION 3') else {'relegation_pct': 4 if div.startswith('ELIZA') else 3}),
     }
 
