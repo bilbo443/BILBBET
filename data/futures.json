@@ -4,13 +4,13 @@
     "top3_pct": "Finish top 3",
     "top_half_pct": "Finish top half",
     "bottom_half_pct": "Bottom Half Finish",
+    "survival_pct": "Survive Division",
     "relegation_pct": "Relegation Zone",
     "wooden_spoon_pct": "Wooden Spoon",
     "promotion_pct": "Promotion",
     "bottom3_pct": "Bottom 3 Finish",
     "miss_top3_pct": "Miss top 3",
-    "miss_top_half_pct": "Miss top half",
-    "survival_pct": "Survive Division"
+    "miss_top_half_pct": "Miss top half"
   },
   "roddy_labels": {
     "roddy_win_pct": "Win the Roddy",
