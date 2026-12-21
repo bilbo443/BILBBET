@@ -3168,7 +3168,8 @@
       Object.entries(FUTURES.market_labels).filter(([key]) =>
         (key !== 'promotion_pct' || state.futuresSubTab !== 'ELIZA CUP (D1)') &&
         (key !== 'relegation_pct' || !DIV3_TABS.includes(state.futuresSubTab)) &&
-        (key !== 'bottom3_pct' || DIV3_TABS.includes(state.futuresSubTab))
+        (key !== 'bottom3_pct' || DIV3_TABS.includes(state.futuresSubTab)) &&
+        (key !== 'survival_pct' || Array.isArray(FUTURES.divisions[state.futuresSubTab]?.[key]))
       ).map(([key,label]) =>
         `<div class="bb-tab ${state.futureMarketTab===key?'active':''}" data-marketkey="${key}">${esc(label)}</div>`
       ).join('') +
