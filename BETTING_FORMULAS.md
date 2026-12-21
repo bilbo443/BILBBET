@@ -43,11 +43,13 @@ random from this pool.
 
 Once real results exist for a team this season, the shift used isn't just
 the static, pre-season coefficient -- it's nudged toward what the team has
-actually been scoring, weighted by recency (recent rounds count for more
-than early-season ones) and by how many rounds have actually been played
-(more real data = more trust placed in it, up to a capped confidence
-level). A team with zero real results this season still uses the original,
-static coefficient unchanged.
+actually been scoring. The adjustment is blended using `rounds_played /
+(rounds_played + 4)`, equivalent to four prior rounds, and is capped at
++/-25 points per round. This deliberately gives the current season more
+influence by the first third of the campaign while retaining historical
+performance as a stabilising prior. A team with zero real results this
+season still uses the original, static coefficient unchanged. The same
+prior and cap are used by the browser-side H2H form model.
 
 ### From simulation to a percentage to odds
 
