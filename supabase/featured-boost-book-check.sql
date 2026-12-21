@@ -8,10 +8,10 @@ RETURNS void LANGUAGE plpgsql SECURITY INVOKER SET search_path TO pg_catalog AS 
 BEGIN
  IF EXISTS (
   WITH raw AS (
-   SELECT value q,string_to_array(value->>'id','|') p,
-    (SELECT CASE WHEN coalesce((value->>'featured')::boolean,false) THEN min(x::numeric) ELSE max(x::numeric) END FROM jsonb_array_elements_text(value->'prices') x) odds
-   FROM jsonb_array_elements(p_quotes)
-   WHERE coalesce((value->>'bettable')::boolean,true)
+   SELECT e.value q,string_to_array(e.value->>'id','|') p,
+    (SELECT CASE WHEN coalesce((e.value->>'featured')::boolean,false) THEN min(pr.x::numeric) ELSE max(pr.x::numeric) END FROM jsonb_array_elements_text(e.value->'prices') AS pr(x)) odds
+   FROM jsonb_array_elements(p_quotes) AS e(value)
+   WHERE coalesce((e.value->>'bettable')::boolean,true)
   ), keyed AS (
    SELECT odds,
     CASE WHEN p[1]='H2H' AND p[2] LIKE 'res-%' THEN 'MATCH|'||p[3]||'|'||least(p[4],p[5])||'|'||greatest(p[4],p[5])
