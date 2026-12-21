@@ -32,7 +32,7 @@ ctx.crypto.getRandomValues=()=>{throw Error('A price refresh must never redraw t
 (async()=>{
  await ctx.refreshFeaturedFixtures();assert(ctx.synced);assert.equal(ctx.saved[0].id,saved.id);assert.equal(ctx.saved[0].team,saved.team);
  assert(ctx.state.refreshedFeaturedInfo.includes('refreshed'));
- const load=part('  async function loadHomeStats(){','  // Election hub:');
+ const load=part('  // Reads (or, for an admin, draws','  // Election hub:');
  assert(load.includes('homeFixturesReady(round) && state.user?.isAdmin'));
  assert(load.includes('featured=wrote?(await sget(featuredKey)||[]):[]'));
  console.log('PASS: equal selection access, sampling without replacement, unchanged eligibility, unbiased crypto draws, no redraw on price refresh, and admin-only publication.');
