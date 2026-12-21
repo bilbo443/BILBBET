@@ -37,7 +37,7 @@ await ctx.saveEclDraw(partial);assert.deepEqual(calls,['bilbbet_commit_ecl_draw'
 const fingerprint=ctx.eclGroupFingerprint('A');ctx.state.currentRound=6;assert.equal(ctx.eclGroupFingerprint('A'),fingerprint,'Round control alone cannot jitter prices without new scores');ctx.state.currentRound=5;
 ctx.state.cupFixtures.ECL.push({round:8,teamA:names.B[0],teamB:names.B[1]});assert.equal(ctx.eclGroupFingerprint('A'),fingerprint,'Other groups fixtures must not re-seed this group');ctx.state.cupFixtures.ECL=[];
 const previous=JSON.stringify(ctx.state.eclGroups);ctx.secureRpc=async()=>{throw Error('Conflict');};await ctx.saveEclDraw({A:[],B:[],C:[]});assert.equal(JSON.stringify(ctx.state.eclGroups),previous,'Failed commit cannot alter the saved draw');
-assert(ctx.state.error.includes('Conflict'));assert(ctx.renderEclGroupBox('A').includes('awaiting price publication'));
+assert(ctx.state.error.includes('Conflict'));assert(ctx.renderEclGroupBox('A').includes('awaiting prices'));
 quotes.forEach(q=>ctx.trustedPrices.set(q.id,q));assert(ctx.renderEclGroupBox('A').includes('data-pick="ECLGROUP|A|'));
 assert(!ctx.renderEclGroupBox('B').includes('data-pick='));assert(ctx.renderEclDrawAdmin().includes('Next draw position'));
 ctx.state.currentRound=14;assert(ctx.renderEclGroupBox('A').includes('Group stage complete'));assert(!ctx.renderEclGroupBox('A').includes('data-pick='));
