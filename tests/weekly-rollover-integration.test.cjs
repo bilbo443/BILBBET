@@ -11,7 +11,7 @@ const ctx={Number,Set,JSON,Object,DATA:{admin_teams:read('admin_teams'),real_res
  state:{user:{isAdmin:true},currentRound:5,cupFixtures:{}},TIPPING_SECTIONS:[{key:'ELIZA',divs:['ELIZA CUP (D1)']},{key:'DIV2',divs:['DIVISION 2A','DIVISION 2B']},{key:'DIV3',divs:['DIVISION 3A','DIVISION 3B']}],
  PRESEASON_SLOTS:[],getTippableFixtures:(d,r)=>schedule[d]?.[r-1]||[],resolveTeamName:t=>t,fixtureScore:(t,o,r)=>league[t]?.[r-1]??null,
  isMrMedianWeek:()=>false,mrMedianRewardTarget:()=>null,perfectRoundEligible:()=>true,seasonKeyPart:()=> '26-27',
- refreshSubmissionControls:async()=>true,loadFeaturedMedianSpecials:async()=>{},priceSyncFingerprint:async()=>'new-GW6-snapshot',loadTrustedPrices:async()=>{},streakQuoteCoverageIssues:()=>[],
+ refreshSubmissionControls:async()=>true,loadFeaturedMedianSpecials:async()=>{},loadFeaturedFixturesData:async()=>[],priceSyncFingerprint:async()=>'new-GW6-snapshot',loadTrustedPrices:async()=>{},streakQuoteCoverageIssues:()=>[],
  collectTrustedPrices:async()=>{assert.equal(ctx.state.currentRound,6);ctx.assertFuturesScoreFreshness();events.push('prices');return 100;},
  secureRpc:async(name,args)=>{
   if(name==='bilbbet_sync_rewards'){rewardPayload=args.p_context;events.push('results');return true;}

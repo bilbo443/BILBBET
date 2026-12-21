@@ -2060,26 +2060,24 @@
     });
   }
 
+  // Reads (or, for an admin, draws and saves) the round's featured fixtures. Shared by the Home tab
+  // and the price publisher so a publish can never run before the featured picks are known --
+  // otherwise they are published at the ordinary price and the boost never reaches punters.
+  async function loadFeaturedFixturesData(round){
+    const featuredKey = 'bilbbet2_featured_fixtures_R' + round;
+    let featured = homeFixturesReady(round) ? await sget(featuredKey) : [];
+    if(!featured && homeFixturesReady(round) && state.user?.isAdmin){
+      featured = computeFeaturedFixtures();
+      const wrote = await sset(featuredKey, featured);
+      featured=wrote?(await sget(featuredKey)||[]):[];
+    }
+    return featured;
+  }
   async function loadHomeStats(){
     const round = state.currentRound;
     const prevRound = round - 1;
 
-    const featuredKey = 'bilbbet2_featured_fixtures_R' + round;
-    let featured = homeFixturesReady(round) ? await sget(featuredKey) : [];
-    // Diagnostic logging -- temporary, kept until the "featured match
-    // changes on every app.js update" report is pinned down. Check the
-    // browser console (F12) next time this reproduces: if "FOUND stored
-    // value" shows every time, the storage layer is fine and the change
-    // must be happening somewhere else (e.g. in rendering); if it shows
-    // "NO stored value, computing fresh" right after an app.js upload,
-    // that's the actual smoking gun and narrows this down precisely.
-    console.log('[featured-fixtures debug] round=' + round, featured ? 'FOUND stored value' : 'NO stored value, computing fresh');
-    if(!featured && homeFixturesReady(round) && state.user?.isAdmin){
-      featured = computeFeaturedFixtures();
-      const wrote = await sset(featuredKey, featured);
-      console.log('[featured-fixtures debug] wrote fresh value, sset returned:', wrote);
-      featured=wrote?(await sget(featuredKey)||[]):[];
-    }
+    const featured = await loadFeaturedFixturesData(round);
     if(state.currentRound !== round) return;
     state.featuredFixturesData = Array.isArray(featured)?featured:[];
     render();
@@ -8331,6 +8329,7 @@
         cupFixtures:state.cupFixtures,
         playoffFixtures:state.playoffFixtures,
         eclGroups:state.eclGroups,
+        featured:(state.featuredFixturesData||[]).map(p=>p.id).sort(),
         divisionsAnnounced:state.divisionsAnnounced,
         scheduleConfirmed:state.h2hRealScheduleConfirmed,
         r1FixtureOverride:state.r1FixtureOverride,
@@ -8381,6 +8380,10 @@
     if(!state.user?.isAdmin)return;
     if(!await refreshSubmissionControls())throw new Error('Could not refresh price controls.');
     await loadFeaturedMedianSpecials(state.currentRound);
+    if(!Array.isArray(state.featuredFixturesData)){
+      const round=state.currentRound,loaded=await loadFeaturedFixturesData(round);
+      if(state.currentRound===round)state.featuredFixturesData=Array.isArray(loaded)?loaded:[];
+    }
     assertFuturesScoreFreshness();
     const fingerprint=await priceSyncFingerprint();
     const cached=await secureRpc('bilbbet_price_sync_status');

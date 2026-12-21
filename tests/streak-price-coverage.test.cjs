@@ -3,7 +3,7 @@ const source=fs.readFileSync('js/app.js','utf8'),part=(a,b)=>source.slice(source
 const markets=[{team:'A',teamId:'001',kind:'WIN',basis:5,last:7},{team:'B',teamId:'002',kind:'LOSS',basis:5,last:7}];
 let collects=0,marked=0;
 const ctx={Number,Map,state:{user:{isAdmin:true},currentRound:5},trustedPrices:new Map(),streakMarkets:()=>markets,isPickBlocked:()=>false,
- refreshSubmissionControls:async()=>true,loadFeaturedMedianSpecials:async()=>{},assertFuturesScoreFreshness:()=>{},priceSyncFingerprint:async()=>'same',loadTrustedPrices:async()=>{},
+ refreshSubmissionControls:async()=>true,loadFeaturedMedianSpecials:async()=>{},loadFeaturedFixturesData:async()=>[],assertFuturesScoreFreshness:()=>{},priceSyncFingerprint:async()=>'same',loadTrustedPrices:async()=>{},
  secureRpc:async name=>name==='bilbbet_price_sync_status'?{fingerprint:'same',round:5}:(marked++,true)};
 function fill(){ctx.trustedPrices.clear();for(const m of markets)for(const target of ['R5','R6','R7','NEVER']){const id=`STREAK|${m.kind}|${m.teamId}|R5|${target}`;ctx.trustedPrices.set(id,{id,team_id:m.teamId,round:5,odds:4,safetyGroup:`STREAK|${m.kind}|${m.teamId}|R5`,streakOutcomeCount:4});}}
 ctx.collectTrustedPrices=async()=>{collects++;fill();return 8;};
