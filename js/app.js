@@ -1697,6 +1697,12 @@
   // odds value in this app lands cleanly at 2-decimal precision, so this
   // is narrowly targeted at the one value that doesn't, rather than
   // changing display precision everywhere.
+  // One vocabulary and one look for every market a punter cannot bet on right now.
+  const UNAVAILABLE_LABELS = { suspended:'Suspended', paused:'Paused', closed:'Closed', review:'Pricing review', pending:'Awaiting prices' };
+  function unavailableLabel(state){ return UNAVAILABLE_LABELS[state] || UNAVAILABLE_LABELS.suspended; }
+  function unavailableRow(inner, state, extraStyle){
+    return `<div class="bb-outcome is-unavailable is-${state||'suspended'}" aria-disabled="true"${extraStyle?` style="${extraStyle}"`:''}>${inner}<span class="bb-outcome-status">${unavailableLabel(state)}</span></div>`;
+  }
   function formatOdds(odds){
     if(Math.abs(odds - ODDS_FLOOR) < 0.0001) return odds.toFixed(3);
     return odds.toFixed(2);
@@ -3225,8 +3231,8 @@
     const sorted = sortFuturesRows(outcomes,scopeKey,team=>tagPrefix+'|'+team);
     const list = !outcomes.length ? '<p style="color:#9a9a9a;">No outcomes in this market.</p>' : sorted.map(o => {
       if(o.suspended){
-        return `<div class="bb-outcome is-suspended" aria-disabled="true">
-          <span class="bb-outcome-team">${esc(o.team)}</span><span class="bb-outcome-status">suspended</span></div>`;
+        return `<div class="bb-outcome is-unavailable is-suspended" aria-disabled="true">
+          <span class="bb-outcome-team">${esc(o.team)}</span><span class="bb-outcome-status">${unavailableLabel('suspended')}</span></div>`;
       }
       const selId = tagPrefix + '|' + o.team;
       const selected = state.slip.some(s=>s.id===selId);
@@ -3417,8 +3423,8 @@
     const list = sorted.map(o => {
       const selId = cupTag+'|'+marketKey+'|'+o.team;
       if(o.suspended || categoryPaused){
-        return `<div class="bb-outcome is-suspended" aria-disabled="true">
-          <span class="bb-outcome-team">${esc(o.team)}</span><span class="bb-outcome-status">${categoryPaused && !o.suspended ? 'paused' : 'suspended'}</span></div>`;
+        return `<div class="bb-outcome is-unavailable is-suspended" aria-disabled="true">
+          <span class="bb-outcome-team">${esc(o.team)}</span><span class="bb-outcome-status">${unavailableLabel(categoryPaused && !o.suspended ? 'paused' : 'suspended')}</span></div>`;
       }
       const selected = state.slip.some(s=>s.id===selId);
       return `<div class="bb-outcome ${selected?'selected':''}" data-pick="${esc(selId)}" data-team="${esc(o.team)}" data-odds="${o.odds}" data-label="${esc(o.team)}">
@@ -3442,9 +3448,9 @@
     const list = sorted.map(o => {
       const selId = 'FUT|'+div+'|'+marketKey+'|'+o.team;
       if(o.suspended || categoryPaused){
-        return `<div class="bb-outcome is-suspended" aria-disabled="true">
+        return `<div class="bb-outcome is-unavailable is-suspended" aria-disabled="true">
           <span class="bb-outcome-team">${teamLogo(o.team,20)}<span>${esc(o.team)}${futuresContentionBadge(div,marketKey,o.team)}</span></span>
-          <span class="bb-outcome-status">${categoryPaused && !o.suspended ? 'paused' : 'suspended'}</span></div>`;
+          <span class="bb-outcome-status">${unavailableLabel(categoryPaused && !o.suspended ? 'paused' : 'suspended')}</span></div>`;
       }
       const selected = state.slip.some(s=>s.id===selId);
       return `<div class="bb-outcome ${selected?'selected':''}" data-pick="${esc(selId)}" data-team="${esc(o.team)}" data-odds="${o.odds}" data-label="${esc(o.team)}">
@@ -3549,9 +3555,7 @@
     const roundTag = 'R' + m.round;
     function row(id, label, pct, oddsInfo){
       if(oddsInfo.suspended){
-        return `<div class="bb-outcome" style="opacity:0.5;cursor:default;">
-          <span>${esc(label)} <span style="color:#9a9a9a;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">(${pct.toFixed(1)}%)</span></span>
-          <span class="bb-odds" style="color:#9a9a9a;">suspended</span></div>`;
+        return unavailableRow(`<span>${esc(label)} <span style="color:#9a9a9a;font-size:clamp(17px, calc(17px + 0.4vw), 20px);">(${pct.toFixed(1)}%)</span></span>`,'suspended');
       }
       const odds = oddsInfo.odds;
       const selected = state.slip.some(s=>s.id===id);
@@ -3737,7 +3741,7 @@
 
   function quickOddsButton(pickId, label, teamLabel, oddsInfo){
     if(oddsInfo.suspended){
-      return `<span class="bb-btn ghost" style="padding:6px 10px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);opacity:0.5;cursor:default;display:inline-flex;align-items:center;gap:6px;">${teamLogo(teamLabel,16)}${esc(teamLabel)} susp.</span>`;
+      return `<span class="bb-btn ghost" style="padding:6px 10px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);opacity:0.5;cursor:default;display:inline-flex;align-items:center;gap:6px;">${teamLogo(teamLabel,16)}${esc(teamLabel)} \u00b7 ${unavailableLabel('suspended')}</span>`;
     }
     const selected = state.slip.some(s=>s.id===pickId);
     return `<button class="bb-btn ${selected?'':'ghost'}" data-pick="${esc(pickId)}" data-label="${esc(label)}" data-odds="${oddsInfo.odds}" style="padding:6px 10px;font-size:clamp(17px, calc(17px + 0.4vw), 20px);display:inline-flex;align-items:center;gap:6px;">${teamLogo(teamLabel,16)}${esc(teamLabel)} ${formatOdds(oddsInfo.odds)}</button>`;
@@ -3748,11 +3752,11 @@
   function priceOnlyButton(pickId, label, oddsInfo){
     if(!collectingTrustedPrices){
       const published=trustedPrices.get(pickId);
-      if(published?.bettable===false) return '<span class="bb-btn ghost" aria-disabled="true">Pricing review</span>';
+      if(published?.bettable===false) return `<span class="bb-btn ghost" aria-disabled="true">${unavailableLabel('review')}</span>`;
       if(published) oddsInfo={...oddsInfo,odds:Number(published.odds)};
     }
     if(oddsInfo.suspended){
-      return `<span class="bb-btn ghost" style="padding:8px 14px;font-size:clamp(18px, calc(18px + 0.4vw), 21px);opacity:0.5;cursor:default;width:100%;text-align:center;">susp.</span>`;
+      return `<span class="bb-btn ghost" style="padding:8px 14px;font-size:clamp(18px, calc(18px + 0.4vw), 21px);opacity:0.5;cursor:default;width:100%;text-align:center;">${unavailableLabel('suspended')}</span>`;
     }
     if(EMBED_MODE||(!collectingTrustedPrices&&adminParticipationBlocked())) return `<span class="bb-btn ghost" style="display:block;padding:8px 14px;font-size:clamp(18px, calc(18px + 0.4vw), 21px);font-weight:700;width:100%;box-sizing:border-box;text-align:center;cursor:default;">${formatOdds(oddsInfo.odds)}</span>`;
     const selected = state.slip.some(s=>s.id===pickId);
@@ -4067,7 +4071,7 @@
             </div>`;
         }
         const radio = (team, oddsInfo, side) => {
-          if(oddsInfo.suspended) return `<span class="bb-tip-pick" style="flex:1;text-align:center;font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#9a9a9a;opacity:0.6;">susp.</span>`;
+          if(oddsInfo.suspended) return `<span class="bb-tip-pick" style="flex:1;text-align:center;font-size:clamp(17px, calc(17px + 0.4vw), 20px);color:#9a9a9a;opacity:0.6;">${unavailableLabel('suspended')}</span>`;
           const checked = current && current.team === team;
           return `<label class="bb-tip-pick" style="flex:1;min-width:0;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:6px;background:${checked?'#3a3320':'#2a2a2a'};cursor:pointer;font-size:clamp(17px, calc(17px + 0.4vw), 20px);" title="${esc(team)}">
               <input type="radio" name="tip-${esc(div)}-${i}" data-tip-radio="${esc(div)}|${i}|${side}|${esc(team)}|${oddsInfo.odds}" ${checked?'checked':''}/>
@@ -4853,7 +4857,7 @@
     function row(id, label, o){
       if(!o) return '';
       if(o.suspended){
-        return `<div class="bb-outcome" style="opacity:0.5;cursor:default;"><span>${esc(label)}</span><span class="bb-odds" style="color:#9a9a9a;">suspended</span></div>`;
+        return `${unavailableRow(`<span>${esc(label)}</span>`,'suspended')}`;
       }
       const selected = state.slip.some(s=>s.id===id);
       return `<div class="bb-outcome ${selected?'selected':''}" data-pick="${esc(id)}" data-team="${esc(team)}" data-odds="${o.odds}" data-label="${esc(team)} \u2014 ${esc(label)}">
@@ -5253,7 +5257,7 @@
       if(!o){
         html += `<p style="color:#9a9a9a;font-size:clamp(17px, calc(17px + 0.4vw), 20px);margin-top:8px;">No match for that team name.</p>`;
       } else if(o.suspended){
-        html += `<div class="bb-outcome" style="opacity:0.5;cursor:default;margin-top:8px;"><span>${esc(selectedTeam)}</span><span class="bb-odds" style="color:#9a9a9a;">suspended</span></div>`;
+        html += `${unavailableRow(`<span>${esc(selectedTeam)}</span>`,'suspended','margin-top:8px;')}`;
       } else {
         const id = pickPrefix+'|'+selectedTeam;
         const isSelected = state.slip.some(s=>s.id===id);
@@ -5268,7 +5272,7 @@
     if(expanded){
       html += `<div style="margin-top:10px;max-height:400px;overflow-y:auto;">` + outcomes.map(o => {
         if(o.suspended){
-          return `<div class="bb-outcome" style="opacity:0.5;cursor:default;"><span>${esc(o.team)}</span><span class="bb-odds" style="color:#9a9a9a;">suspended</span></div>`;
+          return unavailableRow(`<span>${esc(o.team)}</span>`,'suspended');
         }
         const id = pickPrefix+'|'+o.team;
         const isSelected = state.slip.some(s=>s.id===id);
@@ -5289,8 +5293,7 @@
       if(!o){
         odds_row = `<p style="color:#9a9a9a;font-size:clamp(17px, calc(17px + 0.4vw), 20px);margin-top:8px;">No match for that team name.</p>`;
       } else if(o.suspended){
-        odds_row = `<div class="bb-outcome" style="opacity:0.5;cursor:default;margin-top:8px;">
-          <span>${esc(selectedTeam)}</span><span class="bb-odds" style="color:#9a9a9a;">suspended</span></div>`;
+        odds_row = `${unavailableRow(`<span>${esc(selectedTeam)}</span>`,'suspended','margin-top:8px;')}`;
       } else {
         const id = pickPrefix + '|' + selectedTeam;
         const selected = state.slip.some(s=>s.id===id);
@@ -5303,7 +5306,7 @@
     if(expanded){
       listHtml += `<div style="margin-top:10px;max-height:400px;overflow-y:auto;">` + outcomes.map(o => {
         if(o.suspended){
-          return `<div class="bb-outcome" style="opacity:0.5;cursor:default;"><span>${esc(o.team)}</span><span class="bb-odds" style="color:#9a9a9a;">suspended</span></div>`;
+          return unavailableRow(`<span>${esc(o.team)}</span>`,'suspended');
         }
         const id = pickPrefix + '|' + o.team;
         const isSelected = state.slip.some(s=>s.id===id);
@@ -8296,6 +8299,7 @@
       if(q.bettable===false){
         el.removeAttribute('data-pick'); el.removeAttribute('data-odds');
         el.setAttribute('aria-disabled','true'); el.style.opacity='0.5';
+        if(el.classList)el.classList.add('is-unavailable','is-review');
         el.title='Temporarily unavailable for pricing review';
         continue;
       }

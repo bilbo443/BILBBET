@@ -131,8 +131,11 @@
 /* One readable treatment for suspended and paused Futures selections. */
 .bb-outcome-team{display:flex;align-items:center;gap:8px;min-width:0;}
 .bb-outcome-team>span{min-width:0;overflow-wrap:anywhere;}
-.bb-outcome.is-suspended{opacity:.78;cursor:default;}
-.bb-outcome.is-suspended:hover{background:var(--bb-card-bg);}
+.bb-outcome.is-suspended,.bb-outcome.is-unavailable{opacity:.78;cursor:default;}
+.bb-outcome.is-suspended:hover,.bb-outcome.is-unavailable:hover{background:var(--bb-card-bg);}
+/* Rows the server marked 'pricing review' show a visible label instead of a price. */
+.bb-outcome.is-review .bb-odds,.bb-outcome.is-review [data-futures-price]{display:none;}
+.bb-outcome.is-review::after{content:'Pricing review';flex-shrink:0;color:var(--bb-text-muted);font-size:.9em;font-weight:600;text-align:right;}
 .bb-outcome-status{flex-shrink:0;color:var(--bb-text-muted);font-size:.9em;font-weight:600;text-align:right;}
 
 /* Division/competition-specific active-tab colouring -- overrides the generic gold
