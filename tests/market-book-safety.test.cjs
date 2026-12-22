@@ -15,7 +15,7 @@ const finish=[{id:'FUT|TEST|top3_pct|A',team:'A',baseOdds:1.5,odds:1.88,prices:[
 console.log('PASS: four real failures repaired; reversed IDs combined; stale prices discarded; unsafe ordinary books rejected; finish complements safe');
 const blocked={id:'H2H|res-a|R3|A|B',odds:2.5,bettable:false};
 ctx.collectingTrustedPrices=false;ctx.trustedPrices=new Map([[blocked.id,blocked]]);ctx.EMBED_MODE=true;ctx.formatOdds=n=>Number(n).toFixed(2);
-vm.runInContext(s.slice(s.indexOf('  function priceOnlyButton('),s.indexOf('  // Unifies league-division')),ctx);
+vm.runInContext(s.slice(s.indexOf('  const UNAVAILABLE_LABELS'),s.indexOf('  function formatOdds('))+s.slice(s.indexOf('  function priceOnlyButton('),s.indexOf('  // Unifies league-division')),ctx);
 assert(ctx.priceOnlyButton(blocked.id,'A',{odds:2,suspended:false}).includes('Pricing review'));
 ctx.collectingTrustedPrices=true;assert(ctx.priceOnlyButton(blocked.id,'A',{odds:2,suspended:false}).includes('2.00'));
 const attrs={'data-pick':blocked.id,'data-odds':'2.5'},el={dataset:{pick:blocked.id,odds:'2.5'},style:{},removeAttribute:k=>delete attrs[k],setAttribute:(k,v)=>attrs[k]=v};
