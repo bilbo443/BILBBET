@@ -6803,7 +6803,7 @@
   function surpriseMe(){
     if(rejectAdminParticipation())return;
     if(!state.user){
-      alert('You must log in first to place a bet.');
+      notify('You must log in first to place a bet.');
       state.loginModalOpen = true;
       render();
       return;
@@ -9475,7 +9475,7 @@
     document.querySelectorAll('[data-cashout]').forEach(el => el.onclick = () => openCashout(el.dataset.cashout));
     document.querySelectorAll('[data-pick]').forEach(el => el.onclick = () => {
       if(!state.user){
-        alert('You must log in first to place a bet.');
+        notify('You must log in first to place a bet.');
         state.loginModalOpen = true;
         render();
         return;
@@ -9485,17 +9485,17 @@
       const existing = state.slip.findIndex(s=>s.id===id);
       if(existing>=0){ state.slip.splice(existing,1); render(); return; }
       if(isPickBlocked(id)){
-        alert(state.closeScope === 'all'
+        notify(state.closeScope === 'all'
           ? 'Betting is currently closed while Round '+state.currentRound+' is being resolved.'
           : 'Betting for Round '+state.currentRound+' is currently closed.');
         return;
       }
       if(isFeaturedPick(id) && state.user.featuredPickUsedRound === state.currentRound){
-        alert("You've already used this round's featured pick in another bet \u2014 only one featured (boosted) pick per round.");
+        notify("You've already used this round's featured pick in another bet \u2014 only one featured (boosted) pick per round.");
         return;
       }
       const conflict = findConflict(id);
-      if(conflict){ alert("Can't add that selection \u2014 " + conflict.msg + "."); return; }
+      if(conflict){ notify("Can't add that selection \u2014 " + conflict.msg + "."); return; }
       state.slip.push({id, label: el.dataset.label || el.dataset.team, odds: parseFloat(el.dataset.odds), singleStake: state.stake});
       render();
     });
@@ -9542,7 +9542,7 @@
     };
     document.querySelectorAll('[data-tip-radio]').forEach(el => el.onchange = () => {
       if(!state.user){
-        alert('You must log in first to submit a tip.');
+        notify('You must log in first to submit a tip.');
         state.loginModalOpen = true;
         render(); // snaps the radio back to its real (unchecked) state -- the browser already visually toggled it before onchange fired
         return;
@@ -9552,7 +9552,7 @@
     });
     document.querySelectorAll('[data-mrmedian-check]').forEach(el => el.onchange = () => {
       if(!state.user){
-        alert('You must log in first to submit a tip.');
+        notify('You must log in first to submit a tip.');
         state.loginModalOpen = true;
         render(); // snaps the checkbox back to its real (unchecked) state -- the browser already visually toggled it before onchange fired
         return;
@@ -9563,7 +9563,7 @@
     const confirmTipsBtn = $('#confirm-tips-btn'); if(confirmTipsBtn) confirmTipsBtn.onclick = confirmTips;
     document.querySelectorAll('[data-preseason-pick]').forEach(el => el.onclick = () => {
       if(!state.user){
-        alert('You must log in first to submit a tip.');
+        notify('You must log in first to submit a tip.');
         state.loginModalOpen = true;
         render();
         return;
@@ -9999,6 +9999,44 @@
       }
     }
   }
+  // In-page replacements for native alert()/confirm() on punter-facing flows. Native dialogs block the
+  // page and look out of place on phones; these use <dialog>, and fall back to the native versions
+  // wherever a real DOM dialog is unavailable (older browsers, test harnesses).
+  function dialogsAvailable(){
+    try{ return typeof document!=='undefined' && !!document.body && typeof document.createElement==='function' && typeof HTMLDialogElement!=='undefined'; }
+    catch(e){ return false; }
+  }
+  function openPromptDialog(message, buttons){
+    return new Promise(resolve=>{
+      const old=document.getElementById('bilbbet-prompt');
+      if(old){ old.close&&old.close(); old.remove(); }
+      const dialog=document.createElement('dialog');
+      dialog.id='bilbbet-prompt';
+      dialog.setAttribute('role', buttons.length>1?'alertdialog':'dialog');
+      dialog.setAttribute('aria-describedby','bilbbet-prompt-text');
+      dialog.style.cssText='box-sizing:border-box;width:calc(100% - 32px);max-width:420px;border:1px solid #5a5a5a;border-radius:14px;padding:20px;background:#1b1b1b;color:#fff;box-shadow:0 20px 80px #0009;font-family:system-ui,sans-serif;';
+      dialog.innerHTML='<style>#bilbbet-prompt::backdrop{background:rgba(0,0,0,.7)}</style>'+
+        '<p id="bilbbet-prompt-text" style="margin:0 0 16px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere;">'+esc(message)+'</p>'+
+        '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;">'+
+        buttons.map((b,i)=>'<button type="button" class="bb-btn'+(b.ghost?' ghost':'')+'" data-prompt-result="'+i+'" style="flex:1;min-width:110px;">'+esc(b.label)+'</button>').join('')+'</div>';
+      document.body.appendChild(dialog);
+      let done=false;
+      const finish=value=>{ if(done)return; done=true; try{dialog.close();}catch(e){} dialog.remove(); resolve(value); };
+      dialog.querySelectorAll('[data-prompt-result]').forEach(btn=>{ btn.onclick=()=>finish(buttons[Number(btn.dataset.promptResult)].value); });
+      dialog.addEventListener('cancel',event=>{ event.preventDefault(); finish(buttons[buttons.length>1?0:0].value); });
+      if(typeof dialog.showModal==='function') dialog.showModal();
+      const focusTarget=dialog.querySelector('[data-prompt-result="'+(buttons.length>1?1:0)+'"]');
+      if(focusTarget) focusTarget.focus();
+    });
+  }
+  function notify(message){
+    if(!dialogsAvailable()){ alert(message); return Promise.resolve(); }
+    return openPromptDialog(message,[{label:'OK',value:true}]).then(()=>{});
+  }
+  function confirmDialog(message,confirmLabel){
+    if(!dialogsAvailable()) return Promise.resolve(confirm(message));
+    return openPromptDialog(message,[{label:'Cancel',value:false,ghost:true},{label:confirmLabel||'Confirm',value:true}]);
+  }
   function showPlacementReceipt(request,data,recovered){
     const summary=placementReceiptSummary(request,data);
     const existing=document.getElementById('bilbbet-placement-receipt');
@@ -10096,18 +10134,18 @@
 
   async function placeBet(){
     if(rejectAdminParticipation())return;
-    if(!state.user){ alert('You must log in first to place a bet.'); state.loginModalOpen=true; render(); return; }
+    if(!state.user){ notify('You must log in first to place a bet.'); state.loginModalOpen=true; render(); return; }
     if(state.betSubmissionInProgress || document.getElementById('bilbbet-placement-receipt')) return;
     state.betSubmissionInProgress=true;
     placementButtonsBusy(true);
     try {
       if(await recoverPendingPlacement()) return;
       if(!await refreshSubmissionControls()) return;
-      if(!state.slip.length){ alert('Add at least one selection first.'); return; }
-      if(state.slip.some(s => isPickBlocked(s.id))){ alert('Betting has closed for a selection in this slip.'); return; }
+      if(!state.slip.length){ notify('Add at least one selection first.'); return; }
+      if(state.slip.some(s => isPickBlocked(s.id))){ notify('Betting has closed for a selection in this slip.'); return; }
       const stake = round2(Math.max(0.01, parseFloat(document.getElementById('stake-input').value) || 0.01));
-      if(!Number.isFinite(stake) || stake > state.user.balance){ alert('Enter a stake within your balance.'); return; }
-      if(stake >= state.user.balance * 0.5 && !confirm(`Stake ${fmt(stake)} of your ${fmt(state.user.balance)} clams?`)) return;
+      if(!Number.isFinite(stake) || stake > state.user.balance){ notify('Enter a stake within your balance.'); return; }
+      if(stake >= state.user.balance * 0.5 && !await confirmDialog(`Stake ${fmt(stake)} of your ${fmt(state.user.balance)} clams?`,'Place bet')) return;
       state.betSubmissionInProgress = true;
       const selections = JSON.parse(JSON.stringify(state.slip));
       const selectedItems = state.slip.slice();
@@ -10121,22 +10159,22 @@
       state.slip = state.slip.filter(s => !selectedItems.includes(s));
       state.stake=50; state.useBoost=false; render();
       // Success receipt appears after server confirmation.
-    } catch(e){ alert(e.message || 'Submission not confirmed. Check My Bets, then retry the same submission.'); }
+    } catch(e){ notify(e.message || 'Submission not confirmed. Check My Bets, then retry the same submission.'); }
     finally { state.betSubmissionInProgress=false; placementButtonsBusy(false); }
   }
 
   async function placeBetsAsSingles(){
     if(rejectAdminParticipation())return;
-    if(!state.user){ alert('You must log in first to place a bet.'); state.loginModalOpen=true; render(); return; }
+    if(!state.user){ notify('You must log in first to place a bet.'); state.loginModalOpen=true; render(); return; }
     if(state.betSubmissionInProgress || document.getElementById('bilbbet-placement-receipt')) return;
     state.betSubmissionInProgress=true;
     placementButtonsBusy(true);
     try {
       if(await recoverPendingPlacement()) return;
       if(!await refreshSubmissionControls()) return;
-      if(!state.slip.length){ alert('Add at least one selection first.'); return; }
-      if(state.slip.some(s => isPickBlocked(s.id))){ alert('Betting has closed for a selection in this slip.'); return; }
-      if(state.slip.some(s => !Number.isFinite(s.singleStake) || s.singleStake < 0.01)){ alert('Every selection needs a valid stake.'); return; }
+      if(!state.slip.length){ notify('Add at least one selection first.'); return; }
+      if(state.slip.some(s => isPickBlocked(s.id))){ notify('Betting has closed for a selection in this slip.'); return; }
+      if(state.slip.some(s => !Number.isFinite(s.singleStake) || s.singleStake < 0.01)){ notify('Every selection needs a valid stake.'); return; }
       const selectedItems = state.slip.slice();
       const selections = JSON.parse(JSON.stringify(selectedItems));
       const bets = selections.map(item => {
@@ -10146,13 +10184,13 @@
           potentialReturn:round2(stake*item.odds), timestamp:Date.now(), status:'PENDING'};
       });
       const total=round2(bets.reduce((sum,b) => sum+b.stake,0));
-      if(total > state.user.balance){ alert('Your balance does not cover these singles.'); return; }
-      if(total >= state.user.balance * 0.5 && !confirm(`Stake ${fmt(total)} of your ${fmt(state.user.balance)} clams?`)) return;
+      if(total > state.user.balance){ notify('Your balance does not cover these singles.'); return; }
+      if(total >= state.user.balance * 0.5 && !await confirmDialog(`Stake ${fmt(total)} of your ${fmt(state.user.balance)} clams?`,'Place bets')) return;
       state.betSubmissionInProgress=true;
       await submitBetsAtomically(bets);
       state.slip=state.slip.filter(s => !selectedItems.includes(s)); state.stake=50; render();
       // Receipt covers the accepted singles batch.
-    } catch(e){ alert(e.message || 'Submission not confirmed. Check My Bets, then retry the same submission.'); }
+    } catch(e){ notify(e.message || 'Submission not confirmed. Check My Bets, then retry the same submission.'); }
     finally { state.betSubmissionInProgress=false; placementButtonsBusy(false); }
   }
 
