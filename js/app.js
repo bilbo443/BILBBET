@@ -1190,7 +1190,6 @@
     catch(e) { console.error('Supabase client failed to initialise:', e); }
   }
 
-  const memoryStore = {};
   const hasRealStorage = typeof window !== 'undefined' && window.storage && typeof window.storage.get === 'function';
   // Tracked live, not just inferred from config at startup -- Supabase can be
   // configured correctly and still fail at runtime (paused project, network
@@ -2337,7 +2336,7 @@
           <div style="font-weight:600;display:flex;align-items:center;gap:6px;color:#9a9a9a;font-size:clamp(18px, calc(18px + 0.4vw), 21px);">vs ${esc(p.opp)}</div>
         </div>
         <div style="width:88px;flex-shrink:0;display:flex;flex-direction:column;justify-content:center;gap:2px;">
-          <div style="font-size:clamp(15px, calc(15px + 0.4vw), 18px);color:#6a6a6a;text-decoration:line-through;text-align:center;">${p.baseOdds.toFixed(2)}</div>
+          <div style="font-size:clamp(15px, calc(15px + 0.4vw), 18px);color:#6a6a6a;text-decoration:line-through;text-align:center;">${formatOdds(p.baseOdds)}</div>
           ${priceOnlyButton(p.id, p.team + ' to win (boosted)', {odds:p.odds, suspended:false})}
         </div>
       </div>`).join('') : `<div class="bb-card" style="text-align:center;padding:1.5rem;color:#9a9a9a;">${fixturesLoading ? 'Loading&hellip;' : 'No boosted fixtures published for this round yet.'}</div>`;
@@ -2349,7 +2348,7 @@
           <div style="font-weight:600;display:flex;align-items:center;gap:6px;">${teamLogo(p.team,18)}${esc(p.team)}</div>
         </div>
         <div style="width:88px;flex-shrink:0;display:flex;flex-direction:column;justify-content:center;gap:2px;">
-          <div style="font-size:clamp(15px, calc(15px + 0.4vw), 18px);color:#6a6a6a;text-decoration:line-through;text-align:center;">${p.baseOdds.toFixed(2)}</div>
+          <div style="font-size:clamp(15px, calc(15px + 0.4vw), 18px);color:#6a6a6a;text-decoration:line-through;text-align:center;">${formatOdds(p.baseOdds)}</div>
           ${priceOnlyButton(p.id, esc(p.team) + ' ' + esc(p.market) + ' (boosted)', {odds:p.odds, suspended:false})}
         </div>
       </div>`).join('') : `<div class="bb-card" style="text-align:center;padding:1.5rem;color:#9a9a9a;">${state.currentRound >= 24 ? "No futures featured this late in the season \u2014 not much left for a season-long bet to play out." : "No standout futures right now \u2014 check back soon."}</div>`;
@@ -2414,7 +2413,7 @@
               <div style="font-weight:600;display:flex;align-items:center;gap:6px;">${teamLogo(s.team,18)}${esc(s.team)}</div>
             </div>
             <div style="width:88px;flex-shrink:0;display:flex;flex-direction:column;justify-content:center;gap:2px;">
-              <div style="font-size:15px;color:#6a6a6a;text-decoration:line-through;text-align:center;">${s.baseOdds.toFixed(2)}</div>
+              <div style="font-size:15px;color:#6a6a6a;text-decoration:line-through;text-align:center;">${formatOdds(s.baseOdds)}</div>
               ${priceOnlyButton('H2H_MEDIAN|'+s.team+'|R'+state.currentRound, 'R'+state.currentRound+': '+s.team+' to beat the league median (Special, boosted)', {odds:s.odds, suspended:false})}
             </div>
           </div>`).join('');
@@ -3587,7 +3586,6 @@
     return html;
   }
 
-  const H2H_SUBTABS = [...FUTURE_DIVS, 'FA CUP', 'ECL', 'PLAYOFFS', 'CUSTOM MATCHUP'];
 
   function subTabLogo(t){
     const cls = divColorClass(t);
@@ -3694,7 +3692,6 @@
     return `<a class="bb-btn ghost" href="fixtures.html?round=${Number(state.h2hRound)}" target="_blank" rel="noopener" style="display:inline-block;margin-bottom:12px;">Share round fixtures &amp; odds ↗</a>` +
       twoRowTabBar(FUTURE_DIVS.filter(availableDivision), partialRelease() ? [] : ['FA CUP', 'ECL', 'PLAYOFFS', 'CUSTOM MATCHUP'], renderItem);
   }
-  const FUTURES_SUBTABS = [...FUTURE_DIVS, 'RODDY', 'FA CUP', 'ECL'];
   function futuresSubTabBar(){
     const renderItem = t => `<div class="bb-tab ${state.futuresSubTab===t?'active '+divColorClass(t):''}" data-futuressubtab="${esc(t)}">${subTabLogo(t)}${t==='RODDY'?'The Roddy':t.replace(' (D1)','')}</div>`;
     return '<div class="bb-futures-competition-tabs">' + twoRowTabBar(ROSTER_RULES.competition_futures_ready ? FUTURE_DIVS : FUTURE_DIVS.filter(availableDivision), partialRelease() && !ROSTER_RULES.competition_futures_ready ? [] : ['RODDY', 'FA CUP', 'ECL'], renderItem) + '</div>';
@@ -3896,7 +3893,6 @@
   // a genuine winner rather than just the least-wrong tipper in a slow
   // week. Dead heat: everyone tied for top splits the amount, rounded UP
   // (a 3-way tie for 10 clams pays 4 each, not 3.33).
-  const WEEKLY_SECTION_REWARD_SECTIONS = ['ELIZA', 'DIV2', 'DIV3'];
   const WEEKLY_SECTION_REWARD_AMOUNT = 10;
   const WEEKLY_MIN_CORRECT_PCT = 0.5;
 
@@ -3908,7 +3904,6 @@
   // best correct-tip RATIO (minimum 25% of the season's fixtures actually
   // tipped, so one lucky early tip can't "win" the ratio category over
   // someone who tipped consistently all season). League sections only.
-  const SEASONAL_SECTION_REWARD_SECTIONS = ['ELIZA', 'DIV2', 'DIV3'];
   const SEASONAL_SECTION_REWARD_AMOUNT = 250;
   const SEASONAL_MIN_TIPPED_PCT = 0.25;
 
@@ -8074,20 +8069,6 @@
     return 'bilbbet2_tip_reward_' + username.toLowerCase() + '_' + seasonKeyPart() + '_R' + round + '_' + sectionKey;
   }
 
-
-  // Finds winners for one metric ('oddsPoints' or 'correct') among a set
-  // of leaderboard entries, subject to a minimum correct-tip percentage so
-  // a single lucky high-odds tip can't "win" despite a poor overall
-  // record. Ties: everyone sharing the top qualifying score wins, not
-  // just whoever sorts first. A top score of exactly 0 never counts as a
-  // real win.
-  function findMetricWinners(entries, metric, minCorrectPct){
-    const qualifying = entries.filter(e => e.total > 0 && (e.correct / e.total) >= minCorrectPct);
-    if(!qualifying.length) return [];
-    const max = Math.max(...qualifying.map(e => e[metric]));
-    if(max <= 0) return [];
-    return qualifying.filter(e => e[metric] === max).map(e => e.username);
-  }
 
   const SEASON_MAX_ROUND = 26;
 
