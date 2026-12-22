@@ -3274,7 +3274,7 @@
       if(options.closed)return '<span class="bb-h2h-unavailable" aria-disabled="true">Closed</span>';
       if(!info)return '<span class="bb-h2h-unavailable" aria-disabled="true">—<span class="bb-sr-only"> Odds unavailable</span></span>';
       const label='R'+Number(m.round)+': '+(side==='draw'?'Draw':name+' to win');
-      if(!collectingTrustedPrices&&isPickBlocked(id))return `<span class="bb-h2h-unavailable" aria-disabled="true">${info.suspended?'Susp.':formatOdds(trustedOdds(id,info.odds))}</span>`;
+      if(!collectingTrustedPrices&&isPickBlocked(id))return `<span class="bb-h2h-unavailable" aria-disabled="true" title="${info.suspended?unavailableLabel('suspended'):'Not open for betting right now'}">${info.suspended?'Susp.':formatOdds(trustedOdds(id,info.odds))}${info.suspended?`<span class="bb-sr-only"> ${unavailableLabel('suspended')}</span>`:''}</span>`;
       const wide=formatOdds(trustedOdds(id,info.odds)).length>5;
       return `<div class="bb-h2h-price-cell${wide?' bb-h2h-price-wide':''}">${priceOnlyButton(id,label,info)}</div>`;
     };
@@ -6655,7 +6655,7 @@
       html+='<p style="margin:4px 0;"><strong>Market: Group '+esc(group)+' winner</strong> — each price is the team finishing 1st after all three matchdays (Round 8, 10, 13).</p><p style="color:var(--bb-text-muted);margin:0 0 8px;font-size:0.9em;">Top two in each group reach the knockout stage. Small print under each team shows the model chance of each finishing place; the Reach Knockout Stage futures are the same top-two chance.</p>';
       for(const row of rows.sort((a,b)=>(a.odds??Infinity)-(b.odds??Infinity))){
         const id='ECLGROUP|'+group+'|'+row.team,blocked=row.suspended||isPickBlocked(id);
-        html+=`<div class="bb-outcome ${state.slip.some(s=>s.id===id)?'selected':''}" ${blocked?'aria-disabled="true"':`data-pick="${esc(id)}" data-label="${esc(row.team+' to win ECL Group '+group)}" data-odds="${row.odds}"`} style="${blocked?'opacity:0.6;':''}"><span>${teamLogo(row.team,24)} ${esc(row.team)}${eclPlacesLine(places.get(row.team))}</span><strong>${row.suspended?'Suspended':formatOdds(row.odds)}${blocked&&!row.suspended?' · closed':''}</strong></div>`;
+        html+=`<div class="bb-outcome ${state.slip.some(s=>s.id===id)?'selected':''}${blocked?' is-unavailable is-'+(row.suspended?'suspended':'closed'):''}" ${blocked?'aria-disabled="true"':`data-pick="${esc(id)}" data-label="${esc(row.team+' to win ECL Group '+group)}" data-odds="${row.odds}"`}><span>${teamLogo(row.team,24)} ${esc(row.team)}${eclPlacesLine(places.get(row.team))}</span><strong>${row.suspended?unavailableLabel('suspended'):formatOdds(row.odds)}${blocked&&!row.suspended?' · '+unavailableLabel('closed'):''}</strong></div>`;
       }
       return html+'</div>';
     }catch(error){return html+'<p role="alert">Prices need review: '+esc(error.message)+'</p></div>';}
