@@ -980,10 +980,13 @@
     for(let i=0;i<name.length;i++) hash = (hash*31 + name.charCodeAt(i)) >>> 0;
     return `hsl(${hash % 360}, 45%, 32%)`;
   }
+  const DIVISION_LOGO_ALIASES = { 'division-2b': 'division-2a', 'division-3b': 'division-3a' };
   function logoBadge(kind, name, size, imagePath){
     size = size || 26;
     const slug = logoSlug(name);
-    const path = imagePath || 'assets/logos/' + kind + 's/' + slug + '.png';
+    // Divisions 2B and 3B share the artwork of 2A and 3A, so only one copy of each is shipped.
+    const fileSlug = kind === 'division' ? (DIVISION_LOGO_ALIASES[slug] || slug) : slug;
+    const path = imagePath || 'assets/logos/' + kind + 's/' + fileSlug + '.png';
     const color = logoColor(name);
     const fg = (kind === 'competition' && name === 'RODDY') ? '#1b1b1b' : '#fff'; // gold badge needs dark text to stay legible
     const initial = esc(logoInitials(name));
