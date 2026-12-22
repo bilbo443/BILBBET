@@ -110,6 +110,11 @@
   async function loadAllData(){
     const files = ['futures','h2h_history','h2h_divisions','h2h_shift','h2h_cup_shift','h2h_variance_widen','h2h_schedule','leading_at','special_markets','h2h_record','cup_calendar','carry_balances','round_dates','div23_schedule_exceptions','real_results','aleague_round_projection','roster_rules','team_strength_tiers','official_fa_cup_draw','roddy_results'];
     const failures = [];
+    // Start the registry fetch alongside the main batch instead of after it.
+    const adminTeamsPromise = fetch('./data/admin_teams.json', {cache:'no-store'})
+      .then(r => { if(!r.ok) throw new Error('Registry unavailable'); return r.json(); })
+      .then(rows => Array.isArray(rows) && rows.every(t => t && typeof t.name === 'string') ? rows : null)
+      .catch(() => null);
     const results = await Promise.all(files.map(async name => {
       const path = './data/' + name + '.json';
       let res;
@@ -164,10 +169,7 @@
     }
 
     // Optional admin preview data must never prevent the public app loading.
-    DATA.admin_teams = await fetch('./data/admin_teams.json', {cache:'no-store'})
-      .then(r => { if(!r.ok) throw new Error('Registry unavailable'); return r.json(); })
-      .then(rows => Array.isArray(rows) && rows.every(t => t && typeof t.name === 'string') ? rows : null)
-      .catch(() => null);
+    DATA.admin_teams = await adminTeamsPromise;
     for(const [div, teams] of Object.entries(DATA.h2h_divisions)){
       const priced = DATA.futures.divisions?.[div]?.win_div_pct || [];
       if(teams.some(t => !priced.some(row => row.team === t)))
@@ -987,7 +989,7 @@
     const initial = esc(logoInitials(name));
     return `<span style="position:relative;display:inline-block;width:${size}px;height:${size}px;min-width:${size}px;vertical-align:middle;">
       <span style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:${color};color:${fg};font-size:${Math.round(size*0.38)}px;font-weight:700;">${initial}</span>
-      <img src="${esc(path)}" alt="" style="position:absolute;top:0;left:0;width:100%;height:100%;border-radius:50%;object-fit:contain;" onerror="this.style.display='none';" onload="this.previousElementSibling.style.background='#1b1b1b';this.previousElementSibling.textContent='';"/>
+      <img src="${esc(path)}" alt="" loading="lazy" decoding="async" style="position:absolute;top:0;left:0;width:100%;height:100%;border-radius:50%;object-fit:contain;" onerror="this.style.display='none';" onload="this.previousElementSibling.style.background='#1b1b1b';this.previousElementSibling.textContent='';"/>
     </span>`;
   }
   const TEAM_LOGO_FILES_BY_ID = {
@@ -1119,9 +1121,17 @@
   // Sydney's UTC offset is +10 (AEST) or +11 (AEDT) depending on the date --
   // this reads the real offset for a specific date from the timezone
   // database rather than assuming either one.
+  const sydneyOffsetCache = new Map();
+  const sydneyOffsetFormatter = new Intl.DateTimeFormat('en-US', { timeZone: SYDNEY_TZ, timeZoneName: 'longOffset' });
   function sydneyOffsetHours(dateStr){
+    if(sydneyOffsetCache.has(dateStr)) return sydneyOffsetCache.get(dateStr);
+    const hours = sydneyOffsetHoursUncached(dateStr);
+    sydneyOffsetCache.set(dateStr, hours);
+    return hours;
+  }
+  function sydneyOffsetHoursUncached(dateStr){
     const probe = new Date(dateStr + 'T12:00:00Z'); // midday UTC, safe from any day-boundary edge case
-    const parts = new Intl.DateTimeFormat('en-US', { timeZone: SYDNEY_TZ, timeZoneName: 'longOffset' }).formatToParts(probe);
+    const parts = sydneyOffsetFormatter.formatToParts(probe);
     const tzPart = parts.find(p => p.type === 'timeZoneName');
     const match = tzPart && tzPart.value.match(/GMT([+-]\d+)/);
     return match ? parseInt(match[1], 10) : 11; // AEDT as the safer fallback if parsing ever fails
@@ -1375,9 +1385,7 @@
     for(const t of H2H_DIVISIONS[div]){ if(H2H_HISTORY[t]) pool = pool.concat(H2H_HISTORY[t]); }
     divSampler[div] = makeShiftedSampler(pool.length ? pool : [60], 0);
   }
-  let allPool = [];
-  for(const t in H2H_HISTORY){ allPool = allPool.concat(H2H_HISTORY[t]); }
-  const leagueSampler = makeShiftedSampler(allPool, 0);
+  const allPool = [].concat(...Object.values(H2H_HISTORY));
   // Shared subjective strength centres; original histories stay intact.
   const tierH2HSamplers = {};
   const tierSettings = DATA.team_strength_tiers;
