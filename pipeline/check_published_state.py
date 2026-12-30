@@ -62,6 +62,8 @@ def check(data_dir='data'):
     if cup.get('r64_results_final'): survivors = set(cup['r64_winners'])
     for pair, winner in zip(cup.get('r32_matches', []), cup.get('r32_winners', [])):
         if winner is not None: survivors -= set(pair) - {winner}
+    for pair, winner in zip(cup.get('r16_matches', []), cup.get('r16_winners', [])):
+        if winner is not None and winner in pair: survivors -= set(pair) - {winner}
     for key, rows in futures['fa_cup_markets'].items(): market(rows, survivors, 'FA Cup/' + key)
     for key, rows in futures['ecl_markets'].items(): market(rows, futures['ecl_field'], 'ECL/' + key)
     return errors

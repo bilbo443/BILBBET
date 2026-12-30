@@ -340,7 +340,7 @@
     ]
   ],
   "r16_placeholders": {},
-  "r16_note": "Round of 16 draw confirmed 9 December 2026 for Round 9. Nanistate won the JusticeForMoon FC v Nanistate Round of 32 replay (Round 8, 126-121) and play Garncelona.",
+  "r16_note": "Round of 16 played in Round 9: Kallo FC, Conceicao, VictoryRules, Garncelona, Frogbert Football, Albanian Boars, Harvey Frekes and Give Us Wang advance. Quarter-final draw awaiting organiser confirmation.",
   "r32_results": [
     {
       "teamA": "BC UNITED ZEBRAS",
@@ -471,5 +471,66 @@
       "Round of 32",
       "Round of 16"
     ]
-  }
+  },
+  "r16_winners": [
+    "KALLO FC",
+    "CONCEICAO",
+    "VICTORYRULES",
+    "GARNCELONA",
+    "FROGBERT FOOTBALL",
+    "ALBANIAN BOARS",
+    "HARVEY FREKES",
+    "GIVE US WANG"
+  ],
+  "r16_results": [
+    [
+      "SAUCE FC",
+      "KALLO FC",
+      55,
+      86
+    ],
+    [
+      "CONCEICAO",
+      "QUINTASENTIAL FC",
+      81,
+      75
+    ],
+    [
+      "VICTORYRULES",
+      "GARRY WALLAH UNITED",
+      95,
+      69
+    ],
+    [
+      "NANISTATE",
+      "GARNCELONA",
+      77,
+      93
+    ],
+    [
+      "FROGBERT FOOTBALL",
+      "THE BEAU-CHAMPS",
+      99,
+      60
+    ],
+    [
+      "ALBANIAN BOARS",
+      "AARONGURDWOODREICH",
+      96,
+      72
+    ],
+    [
+      "PAYNE IN THE NECK FC",
+      "HARVEY FREKES",
+      73,
+      93
+    ],
+    [
+      "LOAVES & FISHES",
+      "GIVE US WANG",
+      71,
+      87
+    ]
+  ],
+  "r16_results_final": true
 }

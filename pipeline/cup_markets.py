@@ -217,6 +217,23 @@ def regenerate_roddy_and_cup(roster, coeffs, scale, history, n_sim=6000, seed=11
             covered.update(tie)
         if covered != r32_survivors:
             raise ValueError('Round of 16 draw does not match the Round of 32 survivors')
+    # Round of 16 results: confirmed advancement first, then complete scores from the sheet.
+    r16_winners = [None]*len(r16_pairs)
+    if r16_pairs and apply_cup_results:
+        official_r16 = official_cup_draw.get('r16_winners')
+        if official_r16:
+            if len(official_r16) != len(r16_pairs) or any(w is not None and w not in pair for w, pair in zip(official_r16, r16_pairs)):
+                raise ValueError('Invalid confirmed Round of 16 advancement')
+            r16_winners = list(official_r16)
+        ri = int(official_cup_draw['round_of_16_round'])-1
+        for i,(a,b) in enumerate(r16_pairs):
+            if r16_winners[i] is not None or a in r16_placeholders or b in r16_placeholders: continue
+            scores = [live_results.get(t,[None]*26)[ri] for t in (a,b)]
+            if any(v is None for v in scores): continue
+            if scores[0]==scores[1]: raise ValueError('Round of 16 tie needs a confirmed replay before advancement')
+            r16_winners[i]=a if scores[0]>scores[1] else b
+        for winner,pair in zip(r16_winners,r16_pairs):
+            if winner is not None: eliminated.update(t for t in pair if t!=winner)
     for _ in range(n_sim):
         prelim = {('PRELIM', i): (
                     confirmed_winners[i] if confirmed_winners else play(a, b))
@@ -243,7 +260,7 @@ def regenerate_roddy_and_cup(roster, coeffs, scale, history, n_sim=6000, seed=11
                 # whichever team of its replay tie is still in the field.
                 resolved = {slot: next(t for t in tie if t in field)
                             for slot, tie in r16_placeholders.items()}
-                field = [play(resolved.get(a, a), resolved.get(b, b)) for a, b in r16_pairs]
+                field = [r16_winners[i] or play(resolved.get(a, a), resolved.get(b, b)) for i,(a, b) in enumerate(r16_pairs)]
             else:
                 field = round_matches(field)
         reached[field[0]]['win'] += 1
