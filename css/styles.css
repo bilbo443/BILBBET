@@ -557,3 +557,8 @@ table.bb-table td{padding:8px;border-bottom:1px solid #333;vertical-align:top;co
 
 /* Consistent vertical rhythm for cards in stacked content flows. */
 .bb-card--spaced{margin-bottom:1rem;}
+
+/* Header icon buttons (find a team, log in) */
+.bb-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:12px;border:1.5px solid var(--bb-accent);background:transparent;color:var(--bb-accent);cursor:pointer;flex:0 0 auto}
+.bb-icon-btn.is-primary{background:var(--bb-accent);color:var(--bb-accent-text)}
+.bb-icon-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}

@@ -3001,6 +3001,11 @@
       </div>`;
   }
 
+  const HEADER_ICONS = {
+    search:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>',
+    user:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>'
+  };
+
   function header(){
     const brand = `<span style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">${siteLogoBadge(32)}<strong style="letter-spacing:1px;font-size:clamp(25px, calc(25px + 0.4vw), 28px);text-transform:uppercase;">BILBBET</strong><a href="https://elizacup.com/" target="_blank" rel="noopener noreferrer" style="color:#9a9a9a;font-size:clamp(17px, calc(17px + 0.4vw), 20px);text-decoration:none;border-left:1px solid #3d3d3d;padding-left:10px;margin-left:2px;">Official Fantasy Partner of the Eliza Cup</a></span>`;
     if(!state.user){
@@ -3008,8 +3013,8 @@
         <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 4px;border-bottom:5px solid var(--bb-accent);margin-bottom:1rem;">
           ${brand}
           <div style="display:flex;align-items:center;gap:10px;">
-            ${curtainDown() || partialRelease() ? '' : '<button class="bb-btn ghost" id="open-team-search-btn" style="padding:6px 12px;font-size:clamp(18px, calc(18px + 0.4vw), 21px);">Find a team</button>'}
-            <button class="bb-btn" id="open-login-btn" style="padding:7px 14px;">Log in</button>
+            ${curtainDown() || partialRelease() ? '' : '<button type="button" class="bb-icon-btn" id="open-team-search-btn" aria-label="Find a team" title="Find a team">${HEADER_ICONS.search}</button>'}
+            <button type="button" class="bb-icon-btn is-primary" id="open-login-btn" aria-label="Log in" title="Log in">${HEADER_ICONS.user}</button>
           </div>
         </div>`;
     }
@@ -3017,7 +3022,7 @@
       <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 4px;border-bottom:5px solid var(--bb-accent);margin-bottom:1rem;flex-wrap:wrap;gap:8px;">
         ${brand}
         <div style="display:flex;align-items:center;gap:14px;font-size:clamp(19px, calc(19px + 0.4vw), 22px);">
-          ${curtainDown() || partialRelease() ? '' : '<button class="bb-btn ghost" id="open-team-search-btn" style="padding:6px 12px;font-size:clamp(18px, calc(18px + 0.4vw), 21px);">Find a team</button>'}
+          ${curtainDown() || partialRelease() ? '' : '<button type="button" class="bb-icon-btn" id="open-team-search-btn" aria-label="Find a team" title="Find a team">${HEADER_ICONS.search}</button>'}
           <span>${fmt(state.user.balance)} clams</span>
           <span style="color:#9a9a9a;">${esc(state.user.username)}${(state.user.isAdmin && adminNeedsAttention()) ? ' <span title="Needs attention" style="font-size:clamp(17px, calc(17px + 0.4vw), 20px);">\u{1F6A9}</span>' : ''}</span>
           <button class="bb-btn ghost" id="logout-btn" style="padding:6px 12px;">Log out</button>
