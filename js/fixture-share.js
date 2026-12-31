@@ -8,9 +8,17 @@
     const n=Number(q.odds);
     return Number.isFinite(n)&&n>1?n:null;
   }
+  // A boosted (featured) quote publishes its ordinary price plus the boosted one.
+  // The book-safety check judges it at the ordinary price, matching the server rule.
+  function ordinaryPrice(q){
+    const list=Array.isArray(q?.prices)?q.prices.map(Number).filter(n=>Number.isFinite(n)&&n>1):[];
+    const shown=publishedPrice(q);
+    return shown!==null&&list.length?Math.min(shown,...list):shown;
+  }
   function safeBook(rows){
     const values=rows.map(publishedPrice);
-    return values.every(v=>v!==null) && values.reduce((sum,n)=>sum+1/n,0)>=1 ? values : null;
+    const base=rows.map(ordinaryPrice);
+    return values.every(v=>v!==null) && base.reduce((sum,n)=>sum+1/n,0)>=1 ? values : null;
   }
   function handicap(q,team,round){
     const prefix='R'+round+': '+team+' ';

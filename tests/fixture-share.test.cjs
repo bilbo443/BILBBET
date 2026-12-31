@@ -52,3 +52,13 @@ assert.equal(wins.a,1.74);assert.equal(wins.b,2.22);assert.equal(wins.draw,null)
 assert(api.modelCard({teamA:'BC UNITED ZEBRAS',teamB:'FROGBERT FOOTBALL',prices:wins}).includes('>1.74<'));
 twoWay.get('H2H|res-a|R4|BC UNITED ZEBRAS|FROGBERT FOOTBALL').bettable=false;
 assert.equal(api.fixturePrices('BC UNITED ZEBRAS','FROGBERT FOOTBALL',4,twoWay).a,null);
+
+// Boosted (featured) quotes are shown at the boosted price; the book is judged at the ordinary price.
+const boosted=new Map([
+ ['H2H|res-a|R4|P|Q',{odds:2.5,baseOdds:2,prices:[2,2.5]}],
+ ['H2H|res-b|R4|P|Q',{odds:1.9}],
+ ['H2H|res-draw|R4|P|Q',{odds:8}]
+]);
+const bp=api.fixturePrices('P','Q',4,boosted);
+assert.equal(bp.a,2.5);assert.equal(bp.b,1.9);assert.equal(bp.draw,8);
+assert.equal(api.safeBook([{odds:3.75,prices:[3,3.75]},{odds:3},{odds:20}]),null,'a book that is unsafe at ordinary prices stays hidden');
